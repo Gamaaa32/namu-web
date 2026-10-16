@@ -1,6 +1,4 @@
 import 'server-only';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { q } from './db';
 
 export type Availability = {
@@ -60,9 +58,4 @@ export function getRoomTypes() {
 
 export function getPublicReviews(limit: number) {
   return q<PublicReview>('SELECT * FROM nm_public_reviews($1)', [limit]);
-}
-
-/** URL foto di public/photos kalau file-nya sudah ada, selain itu null (tampilkan gradasi). */
-export function photo(name: string): string | null {
-  return existsSync(join(process.cwd(), 'public', 'photos', name)) ? `/photos/${name}` : null;
 }

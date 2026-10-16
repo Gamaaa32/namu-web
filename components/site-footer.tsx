@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Wordmark } from './logo';
+import { ILLUSTRATIVE } from '@/lib/photos';
 import { INSTAGRAM_URL, MAPS_URL, NAMU_WA, TIKET_URL, TRAVELOKA_URL, waLink } from '@/lib/links';
 
 const heading = 'text-[13px] font-bold tracking-[0.06em] uppercase text-white/55';
@@ -64,6 +65,12 @@ export function SiteFooter() {
             Proyek Database (COMP6852004): Efraim Marvel Oentoro, Christofer Djuhartono, Nyoman Duta Gama Trinugraha
             Giri, Muhammad Fariel Mugeni.
           </span>
+          {ILLUSTRATIVE && (
+            <span className="w-full">
+              Foto sementara dari Unsplash (Anton Borzenkov, Clay Banks, Albert Vincent Wu, Andrea Davis, Barbara
+              Chowaniec, Alex Lvrs, Aldrin Rachman Pradana). Ganti dengan foto asli Namu.
+            </span>
+          )}
         </div>
       </div>
     </footer>

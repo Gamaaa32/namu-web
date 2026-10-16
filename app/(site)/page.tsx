@@ -13,13 +13,14 @@ import {
   StarIcon,
   WifiIcon,
 } from '@/components/icons';
-import { PhotoFill } from '@/components/photo';
+import { IllustrativeTag, PhotoFill } from '@/components/photo';
 import { SearchForm } from '@/components/search-form';
 import { SiteHeader } from '@/components/site-header';
 import { addDays, dayMonth, isoDate, monthOf, rupiah, rupiahShort, weekday } from '@/lib/format';
 import { GOOGLE_RATING, MAPS_URL } from '@/lib/links';
 import { now } from '@/lib/now';
-import { getAvailability, getPublicReviews, getRoomTypes, photo, slugOf } from '@/lib/rooms';
+import { ILLUSTRATIVE, PHOTOS, roomPhoto } from '@/lib/photos';
+import { getAvailability, getPublicReviews, getRoomTypes, slugOf } from '@/lib/rooms';
 
 const h2 = 'font-display text-[26px] tracking-[-0.02em] md:text-[54px]';
 
@@ -27,7 +28,7 @@ export default function Home() {
   return (
     <>
       <div className="relative overflow-hidden rounded-b-[34px] bg-nm-ink text-white md:rounded-none">
-        <PhotoFill src={photo('hero.jpg')} priority className="object-[60%_35%]" />
+        <PhotoFill src={PHOTOS.hero} priority sizes="100vw" className="object-[55%_30%] md:object-[60%_35%]" />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(30,27,24,0.55)_0%,rgba(30,27,24,0.85)_100%)] md:bg-[linear-gradient(90deg,rgba(30,27,24,0.94)_0%,rgba(30,27,24,0.74)_46%,rgba(30,27,24,0.18)_100%)]"
@@ -232,10 +233,13 @@ async function RoomTypes() {
             href={`/kamar/${slug}`}
             className="card card-photo relative flex h-[300px] flex-[0_0_250px] flex-col justify-between overflow-hidden rounded-[26px] bg-nm-ink p-2.5 text-white no-underline md:h-[460px] md:rounded-[30px] md:p-3.5"
           >
-            <PhotoFill src={photo(`${slug}-1.jpg`)} alt={t.description} />
-            <span className="relative self-start rounded-full bg-nm-orange px-2.5 py-[5px] text-[12px] font-bold text-nm-ink md:px-3 md:py-1.5 md:text-[14px]">
-              Mulai {rupiahShort(t.base_rate)}
-              <span className="hidden md:inline">/malam</span>
+            <PhotoFill {...roomPhoto(slug)} sizes="(min-width: 768px) 33vw, 250px" />
+            <span className="relative flex items-start justify-between gap-2">
+              <span className="rounded-full bg-nm-orange px-2.5 py-[5px] text-[12px] font-bold text-nm-ink md:px-3 md:py-1.5 md:text-[14px]">
+                Mulai {rupiahShort(t.base_rate)}
+                <span className="hidden md:inline">/malam</span>
+              </span>
+              {ILLUSTRATIVE && <IllustrativeTag className="hidden md:inline" />}
             </span>
             <span className="glass-panel relative flex flex-col gap-1 rounded-[18px] px-3.5 py-3 md:rounded-[22px] md:px-[18px] md:py-4">
               <strong className="font-display text-[17px] leading-tight md:text-[24px]">{t.type_name}</strong>
@@ -267,7 +271,7 @@ function Facilities() {
       </h2>
       <div className="grid gap-[18px] md:grid-cols-3">
         <div className="relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[26px] bg-nm-ink p-3 text-white md:col-span-2 md:min-h-[380px] md:rounded-[30px] md:p-4">
-          <PhotoFill src={photo('fasilitas-sarapan.jpg')} alt="Roti, selai, dan secangkir kopi di meja sarapan" />
+          <PhotoFill src={PHOTOS.breakfast} alt="Roti, selai, dan secangkir kopi di meja sarapan" />
           <div className="glass-panel relative flex max-w-[420px] flex-col gap-1.5 rounded-[18px] px-4 py-3.5 md:rounded-[22px] md:px-[22px] md:py-5">
             <strong className="font-display text-[18px] leading-none md:text-[26px]">Sarapan termasuk</strong>
             <span className="text-[13px] text-white/[0.88] md:text-[17px]">
@@ -276,7 +280,7 @@ function Facilities() {
           </div>
         </div>
         <div className="relative hidden min-h-[380px] flex-col justify-end overflow-hidden rounded-[30px] bg-nm-ink p-4 text-white md:flex">
-          <PhotoFill src={photo('fasilitas-garden.jpg')} alt="Tanaman merambat di dinding beton" />
+          <PhotoFill src={PHOTOS.garden} sizes="33vw" alt="Tanaman merambat di dinding beton" />
           <div className="glass-panel relative flex flex-col gap-1.5 rounded-[22px] px-5 py-[18px]">
             <strong className="font-display text-[22px] leading-none">Vertical garden</strong>
             <span className="text-[15px] text-white/[0.88]">Dinding hijau yang bikin adem, padahal di tengah kota.</span>
@@ -311,7 +315,7 @@ function Location() {
       aria-labelledby="lokasi-title"
       className="relative flex scroll-mt-6 items-end overflow-hidden rounded-[26px] bg-nm-ink text-white md:min-h-[520px] md:rounded-[34px] md:p-6"
     >
-      <PhotoFill src={photo('lokasi.jpg')} alt="Jalan di Kota Malang" className="hidden md:block" />
+      <PhotoFill src={PHOTOS.location} alt="Jalan di Malang dengan gunung di kejauhan" sizes="100vw" className="hidden md:block" />
       <div className="relative flex w-full flex-wrap items-stretch gap-[18px]">
         <div className="flex flex-[1_1_420px] flex-col gap-2.5 p-5 md:glass-panel-dark md:gap-4 md:rounded-[28px] md:p-7">
           <h2 id="lokasi-title" className="font-display text-[22px] md:text-[44px]">
