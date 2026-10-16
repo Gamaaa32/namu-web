@@ -73,3 +73,78 @@ export const ExternalIcon = (p: IconProps) => (
     <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
   </Icon>
 );
+
+export const StarIcon = ({ size = 20, ...p }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...p}>
+    <path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" />
+  </svg>
+);
+
+export const LeafIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 20v-9M12 13c0-3.3 2.2-5.6 5.6-5.6 0 3.3-2.2 5.6-5.6 5.6z" />
+  </Icon>
+);
+
+export const ShowerIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M7 4v3M12 3v4M17 4v3M5 10h14v2a7 7 0 0 1-14 0z" />
+    <path d="M12 19v2" />
+  </Icon>
+);
+
+export const SnowIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
+  </Icon>
+);
+
+export const WifiIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0" />
+    <circle cx="12" cy="19.2" r="1" />
+  </Icon>
+);
+
+export const CarIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M5 17h14M6 17l1.5-6h9l1.5 6M8 11l1-3h6l1 3" />
+    <circle cx="8" cy="19" r="1.5" />
+    <circle cx="16" cy="19" r="1.5" />
+  </Icon>
+);
+
+export const ClockIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </Icon>
+);
+
+export const CardIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3" y="6" width="18" height="12" rx="2" />
+    <path d="M3 10h18M7 15h3" />
+  </Icon>
+);
+
+export const QrIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="4" y="4" width="6" height="6" rx="1" />
+    <rect x="14" y="4" width="6" height="6" rx="1" />
+    <rect x="4" y="14" width="6" height="6" rx="1" />
+    <path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" />
+  </Icon>
+);
+
+export const CancelIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+  </Icon>
+);
+
+export const ArrowIcon = (p: IconProps) => (
+  <Icon strokeWidth={2.4} {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </Icon>
+);

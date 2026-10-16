@@ -77,13 +77,15 @@ a {
   font-weight: 700;
   letter-spacing: 0.1em;
 }
+}
 
-/* Resep kaca: hanya di atas foto, maksimal satu lapis.
+/* Resep kaca (@utility supaya bisa diberi varian, misalnya md:glass-panel-dark).
+   Hanya di atas foto, maksimal satu lapis.
    Tulis backdrop-filter tanpa -webkit-: Lightning CSS menambah prefix sendiri,
    dan kalau keduanya ditulis, yang tanpa prefix malah dibuang. */
 
 /* chip kecil, tombol sekunder di atas foto */
-.glass-chip {
+@utility glass-chip {
   background: rgba(255,255,255,0.12);
   backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.3);
@@ -91,7 +93,7 @@ a {
 }
 
 /* navbar tamu, form pencarian di hero */
-.glass-bar {
+@utility glass-bar {
   background: linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 60%), rgba(255,255,255,0.08);
   backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.28);
@@ -99,7 +101,7 @@ a {
 }
 
 /* panel di atas foto: kartu ringkasan, konfirmasi bayar */
-.glass-panel {
+@utility glass-panel {
   background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.03) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,0.35);
   backdrop-filter: blur(28px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.3);
@@ -107,16 +109,13 @@ a {
 }
 
 /* dialog, popup chat, bottom sheet HP, tab bar HP */
-.glass-panel-dark {
-  --glass-tint: 0.72;
-  background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.04) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,var(--glass-tint));
+@utility glass-panel-dark {
+  background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.04) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,var(--glass-tint, 0.72));
   backdrop-filter: blur(30px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.3);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 24px 60px rgba(0,0,0,0.45);
 }
-.glass-chat-popup { --glass-tint: 0.62; }
-.glass-chat-sheet { --glass-tint: 0.68; }
-}
+/* Tint lain: popup chat [--glass-tint:0.62], sheet HP [--glass-tint:0.68]. */
 
 /* Gerak dan hover (dari Main.dc.html) */
 a, button, article, figure {

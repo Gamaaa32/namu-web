@@ -1,3 +1,4 @@
+import { ChatWidget } from '@/components/chat-widget';
 import { SiteFooter } from '@/components/site-footer';
 import { TabBar } from '@/components/site-nav';
 
@@ -8,6 +9,7 @@ export default function SiteLayout({ children }: LayoutProps<'/'>) {
       {children}
       <SiteFooter />
       <TabBar />
+      <ChatWidget />
     </div>
   );
 }

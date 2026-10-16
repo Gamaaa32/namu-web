@@ -1,7 +1,7 @@
-import { WhatsAppIcon } from './icons';
+import { StarIcon, WhatsAppIcon } from './icons';
 import { Logo } from './logo';
 import { MainMenu } from './site-nav';
-import { TIKET_URL, TRAVELOKA_URL, waLink } from '@/lib/links';
+import { GOOGLE_RATING, TIKET_URL, TRAVELOKA_URL, waLink } from '@/lib/links';
 
 const otaClass = 'inline-flex min-h-11 items-center rounded-full px-3 text-[14px] font-semibold whitespace-nowrap text-white/[0.88] no-underline';
 
@@ -18,6 +18,12 @@ export function SiteHeader({ variant = 'glass', withLinks = false }: { variant?:
         </div>
         <MainMenu glass={variant === 'glass'} />
         <div className="flex flex-1 basis-0 justify-end">
+          {withLinks && (
+            <span className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-[7px] text-[13px] font-bold md:hidden">
+              <StarIcon size={14} className="text-nm-orange" />
+              {GOOGLE_RATING.score} Google
+            </span>
+          )}
           {withLinks && (
             <div className="glass-chip hidden items-center gap-0.5 rounded-full p-1 md:inline-flex">
               <a

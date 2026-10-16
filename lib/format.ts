@@ -46,5 +46,25 @@ export function stayRange(checkIn: string | Date, checkOut: string | Date) {
     : `${day(a)} ${monthShort.format(a)} sampai ${day(b)} ${monthShort.format(b)}`;
 }
 
+const weekdayLong = fmt({ weekday: 'long' });
+const dayMonthLong = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
+const monthYear = fmt({ month: 'short', year: 'numeric' });
+
+/** "Jumat" */
+export const weekday = (v: string | Date) => weekdayLong.format(toDate(v));
+
+/** "Jumat 16 Oktober" */
+export const dayMonth = (v: string | Date) => dayMonthLong.format(toDate(v)).replace(',', '');
+
+/** "Okt 2026" */
+export const monthOf = (v: string | Date) => monthYear.format(toDate(v));
+
 /** Tanggal "YYYY-MM-DD" di WIB, untuk parameter DATE ke database. */
 export const isoDate = (v: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(v);
+
+/** "2026-10-16" + 1 → "2026-10-17" */
+export function addDays(iso: string, n: number) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
