@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cek pesanan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600..700&amp;family=JetBrains+Mono:wght@700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Unbounded:wght@500..900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F1EC}
+button,input,select,textarea{font-family:inherit}
+a{color:#B4531A}a:hover{color:#1E1B18}
+nav a,a:has(> img),article,figure,ul[style*="grid"]>li,button,a[style*="min-height"],tbody tr{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .2s,color .2s}
+a:has(> img)>img,article img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){nav[aria-label="Menu utama"] a:not([aria-current]):hover{background:rgba(255,255,255,.16);color:#fff}nav[aria-label="Menu admin"] a:not([aria-current]):hover{background:rgba(255,255,255,.08);color:#fff}a:has(> img):hover,article:hover,figure:hover,ul[style*="grid"]>li:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,24,.16)}a:has(> img):hover>img,article:hover img{transform:scale(1.06)}button:not(:disabled):hover,a[style*="min-height"]:hover{transform:translateY(-2px)}:is(a,button)[style*="background: #EE8A3C"]:hover{box-shadow:0 12px 28px rgba(238,138,60,.4)}tbody tr:hover{background:#FAF7F3}[aria-label="Sekilas tentang Namu"]:hover>div{animation-play-state:paused}}
+button:not(:disabled):active,a[style*="min-height"]:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #1E1B18; background: #F4F1EC; font-size: 17px; line-height: 1.5">
+
+<div style="position: relative; overflow: hidden; background: #1E1B18; color: #fff">
+<img src="/_blob/4f8fc5846cc86ffd699b4c321aee3634" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,27,24,0.94) 0%, rgba(30,27,24,0.72) 50%, rgba(30,27,24,0.35) 100%)"></div>
+<header style="position: relative; padding: 18px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div style="flex: 1 1 0; display: flex"><a href="Main.dc.html" aria-label="Namu Guesthouse, beranda" style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 0.8; color: #EE8A3C; text-decoration: none; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif"><span style="font-weight: 700; font-size: 36px">namu</span><span style="font-weight: 600; font-size: 12px; font-style: italic; margin-top: 3px">guesthouse</span></a></div>
+<nav aria-label="Menu utama" style="flex: 0 1 640px; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 999px; background: linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 60%), rgba(255,255,255,0.08); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 30px rgba(0,0,0,0.25)">
+<a href="C-Search.dc.html" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Kamar</a>
+<a href="Main.dc.html#fasilitas" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Fasilitas</a>
+<a href="Main.dc.html#lokasi" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Lokasi</a>
+<a href="C-Booking.dc.html" aria-current="page" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; background: #fff; color: #1E1B18; text-decoration: none; font-weight: 700; font-size: 15px">Cek pesanan</a>
+</nav>
+<span aria-hidden="true" style="flex: 1 1 0"></span>
+</div>
+</header>
+<section style="position: relative; padding: 40px 24px 56px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px">
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 14px">
+<h1 style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 64px; line-height: 0.88; letter-spacing: -0.02em; text-transform: uppercase">Cek pesanan</h1>
+<p style="margin: 0; max-width: 460px; color: rgba(255,255,255,0.88)">Masukkan kode booking dari email atau WhatsApp, lalu email yang dipakai saat memesan.</p>
+</div>
+<form style="flex: 1 1 460px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; padding: 8px; border-radius: 24px; background: linear-gradient(160deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0) 70%), rgba(255,255,255,0.1); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.32); box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 24px 60px rgba(0,0,0,0.35)">
+<label style="display: flex; flex-direction: column; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.75)">Kode booking<input type="text" value="JT8WE5" maxlength="6" style="border: 0; padding: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.1em; color: #fff; background: transparent; min-width: 0; text-transform: uppercase"></label>
+<label style="display: flex; flex-direction: column; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.75); border-left: 1px solid rgba(255,255,255,0.22)">Email<input type="email" value="hendra.gunawan@gmail.com" style="border: 0; padding: 4px 0 0; font: inherit; font-size: 16px; font-weight: 600; color: #fff; background: transparent; min-width: 0"></label>
+<button type="button" onClick="{{find}}" style="min-height: 56px; border: 0; border-radius: 16px; background: #EE8A3C; color: #1E1B18; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px; text-transform: uppercase; cursor: pointer">Cari</button>
+</form>
+</div>
+</section>
+</div>
+
+<main style="padding: 36px 24px 80px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{notFound}}" hint-placeholder-val="{{false}}">
+<div role="alert" style="padding: 22px 24px; border-radius: 22px; background: #fff; border: 2px solid #B4342F; display: flex; flex-direction: column; gap: 4px">
+<strong>Pesanan tidak ditemukan</strong>
+<span style="color: #6B625A">Cek lagi 6 huruf kode booking dan email-nya. Masih bingung? Tanya kami lewat WhatsApp.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{found}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<article style="flex: 999 1 560px; min-width: 0; display: flex; border-radius: 30px; overflow: hidden; background: #fff">
+<div style="flex: 0 0 150px; box-sizing: border-box; padding: 24px 18px; background: #EE8A3C; color: #1E1B18; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; line-height: 1"><span style="font-weight: 700">Jumat, Okt</span><strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 64px">16</strong></span>
+<span style="font-weight: 700; font-size: 15px">sampai Min, 18 Okt</span>
+</div>
+<div style="flex: 1; min-width: 0; padding: 24px 26px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.1em; color: #6B625A">JT8WE5</span>
+<h2 style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; text-transform: uppercase">Namu 21 Twin</h2>
+<span style="color: #6B625A">Hendra Gunawan, 2 tamu, 2 malam</span>
+</div>
+<span style="padding: 6px 12px; border-radius: 999px; background: #DDF5E8; color: #146C43; font-size: 14px; font-weight: 700">Lunas, tiba hari ini</span>
+</div>
+<ol aria-label="Status pesanan" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<li style="display: flex; flex-direction: column; gap: 6px"><span aria-hidden="true" style="height: 6px; border-radius: 999px; background: #1E1B18"></span><strong style="font-size: 14px">Dipesan</strong><span style="font-size: 13px; color: #6B625A">Sab 10 Okt, 20.10</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px"><span aria-hidden="true" style="height: 6px; border-radius: 999px; background: #1E1B18"></span><strong style="font-size: 14px">Lunas</strong><span style="font-size: 13px; color: #6B625A">QRIS, Sab 10 Okt, 20.30</span></li>
+<li aria-current="step" style="display: flex; flex-direction: column; gap: 6px"><span aria-hidden="true" style="height: 6px; border-radius: 999px; background: #EE8A3C"></span><strong style="font-size: 14px">Check-in</strong><span style="font-size: 13px; color: #6B625A">Hari ini, mulai 14.00</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px"><span aria-hidden="true" style="height: 6px; border-radius: 999px; background: #E2DCD3"></span><strong style="font-size: 14px">Check-out</strong><span style="font-size: 13px; color: #6B625A">Min 18 Okt, 12.00</span></li>
+</ol>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-top: 16px; border-top: 1px solid #ECE6DE">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: #F4F1EC">
+<span style="font-size: 13px; font-weight: 700; color: #6B625A">Rincian harga</span>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px"><span>Jum, 16 Okt</span><span>Rp 395.000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; font-size: 15px"><span>Sab, 17 Okt</span><span>Rp 395.000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid #E2DCD3"><strong>Total dibayar</strong><strong>Rp 790.000</strong></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: #F4F1EC">
+<span style="font-size: 13px; font-weight: 700; color: #6B625A">Nomor kamar</span>
+<strong style="font-size: 15px">Diberikan resepsionis saat check-in</strong>
+<span style="font-size: 13px; font-weight: 700; color: #6B625A; margin-top: 4px">Sarapan</span>
+<strong style="font-size: 15px">Termasuk untuk 2 orang</strong>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 16px; border: 1.5px dashed #E2DCD3">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; color: #6B625A">Catatanmu untuk resepsionis</span>
+<button type="button" style="min-height: 36px; padding: 0 8px; border: 0; background: transparent; color: #B4531A; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Ubah</button>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Check-in agak telat, sekitar jam 9 malam kalau kereta terlambat.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; color: #6B625A">Perkiraan jam tiba<select style="min-height: 48px; padding: 0 12px; border: 1.5px solid #E2DCD3; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 500; color: #1E1B18; background: #fff"><option>14.00 sampai 16.00</option><option>18.00 sampai 21.00</option><option>Setelah 21.00</option></select></label>
+<button type="button" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: #1E1B18; color: #fff; font: inherit; font-weight: 700; cursor: pointer">Simpan</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #ECE6DE">
+<a href="https://wa.me/" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #E2DCD3; color: #1E1B18; text-decoration: none; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M20 11.6A8.4 8.4 0 0 1 7.6 19L3.5 20.5 5 16.6A8.4 8.4 0 1 1 20 11.6z"></path></svg>Chat resepsionis</a>
+<button type="button" style="min-height: 46px; padding: 0 8px; border: 0; background: transparent; color: #B4342F; font: inherit; font-weight: 600; cursor: pointer">Batalkan pesanan</button>
+</div>
+</div>
+</article>
+
+<aside style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 22px; border-radius: 26px; background: #1E1B18; color: #fff; display: flex; flex-direction: column; gap: 12px">
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase">Saat tiba</strong>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: rgba(255,255,255,0.88); font-size: 15px">
+<li>Bawa KTP sesuai nama pemesan.</li>
+<li>Siapkan deposit Rp 50.000, tunai atau debit.</li>
+<li>Parkir mobil di gang muat 4–5 mobil. Kabari kami kalau bawa mobil.</li>
+</ul>
+<address style="font-style: normal; font-size: 15px; color: rgba(255,255,255,0.78)">Jl. Lasem No. 03, Oro-oro Dowo, Klojen, Malang</address>
+<a href="https://maps.google.com/" style="display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.35); color: #fff; text-decoration: none; font-weight: 700">Buka di Google Maps</a>
+</div>
+<div style="padding: 22px; border-radius: 26px; background: #fff; display: flex; flex-direction: column; gap: 8px; color: #6B625A">
+<strong style="color: #1E1B18">Ulasan</strong>
+<span style="font-size: 15px">Form ulasan terbuka setelah kamu check-out hari Minggu.</span>
+<div aria-hidden="true" style="display: flex; gap: 4px"><svg width="22" height="22" viewBox="0 0 24 24" style="fill: #E2DCD3"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" style="fill: #E2DCD3"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" style="fill: #E2DCD3"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" style="fill: #E2DCD3"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" style="fill: #E2DCD3"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg></div>
+</div>
+</aside>
+</div>
+</sc-if>
+<div style="display: flex; gap: 8px; font-size: 14px; color: #6B625A">
+<span>Lihat state lain (demo):</span>
+<button type="button" onClick="{{showFound}}" style="min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid #E2DCD3; background: #fff; font: inherit; font-size: 14px; cursor: pointer">Ditemukan</button>
+<button type="button" onClick="{{showMissing}}" style="min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid #E2DCD3; background: #fff; font: inherit; font-size: 14px; cursor: pointer">Tidak ditemukan</button>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { result: 'found' };
+  }
+  renderVals() {
+    return {
+      found: this.state.result === 'found',
+      notFound: this.state.result === 'missing',
+      find: () => this.setState({ result: 'found' }),
+      showFound: () => this.setState({ result: 'found' }),
+      showMissing: () => this.setState({ result: 'missing' })
+    };
+  }
+}
+</script>
+</body>
+</html>

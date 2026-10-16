@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Admin: kamar dan tarif</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Unbounded:wght@500..900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F1EC}
+button,input,select,textarea{font-family:inherit}
+a{color:#B4531A}a:hover{color:#1E1B18}
+nav a,button,a[style*="min-height"],tbody tr,section [style*="border-radius: 22px"]{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .2s,color .2s}
+@media (hover:hover){nav[aria-label="Menu admin"] a:not([aria-current]):hover{background:rgba(255,255,255,.08);color:#fff}button:not(:disabled):hover{transform:translateY(-2px)}:is(a,button)[style*="background: #EE8A3C"]:hover{box-shadow:0 12px 28px rgba(238,138,60,.4)}tbody tr:hover{background:#FAF7F3}section [style*="border-radius: 22px"]:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,27,24,.12)}}
+button:not(:disabled):active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #1E1B18; background: #F4F1EC; font-size: 16px; line-height: 1.5">
+<aside style="flex: 1 1 220px; box-sizing: border-box; background: #1E1B18; color: #fff; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; gap: 10px; padding: 0 8px">
+<span style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 0.8; color: #EE8A3C; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif"><span style="font-weight: 700; font-size: 32px">namu</span><span style="font-weight: 600; font-size: 11px; font-style: italic; margin-top: 3px">guesthouse</span></span>
+<span style="padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.14); font-size: 13px; font-weight: 600">Admin</span>
+</div>
+<nav aria-label="Menu admin" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="A-Dashboard.dc.html" style="flex: 1 1 180px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Hari ini</a>
+<a href="A-Calendar.dc.html" style="flex: 1 1 180px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Kalender kamar</a>
+<a href="A-Reservations.dc.html" style="flex: 1 1 180px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"></path><path d="M14 5v12"></path></svg>Reservasi</a>
+<a href="A-Rooms.dc.html" aria-current="page" style="flex: 1 1 180px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: #EE8A3C; color: #1E1B18; text-decoration: none; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M3 18v2M21 18v2M6 10V6h5v4"></path></svg>Kamar dan tarif</a>
+</nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 8px 0; border-top: 1px solid rgba(255,255,255,0.18)">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #EE8A3C; color: #1E1B18; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">PN</span>
+<span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 600">[NAMA PEMILIK]</span><span style="font-size: 14px; color: rgba(255,255,255,0.72)">Owner</span></span>
+<a href="A-Login.dc.html" style="margin-left: auto; color: rgba(255,255,255,0.78); text-decoration: none; padding: 10px 4px; font-size: 15px">Keluar</a>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 28px">
+<div>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; font-size: 47px; line-height: 0.9">Kamar dan tarif</h1>
+<p style="margin: 4px 0 0; color: #6B625A">Tarif baru berlaku untuk pesanan berikutnya. Pesanan yang sudah ada tetap memakai harga saat dipesan.</p>
+</div>
+
+<section aria-labelledby="hk-title" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="hk-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase">Status kamar</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<sc-for list="{{rooms}}" as="r" hint-placeholder-count="5">
+<div style="padding: 18px; border-radius: 22px; background: #fff; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px">{{r.no}}</strong><span style="font-size: 13px; color: #6B625A">Lt. {{r.floor}}</span></div>
+<span style="font-size: 14px; color: #6B625A">{{r.type}}</span>
+<span style="font-size: 14px; font-weight: 600">{{r.guest}}</span>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #6B625A">Kebersihan<select onChange="{{r.change}}" style="min-height: 44px; border-radius: 12px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 700; {{r.selStyle}}"><option selected="{{r.s1}}">Siap</option><option selected="{{r.s2}}">Dibersihkan</option><option selected="{{r.s3}}">Perbaikan</option></select></label>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="rate-title" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="rate-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase">Tipe kamar dan tarif dasar</h2>
+<div style="overflow-x: auto; background: #fff; border-radius: 24px">
+<table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="text-align: left; color: #6B625A; font-size: 13px"><th scope="col" style="padding: 14px 18px">Tipe</th><th scope="col" style="padding: 14px 10px">Kasur dan kapasitas</th><th scope="col" style="padding: 14px 10px">Kamar</th><th scope="col" style="padding: 14px 10px">Minggu–Kamis</th><th scope="col" style="padding: 14px 10px">Jumat–Sabtu</th><th scope="col" style="padding: 14px 18px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Aksi</span></th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #ECE6DE"><th scope="row" style="padding: 12px 18px; text-align: left">Namu 21 Twin</th><td style="padding: 12px 10px">2 single bed, 2 tamu, 21 m²</td><td style="padding: 12px 10px">01, 02</td><td style="padding: 12px 10px"><input type="text" aria-label="Tarif Minggu sampai Kamis, Namu 21 Twin" value="350.000" style="width: 120px; min-height: 42px; border: 1.5px solid #E2DCD3; border-radius: 10px; padding: 0 10px; font: inherit"></td><td style="padding: 12px 10px"><input type="text" aria-label="Tarif Jumat dan Sabtu, Namu 21 Twin" value="395.000" style="width: 120px; min-height: 42px; border: 1.5px solid #E2DCD3; border-radius: 10px; padding: 0 10px; font: inherit"></td><td style="padding: 12px 18px"><button type="button" style="min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #1E1B18; background: #fff; font: inherit; font-weight: 700; cursor: pointer">Simpan</button></td></tr>
+<tr style="border-top: 1px solid #ECE6DE"><th scope="row" style="padding: 12px 18px; text-align: left">Namu 21 King</th><td style="padding: 12px 10px">1 king bed, 2 tamu, 21 m²</td><td style="padding: 12px 10px">03, 04</td><td style="padding: 12px 10px"><input type="text" aria-label="Tarif Minggu sampai Kamis, Namu 21 King" value="395.000" style="width: 120px; min-height: 42px; border: 1.5px solid #E2DCD3; border-radius: 10px; padding: 0 10px; font: inherit"></td><td style="padding: 12px 10px"><input type="text" aria-label="Tarif Jumat dan Sabtu, Namu 21 King" value="445.000" style="width: 120px; min-height: 42px; border: 1.5px solid #E2DCD3; border-radius: 10px; padding: 0 10px; font: inherit"></td><td style="padding: 12px 18px"><button type="button" style="min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #1E1B18; background: #fff; font: inherit; font-weight: 700; cursor: pointer">Simpan</button></td></tr>
+<tr style="border-top: 1px solid #ECE6DE"><th scope="row" style="padding: 12px 18px; text-align: left">Namu 28</th><td style="padding: 12px 10px">2 queen bed, 4 tamu, 28 m²</td><td style="padding: 12px 10px">05</td><td style="padding: 12px 10px"><input type="text" aria-label="Tarif Minggu sampai Kamis, Namu 28" value="595.000" style="width: 120px; min-height: 42px; border: 1.5px solid #E2DCD3; border-radius: 10px; padding: 0 10px; font: inherit"></td><td style="padding: 12px 10px"><input type="text" aria-label="Tarif Jumat dan Sabtu, Namu 28" value="675.000" style="width: 120px; min-height: 42px; border: 1.5px solid #E2DCD3; border-radius: 10px; padding: 0 10px; font: inherit"></td><td style="padding: 12px 18px"><button type="button" style="min-height: 42px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #1E1B18; background: #fff; font: inherit; font-weight: 700; cursor: pointer">Simpan</button></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-labelledby="ov-title" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 id="ov-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase">Harga khusus</h2>
+<div style="background: #fff; border-radius: 24px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 16px 18px; border-bottom: 1px solid #ECE6DE"><span><strong>Libur Natal dan Tahun Baru</strong><br><span style="font-size: 14px; color: #6B625A">24 Des 2026 sampai 1 Jan 2027</span></span><span style="font-size: 14px; text-align: right">Twin Rp 450.000<br>King Rp 525.000<br>Namu 28 Rp 795.000</span></div>
+<p style="margin: 0; padding: 14px 18px; font-size: 14px; color: #6B625A">Dua harga khusus untuk tipe yang sama tidak boleh tanggalnya bertumpuk. Database akan menolaknya.</p>
+</div>
+</section>
+<form aria-labelledby="add-title" style="flex: 1 1 340px; box-sizing: border-box; padding: 22px; border-radius: 24px; background: #1E1B18; color: #fff; display: flex; flex-direction: column; gap: 12px">
+<h2 id="add-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase">Tambah harga khusus</h2>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Nama periode<input type="text" placeholder="Misalnya Wisuda kampus" style="min-height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #fff; padding: 0 12px; font: inherit"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Dari<input type="date" value="2026-11-20" style="min-height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #fff; padding: 0 10px; font: inherit"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Sampai<input type="date" value="2026-11-22" style="min-height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #fff; padding: 0 10px; font: inherit"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Tipe kamar<select style="min-height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: #2A2622; color: #fff; padding: 0 10px; font: inherit"><option>Namu 21 Twin</option><option>Namu 21 King</option><option>Namu 28</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Harga per malam<input type="text" placeholder="Rp" style="min-height: 46px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #fff; padding: 0 12px; font: inherit"></label>
+<button type="button" style="min-height: 50px; border-radius: 14px; border: 0; background: #EE8A3C; color: #1E1B18; font: inherit; font-weight: 800; cursor: pointer">Simpan harga khusus</button>
+</form>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { hk: { '01': 'Siap', '02': 'Siap', '03': 'Dibersihkan', '04': 'Siap', '05': 'Siap' } };
+  }
+  renderVals() {
+    const R = [
+      ['01', 1, 'Namu 21 Twin', 'Hendra Gunawan tiba hari ini'],
+      ['02', 1, 'Namu 21 Twin', 'Laras Ayuningtyas menginap'],
+      ['03', 2, 'Namu 21 King', 'Putri Anggraini tiba 19.00'],
+      ['04', 2, 'Namu 21 King', 'Clara Wijaya pulang hari ini'],
+      ['05', 2, 'Namu 28', 'Bagus Prakoso menginap']
+    ];
+    const S = {
+      Siap: 'border: 1.5px solid #9BD3B0; background: #E4EFE8; color: #146C43;',
+      Dibersihkan: 'border: 1.5px dashed #8A6A00; background: #FFF1BF; color: #4A3800;',
+      Perbaikan: 'border: 1.5px solid #E2DCD3; background: #EEEAE4; color: #6B625A;'
+    };
+    return {
+      rooms: R.map((r) => {
+        const v = this.state.hk[r[0]];
+        return {
+          no: r[0], floor: r[1], type: r[2], guest: r[3], selStyle: S[v],
+          s1: v === 'Siap', s2: v === 'Dibersihkan', s3: v === 'Perbaikan',
+          change: (e) => { const hk = Object.assign({}, this.state.hk); hk[r[0]] = e.target.value; this.setState({ hk: hk }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

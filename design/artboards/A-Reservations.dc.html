@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Admin: reservasi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600..700&amp;family=JetBrains+Mono:wght@700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Unbounded:wght@500..900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F1EC}
+button,input,select,textarea{font-family:inherit}
+a{color:#B4531A}a:hover{color:#1E1B18}
+nav a,button,a[style*="min-height"],tbody tr{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .2s,color .2s}
+@media (hover:hover){nav[aria-label="Menu admin"] a:not([aria-current]):hover{background:rgba(255,255,255,.08);color:#fff}button[style*="min-height"]:not(:disabled):hover{transform:translateY(-2px)}:is(a,button)[style*="background: #EE8A3C"]:hover{box-shadow:0 12px 28px rgba(238,138,60,.4)}tbody tr:hover{background:#FAF7F3}}
+button:not(:disabled):active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #1E1B18; background: #F4F1EC; font-size: 16px; line-height: 1.5">
+<aside style="flex: 1 1 220px; box-sizing: border-box; background: #1E1B18; color: #fff; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: flex-end; gap: 10px; padding: 0 8px">
+<span style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 0.8; color: #EE8A3C; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif"><span style="font-weight: 700; font-size: 32px">namu</span><span style="font-weight: 600; font-size: 11px; font-style: italic; margin-top: 3px">guesthouse</span></span>
+<span style="padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,0.14); font-size: 13px; font-weight: 600">Admin</span>
+</div>
+<nav aria-label="Menu admin" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="A-Dashboard.dc.html" style="flex: 1 1 180px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Hari ini</a>
+<a href="A-Calendar.dc.html" style="flex: 1 1 180px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Kalender kamar</a>
+<a href="A-Reservations.dc.html" aria-current="page" style="flex: 1 1 180px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: #EE8A3C; color: #1E1B18; text-decoration: none; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"></path><path d="M14 5v12"></path></svg>Reservasi</a>
+<a href="A-Rooms.dc.html" style="flex: 1 1 180px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M3 18v2M21 18v2M6 10V6h5v4"></path></svg>Kamar dan tarif</a>
+</nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 8px 0; border-top: 1px solid rgba(255,255,255,0.18)">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #EE8A3C; color: #1E1B18; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">RS</span>
+<span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 600">[NAMA STAF]</span><span style="font-size: 14px; color: rgba(255,255,255,0.72)">Resepsionis</span></span>
+<a href="A-Login.dc.html" style="margin-left: auto; color: rgba(255,255,255,0.78); text-decoration: none; padding: 10px 4px; font-size: 15px">Keluar</a>
+</div>
+</aside>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 56px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<h1 style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; font-size: 47px; line-height: 0.9">Reservasi</h1>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #6B625A">Cari nama, email, atau kode
+<input type="search" placeholder="Misalnya JT8WE5" style="min-height: 46px; min-width: 280px; border: 1.5px solid #E2DCD3; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 16px; color: #1E1B18; background: #fff"></label>
+</div>
+<div role="group" aria-label="Filter status" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #E2DCD3; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; {{f.style}}">{{f.label}}</button></sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; overflow-x: auto; background: #fff; border-radius: 24px">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px">
+<thead>
+<tr style="text-align: left; color: #6B625A; font-size: 13px">
+<th scope="col" style="padding: 14px 16px; font-weight: 700">Kode</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 700">Tamu</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 700">Kamar</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 700">Tanggal</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 700; text-align: right">Total</th>
+<th scope="col" style="padding: 14px 16px; font-weight: 700">Status</th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<tr style="border-top: 1px solid #ECE6DE; {{r.rowStyle}}">
+<td style="padding: 12px 16px"><button type="button" onClick="{{r.pick}}" aria-label="Buka {{r.code}}" style="border: 0; background: transparent; padding: 4px 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #1E1B18; cursor: pointer">{{r.code}}</button></td>
+<td style="padding: 12px 10px"><strong style="display: block">{{r.guest}}</strong><span style="font-size: 13px; color: #6B625A">{{r.city}}</span></td>
+<td style="padding: 12px 10px">{{r.room}}<span style="display: block; font-size: 13px; color: #6B625A">{{r.type}}</span></td>
+<td style="padding: 12px 10px">{{r.dates}}<span style="display: block; font-size: 13px; color: #6B625A">{{r.nights}}</span></td>
+<td style="padding: 12px 10px; text-align: right; font-weight: 700; white-space: nowrap">{{r.total}}</td>
+<td style="padding: 12px 16px"><span style="display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; {{r.chip}}">{{r.statusText}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 28px; text-align: center; color: #6B625A">Tidak ada reservasi dengan status ini.</p></sc-if>
+</div>
+
+<aside aria-label="Detail reservasi" style="flex: 1 1 320px; box-sizing: border-box; padding: 24px; border-radius: 26px; background: #1E1B18; color: #fff; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.08em; color: #EE8A3C; font-size: 20px">{{d.code}}</span>
+<span style="padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; {{d.chip}}">{{d.statusText}}</span>
+</div>
+<div style="display: flex; flex-direction: column; line-height: 1.35">
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase">{{d.guest}}</strong>
+<span style="font-size: 14px; color: rgba(255,255,255,0.78)">{{d.contact}}</span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px">
+<div><dt style="color: rgba(255,255,255,0.7)">Kamar</dt><dd style="margin: 0; font-weight: 700">{{d.room}}</dd></div>
+<div><dt style="color: rgba(255,255,255,0.7)">Tamu</dt><dd style="margin: 0; font-weight: 700">{{d.guests}}</dd></div>
+<div><dt style="color: rgba(255,255,255,0.7)">Check-in</dt><dd style="margin: 0; font-weight: 700">{{d.in}}</dd></div>
+<div><dt style="color: rgba(255,255,255,0.7)">Check-out</dt><dd style="margin: 0; font-weight: 700">{{d.out}}</dd></div>
+<div style="grid-column: span 2"><dt style="color: rgba(255,255,255,0.7)">Pembayaran</dt><dd style="margin: 0; font-weight: 700">{{d.pay}}</dd></div>
+<sc-if value="{{d.hasNote}}" hint-placeholder-val="{{true}}"><div style="grid-column: span 2"><dt style="color: rgba(255,255,255,0.7)">Permintaan</dt><dd style="margin: 0">{{d.note}}</dd></div></sc-if>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-if value="{{d.canPay}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{d.toPaid}}" style="flex: 1 1 140px; min-height: 48px; border-radius: 14px; border: 0; background: #EE8A3C; color: #1E1B18; font: inherit; font-weight: 800; cursor: pointer">Konfirmasi bayar</button></sc-if>
+<sc-if value="{{d.canIn}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{d.toIn}}" style="flex: 1 1 140px; min-height: 48px; border-radius: 14px; border: 0; background: #EE8A3C; color: #1E1B18; font: inherit; font-weight: 800; cursor: pointer">Check-in + deposit</button></sc-if>
+<sc-if value="{{d.canOut}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{d.toOut}}" style="flex: 1 1 140px; min-height: 48px; border-radius: 14px; border: 0; background: #EE8A3C; color: #1E1B18; font: inherit; font-weight: 800; cursor: pointer">Check-out, kembalikan deposit</button></sc-if>
+<sc-if value="{{d.canCancel}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{d.toCancel}}" style="min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.35); background: transparent; color: #fff; font: inherit; font-weight: 700; cursor: pointer">Batalkan</button></sc-if>
+</div>
+<span style="font-size: 13px; color: rgba(255,255,255,0.65)">Status hanya bisa maju: menunggu bayar, lunas, menginap, selesai. Database menolak lompatan lain.</span>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', sel: 10, st: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const D = [
+      [16, 'MH9PT5', 'Fajar Nugroho', 'Bandung', 'Kamar 02', 'Namu 21 Twin', 'Jum 30 Okt sampai Min 1 Nov', 2, 2, 790000, 'Confirmed', 'QRIS, 15 Okt 22.30', '', '0813 3120 0103'],
+      [15, 'JT3NH9', 'Yusuf Maulana', 'Madiun', 'Kamar 01', 'Namu 21 Twin', 'Sab 24 sampai Min 25 Okt', 1, 1, 395000, 'Pending', 'Belum bayar, batas 09.30', '', '0813 3120 0113'],
+      [14, 'CM6VU8', 'Ayu Wulandari', 'Jakarta', 'Kamar 03', 'Namu 21 King', 'Jum 23 sampai Min 25 Okt', 2, 2, 890000, 'Confirmed', 'QRIS, 14 Okt 09.20', '', '0813 3120 0102'],
+      [12, 'PN5KF3', 'Dewa Saputra', 'Surabaya', 'Kamar 04', 'Namu 21 King', 'Sab 17 sampai Sen 19 Okt', 2, 2, 840000, 'Pending', 'Belum bayar, batas 10.10', '', '0813 3120 0111'],
+      [13, 'BR7MJ4', 'Nabila Zahra', 'Bogor', 'Kamar 05', 'Namu 28', 'Sab 17 sampai Sen 19 Okt', 2, 4, 1270000, 'Confirmed', 'QRIS, 12 Okt 18.55', 'Datang dengan dua anak kecil.', '0813 3120 0112'],
+      [6, 'CM9RB1', 'Sinta Maharani', 'Denpasar', 'Kamar 03', 'Namu 21 King', 'Sab 17 sampai Min 18 Okt', 1, 2, 445000, 'Cancelled', 'Dibatalkan sebelum bayar', '', '0813 3120 0106'],
+      [10, 'JT8WE5', 'Hendra Gunawan', 'Jakarta', 'Kamar 01', 'Namu 21 Twin', 'Jum 16 sampai Min 18 Okt', 2, 2, 790000, 'Confirmed', 'QRIS Rp 790.000, 10 Okt 20.30', 'Check-in agak telat, sekitar jam 9 malam kalau kereta terlambat.', '0813 3120 0109'],
+      [11, 'CM2YA7', 'Putri Anggraini', 'Kediri', 'Kamar 03', 'Namu 21 King', 'Jum 16 sampai Sab 17 Okt', 1, 1, 445000, 'Confirmed', 'QRIS, 11 Okt 08.15', '', '0813 3120 0110'],
+      [8, 'MH6DN2', 'Laras Ayuningtyas', 'Solo', 'Kamar 02', 'Namu 21 Twin', 'Kam 15 sampai Sab 17 Okt', 2, 1, 745000, 'CheckedIn', 'QRIS, deposit Rp 50.000 debit', '', '0813 3120 0108'],
+      [7, 'BR3HV6', 'Bagus Prakoso', 'Sidoarjo', 'Kamar 05', 'Namu 28', 'Rab 14 sampai Sab 17 Okt', 3, 3, 1865000, 'CheckedIn', 'QRIS, deposit Rp 50.000 tunai', 'Extra bantal satu.', '0813 3120 0107'],
+      [9, 'PN4GS8', 'Clara Wijaya', 'Balikpapan', 'Kamar 04', 'Namu 21 King', 'Rab 14 sampai Jum 16 Okt', 2, 2, 790000, 'CheckedIn', 'Transfer, deposit Rp 50.000 tunai', '', '0813 3120 0114'],
+      [5, 'PN7XC4', 'Kevin Halim', 'Semarang', 'Kamar 04', 'Namu 21 King', 'Sab 10 sampai Sen 12 Okt', 2, 2, 840000, 'CheckedOut', 'QRIS, deposit dikembalikan', '', '0813 3120 0105'],
+      [4, 'MH2LP9', 'Melati Hasanah', 'Yogyakarta', 'Kamar 02', 'Namu 21 Twin', 'Jum 9 sampai Min 11 Okt', 2, 2, 790000, 'CheckedOut', 'QRIS, deposit dikembalikan', '', '0813 3120 0104'],
+      [3, 'CM5TZ7', 'Fajar Nugroho', 'Bandung', 'Kamar 03', 'Namu 21 King', 'Jum 2 sampai Min 4 Okt', 2, 1, 890000, 'CheckedOut', 'Transfer, deposit dikembalikan', '', '0813 3120 0103'],
+      [2, 'BR8QW3', 'Ayu Wulandari', 'Jakarta', 'Kamar 05', 'Namu 28', 'Jum 25 sampai Min 27 Sep', 2, 4, 1350000, 'CheckedOut', 'QRIS, deposit dikembalikan', 'Butuh tempat parkir untuk 1 mobil.', '0813 3120 0102'],
+      [1, 'JT4K2M', 'Rizky Ramadhan', 'Surabaya', 'Kamar 01', 'Namu 21 Twin', 'Jum 18 sampai Min 20 Sep', 2, 2, 790000, 'CheckedOut', 'QRIS, deposit dikembalikan', '', '0813 3120 0101']
+    ];
+    const CHIP = {
+      Pending: ['background: #FFF1BF; color: #6B5200;', 'Menunggu bayar'],
+      Confirmed: ['background: #FBE7D6; color: #8A3E0F;', 'Lunas'],
+      CheckedIn: ['background: #1E1B18; color: #fff;', 'Menginap'],
+      CheckedOut: ['background: #E4EFE8; color: #146C43;', 'Selesai'],
+      Cancelled: ['background: #EEEAE4; color: #6B625A;', 'Dibatalkan']
+    };
+    const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    const statusOf = (r) => s.st[r[0]] || r[10];
+    const setSt = (id, v) => { const st = Object.assign({}, this.state.st); st[id] = v; this.setState({ st: st }); };
+    const all = D.map((r) => ({ r: r, status: statusOf(r) }));
+    const rows = all.filter((x) => s.filter === 'all' || x.status === s.filter).map((x) => ({
+      code: x.r[1], guest: x.r[2], city: x.r[3], room: x.r[4], type: x.r[5], dates: x.r[6], nights: x.r[7] + ' malam, ' + x.r[8] + ' tamu',
+      total: rp(x.r[9]), chip: CHIP[x.status][0], statusText: CHIP[x.status][1],
+      rowStyle: x.r[0] === s.sel ? 'background: #FDF3EA;' : '',
+      pick: () => this.setState({ sel: x.r[0] })
+    }));
+    const cur = all.find((x) => x.r[0] === s.sel) || all[0];
+    const c = cur.r;
+    const st = cur.status;
+    const F = [['all', 'Semua'], ['Pending', 'Menunggu bayar'], ['Confirmed', 'Lunas'], ['CheckedIn', 'Menginap'], ['CheckedOut', 'Selesai'], ['Cancelled', 'Dibatalkan']];
+    const count = (k) => all.filter((x) => k === 'all' || x.status === k).length;
+    const parts = c[6].split(' sampai ');
+    return {
+      rows: rows,
+      empty: rows.length === 0,
+      filters: F.map((f) => ({
+        label: f[1] + ' (' + count(f[0]) + ')',
+        pressed: s.filter === f[0] ? 'true' : 'false',
+        style: s.filter === f[0] ? 'background: #1E1B18; color: #fff; border-color: #1E1B18;' : 'background: #fff; color: #1E1B18;',
+        pick: () => this.setState({ filter: f[0] })
+      })),
+      d: {
+        code: c[1], guest: c[2], contact: c[3] + ', WA ' + c[13], room: c[4] + ', ' + c[5], guests: c[8] + ' orang',
+        in: parts[0] + ', 14.00', out: parts[1] + ', 12.00', pay: rp(c[9]) + '. ' + c[11],
+        note: c[12], hasNote: !!c[12],
+        chip: CHIP[st][0], statusText: CHIP[st][1],
+        canPay: st === 'Pending', canIn: st === 'Confirmed', canOut: st === 'CheckedIn', canCancel: st === 'Pending' || st === 'Confirmed',
+        toPaid: () => setSt(c[0], 'Confirmed'),
+        toIn: () => setSt(c[0], 'CheckedIn'),
+        toOut: () => setSt(c[0], 'CheckedOut'),
+        toCancel: () => setSt(c[0], 'Cancelled')
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

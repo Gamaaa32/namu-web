@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Data tamu dan pembayaran</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Unbounded:wght@500..900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F1EC}
+button,input,select,textarea{font-family:inherit}
+a{color:#B4531A}a:hover{color:#1E1B18}
+nav a,a:has(> img),article,figure,ul[style*="grid"]>li,button,a[style*="min-height"],tbody tr{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .2s,color .2s}
+a:has(> img)>img,article img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){nav[aria-label="Menu utama"] a:not([aria-current]):hover{background:rgba(255,255,255,.16);color:#fff}nav[aria-label="Menu admin"] a:not([aria-current]):hover{background:rgba(255,255,255,.08);color:#fff}a:has(> img):hover,article:hover,figure:hover,ul[style*="grid"]>li:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,24,.16)}a:has(> img):hover>img,article:hover img{transform:scale(1.06)}button:not(:disabled):hover,a[style*="min-height"]:hover{transform:translateY(-2px)}:is(a,button)[style*="background: #EE8A3C"]:hover{box-shadow:0 12px 28px rgba(238,138,60,.4)}tbody tr:hover{background:#FAF7F3}[aria-label="Sekilas tentang Namu"]:hover>div{animation-play-state:paused}}
+button:not(:disabled):active,a[style*="min-height"]:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #1E1B18; background: #F4F1EC; font-size: 17px; line-height: 1.5">
+
+<header style="background: #1E1B18; color: #fff; padding: 18px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="Main.dc.html" aria-label="Namu Guesthouse, beranda" style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 0.8; color: #EE8A3C; text-decoration: none; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif"><span style="font-weight: 700; font-size: 36px">namu</span><span style="font-weight: 600; font-size: 12px; font-style: italic; margin-top: 3px">guesthouse</span></a>
+<ol aria-label="Langkah pemesanan" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 15px">
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8)"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">1</span>Pilih kamar</li>
+<li aria-current="step" style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; color: #1E1B18; font-weight: 700"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #EE8A3C; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">2</span>Data tamu</li>
+<li style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8)"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">3</span>Bayar</li>
+</ol>
+</div>
+</header>
+
+<main style="padding: 36px 24px 80px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<form style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<a href="C-Room.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; padding: 6px 0">Kembali ke Namu 21 King</a>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 56px; line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase">Data tamu</h1>
+<p style="margin: 0; color: #6B625A">Tidak perlu bikin akun. Kode booking dan bukti bayar dikirim ke email dan WhatsApp ini.</p>
+</div>
+
+<fieldset style="margin: 0; padding: 26px; border: 0; border-radius: 26px; background: #fff; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+<legend style="float: left; width: 100%; padding: 0 0 4px; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase">Pemesan</legend>
+<label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Nama lengkap sesuai KTP<input type="text" autocomplete="name" value="Sari Pratiwi" style="min-height: 52px; padding: 0 14px; border: 1.5px solid #E2DCD3; border-radius: 14px; font: inherit; font-weight: 500; font-size: 17px; color: #1E1B18"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Email<input type="email" autocomplete="email" value="sari.pratiwi@gmail.com" style="min-height: 52px; padding: 0 14px; border: 1.5px solid #E2DCD3; border-radius: 14px; font: inherit; font-weight: 500; font-size: 17px; color: #1E1B18"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Nomor WhatsApp<input type="tel" autocomplete="tel" value="0812 3456 7890" style="min-height: 52px; padding: 0 14px; border: 1.5px solid #E2DCD3; border-radius: 14px; font: inherit; font-weight: 500; font-size: 17px; color: #1E1B18"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Kota asal <span style="font-weight: 400; color: #6B625A">(opsional)</span><input type="text" value="Surabaya" style="min-height: 52px; padding: 0 14px; border: 1.5px solid #E2DCD3; border-radius: 14px; font: inherit; font-weight: 500; font-size: 17px; color: #1E1B18"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Perkiraan jam tiba<select style="min-height: 52px; padding: 0 12px; border: 1.5px solid #E2DCD3; border-radius: 14px; font: inherit; font-weight: 500; font-size: 17px; color: #1E1B18; background: #fff"><option>14.00 sampai 16.00</option><option>16.00 sampai 18.00</option><option>18.00 sampai 21.00</option><option>Setelah 21.00</option></select></label>
+<label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px">Permintaan khusus <span style="font-weight: 400; color: #6B625A">(opsional, maksimal 300 karakter)</span><textarea rows="3" placeholder="Misalnya: butuh parkir mobil, bantal tambahan" style="padding: 12px 14px; border: 1.5px solid #E2DCD3; border-radius: 14px; font: inherit; font-size: 17px; color: #1E1B18; resize: vertical"></textarea></label>
+</fieldset>
+
+<fieldset style="margin: 0; padding: 26px; border: 0; border-radius: 26px; background: #fff; display: flex; flex-direction: column; gap: 12px">
+<legend style="float: left; width: 100%; padding: 0 0 4px; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 18px; text-transform: uppercase">Metode bayar</legend>
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="2">
+<label style="display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 18px; border-radius: 16px; cursor: pointer; {{m.style}}"><input type="radio" name="method" checked="{{m.checked}}" onClick="{{m.pick}}" style="width: 20px; height: 20px; accent-color: #B4531A"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong>{{m.title}}</strong><span style="font-size: 14px; color: #6B625A">{{m.desc}}</span></span></label>
+</sc-for>
+</fieldset>
+
+<label style="display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #4A433D"><input type="checkbox" checked style="width: 22px; height: 22px; margin-top: 1px; accent-color: #B4531A; flex: none">Saya setuju dengan aturan menginap: check-in 14.00, check-out 12.00, deposit Rp 50.000 di tempat, dan [KEBIJAKAN PEMBATALAN NAMU].</label>
+</form>
+
+<aside aria-label="Ringkasan pesanan" style="flex: 1 1 380px; position: relative; overflow: hidden; border-radius: 34px; background: #1E1B18; color: #fff; padding: 18px; box-sizing: border-box; min-height: 640px; display: flex; flex-direction: column; justify-content: flex-end">
+<img src="/_blob/1398bdc727d98d97839e8a4cb2a18d6c" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,27,24,0) 20%, rgba(30,27,24,0.55) 100%)"></div>
+<div style="position: relative; padding: 24px; border-radius: 28px; background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.03) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,0.55); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); border: 1px solid rgba(255,255,255,0.32); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(255,255,255,0.12), 0 30px 70px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; white-space: nowrap">Namu 21 King</strong>
+<span style="flex: none; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 13px; font-weight: 600">2 tamu</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 18px; border: 1px solid rgba(255,255,255,0.22); overflow: hidden">
+<span style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; line-height: 1.25"><span style="font-size: 12px; color: rgba(255,255,255,0.72)">Check-in</span><strong style="font-size: 17px">Sab, 17 Okt</strong><span style="font-size: 13px; color: rgba(255,255,255,0.8)">mulai 14.00</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; line-height: 1.25; border-left: 1px solid rgba(255,255,255,0.22)"><span style="font-size: 12px; color: rgba(255,255,255,0.72)">Check-out</span><strong style="font-size: 17px">Sen, 19 Okt</strong><span style="font-size: 13px; color: rgba(255,255,255,0.8)">sebelum 12.00</span></span>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><dt style="display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.85)">Sab, 17 Okt<span style="padding: 2px 8px; border-radius: 999px; background: rgba(238,138,60,0.22); color: #F5A866; font-size: 12px; font-weight: 700">Weekend</span></dt><dd style="margin: 0; white-space: nowrap">Rp 445.000</dd></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><dt style="color: rgba(255,255,255,0.85)">Min, 18 Okt</dt><dd style="margin: 0; white-space: nowrap">Rp 395.000</dd></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><dt style="color: rgba(255,255,255,0.85)">Sarapan 2 orang</dt><dd style="margin: 0; color: #9FD8B5; font-weight: 600">Termasuk</dd></div>
+<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 4px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.25)"><dt style="font-size: 14px; color: rgba(255,255,255,0.78)">Dibayar sekarang, 2 malam</dt><dd style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.15; white-space: nowrap; color: #EE8A3C">Rp 840.000</dd></div>
+</dl>
+<a href="C-Payment.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 58px; border-radius: 18px; background: #EE8A3C; color: #1E1B18; text-decoration: none; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; text-transform: uppercase">Bayar sekarang</a>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.8)">
+<li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 1px; fill: none; stroke: #EE8A3C; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5"></path></svg>Kamar ditahan 2 jam setelah kamu menekan Bayar</li>
+<li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; margin-top: 1px; fill: none; stroke: #EE8A3C; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Deposit Rp 50.000 di tempat, kembali saat check-out</li>
+</ul>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { method: 'qris' };
+  }
+  renderVals() {
+    const M = [
+      ['qris', 'QRIS', 'Scan pakai GoPay, OVO, DANA, ShopeePay, atau mobile banking.'],
+      ['va', 'Transfer bank (virtual account)', 'BCA, BNI, BRI, Mandiri. Nomor VA muncul di langkah berikutnya.']
+    ];
+    return {
+      methods: M.map((m) => ({
+        title: m[1], desc: m[2],
+        checked: this.state.method === m[0],
+        style: this.state.method === m[0] ? 'border: 2px solid #B4531A; background: #FDF3EA;' : 'border: 1.5px solid #E2DCD3; background: #fff;',
+        pick: () => this.setState({ method: m[0] })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

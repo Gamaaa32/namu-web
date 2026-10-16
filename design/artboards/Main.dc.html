@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Beranda Namu Guesthouse</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Unbounded:wght@500..900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F1EC}
+button,input,select,textarea{font-family:inherit}
+a{color:#B4531A}a:hover{color:#1E1B18}
+nav a,a:has(> img),article,figure,ul[style*="grid"]>li,button,a[style*="min-height"],tbody tr{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .2s,color .2s}
+a:has(> img)>img,article img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){nav[aria-label="Menu utama"] a:not([aria-current]):hover{background:rgba(255,255,255,.16);color:#fff}header a[title]:hover{background:rgba(255,255,255,.18);color:#fff}nav[aria-label="Menu admin"] a:not([aria-current]):hover{background:rgba(255,255,255,.08);color:#fff}a:has(> img):hover,article:hover,figure:hover,ul[style*="grid"]>li:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,24,.16)}a:has(> img):hover>img,article:hover img{transform:scale(1.06)}button:not(:disabled):hover,a[style*="min-height"]:hover{transform:translateY(-2px)}:is(a,button)[style*="background: #EE8A3C"]:hover{box-shadow:0 12px 28px rgba(238,138,60,.4)}tbody tr:hover{background:#FAF7F3}[aria-label="Sekilas tentang Namu"]:hover>div{animation-play-state:paused}}
+button:not(:disabled):active,a[style*="min-height"]:active{transform:scale(.97)}
+@keyframes nm-pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes nm-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes nm-dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+section[aria-label="Asisten Namu"] textarea::placeholder{color:rgba(255,255,255,.55)}
+section[aria-label="Asisten Namu"] textarea:focus{outline:none}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+@keyframes nm-ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #1E1B18; background: #F4F1EC; font-size: 17px; line-height: 1.5">
+
+<div style="position: relative; overflow: hidden; background: #1E1B18; color: #fff">
+<img src="/_blob/184b2a5b6acd4296109296b7bc893e8f" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 35%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,27,24,0.94) 0%, rgba(30,27,24,0.74) 46%, rgba(30,27,24,0.18) 100%)"></div>
+<header style="position: relative; padding: 18px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div style="flex: 1 1 0; display: flex"><a href="Main.dc.html" aria-label="Namu Guesthouse, beranda" style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 0.8; color: #EE8A3C; text-decoration: none; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif"><span style="font-weight: 700; font-size: 36px">namu</span><span style="font-weight: 600; font-size: 12px; font-style: italic; margin-top: 3px">guesthouse</span></a></div>
+<nav aria-label="Menu utama" style="flex: 0 1 640px; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 999px; background: linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 60%), rgba(255,255,255,0.08); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 30px rgba(0,0,0,0.25)">
+<a href="C-Search.dc.html" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Kamar</a>
+<a href="#fasilitas" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Fasilitas</a>
+<a href="#lokasi" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Lokasi</a>
+<a href="C-Booking.dc.html" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Cek pesanan</a>
+</nav>
+<div style="flex: 1 1 0; display: flex; justify-content: flex-end"><div style="display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45)"><a href="https://wa.me/" aria-label="Tanya via WhatsApp" title="Tanya via WhatsApp" style="flex: 0 0 44px; height: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.16); color: #fff; text-decoration: none"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M20 11.6A8.4 8.4 0 0 1 7.6 19L3.5 20.5 5 16.6A8.4 8.4 0 1 1 20 11.6z"></path><path d="M9 9.2c.3 2.6 2.2 4.6 4.9 5.2l1.2-1.3 2 .9"></path></svg></a><span aria-hidden="true" style="width: 1px; height: 22px; margin: 0 4px; background: rgba(255,255,255,0.25)"></span><a href="https://www.traveloka.com/id-id/hotel/indonesia/namu-guesthouse-malang-9000000889801" target="_blank" rel="noopener" title="Lihat Namu di Traveloka" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap">Traveloka<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(tab baru)</span></a><a href="https://www.tiket.com/id-id/hotel/indonesia/namu-guesthouse-309001599928518385" target="_blank" rel="noopener" title="Lihat Namu di tiket.com" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap">tiket.com<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(tab baru)</span></a></div></div>
+</div>
+</header>
+
+<section style="position: relative; padding: 64px 24px 80px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px">
+<div style="flex: 1 1 600px; display: flex; flex-direction: column; gap: 26px">
+<span style="align-self: flex-start; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); font-size: 14px; font-weight: 600">Guesthouse 5 kamar di Oro-oro Dowo, Malang</span>
+<h1 style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 80px; line-height: 0.86; letter-spacing: -0.02em; text-transform: uppercase; text-shadow: 0 4px 30px rgba(0,0,0,0.35)">Tenang di tengah kota</h1>
+<p style="margin: 0; max-width: 560px; font-size: 19px; color: rgba(255,255,255,0.88)">Penginapan bergaya industrial dengan vertical garden di tengah Kota Malang. 1,5 km dari pusat kota, sarapan sudah termasuk.</p>
+<form action="C-Search.dc.html" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; padding: 8px; border-radius: 26px; color: #fff; background: linear-gradient(160deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0) 70%), rgba(255,255,255,0.1); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.32); box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.1), 0 24px 60px rgba(0,0,0,0.35)">
+<label style="display: flex; flex-direction: column; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.75)">Check-in
+<select style="border: 0; padding: 4px 0 0; font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: transparent"><option style="color: #1E1B18">Sab, 17 Okt</option><option style="color: #1E1B18">Jum, 16 Okt</option></select>
+</label>
+<label style="display: flex; flex-direction: column; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.75); border-left: 1px solid rgba(255,255,255,0.22)">Check-out
+<select style="border: 0; padding: 4px 0 0; font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: transparent"><option style="color: #1E1B18">Sen, 19 Okt</option><option style="color: #1E1B18">Min, 18 Okt</option></select>
+</label>
+<label style="display: flex; flex-direction: column; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.75); border-left: 1px solid rgba(255,255,255,0.22)">Tamu
+<select style="border: 0; padding: 4px 0 0; font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: transparent"><option style="color: #1E1B18">2 tamu</option><option style="color: #1E1B18">1 tamu</option><option style="color: #1E1B18">3 tamu</option><option style="color: #1E1B18">4 tamu</option></select>
+</label>
+<a href="C-Search.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 16px; background: #EE8A3C; color: #1E1B18; text-decoration: none; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; text-transform: uppercase">Cek kamar</a>
+</form>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 15px">
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); font-weight: 600">Check-in 14.00</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); font-weight: 600">Check-out 12.00</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: #EE8A3C"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg>4,8 di Google, 577 ulasan</span>
+</div>
+</div>
+
+<aside aria-label="Ketersediaan malam ini" style="flex: 0 1 330px; box-sizing: border-box; padding: 24px; border-radius: 30px; color: #fff; background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.03) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,0.35); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); border: 1px solid rgba(255,255,255,0.32); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -1px 0 rgba(255,255,255,0.12), 0 30px 70px rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; color: rgba(255,255,255,0.78)">Malam ini, Jumat 16 Oktober</span>
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase">Sisa 1 kamar</strong>
+<div aria-label="4 dari 5 kamar terisi" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+<span style="height: 10px; border-radius: 999px; background: rgba(255,255,255,0.3)"></span>
+<span style="height: 10px; border-radius: 999px; background: rgba(255,255,255,0.3)"></span>
+<span style="height: 10px; border-radius: 999px; background: rgba(255,255,255,0.3)"></span>
+<span style="height: 10px; border-radius: 999px; background: rgba(255,255,255,0.3)"></span>
+<span style="height: 10px; border-radius: 999px; background: #EE8A3C"></span>
+</div>
+<span style="font-size: 15px; color: rgba(255,255,255,0.88)">Namu 21 King, Rp 445.000 untuk malam Jumat.</span>
+<a href="C-Room.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.4); color: #fff; text-decoration: none; font-weight: 700">Lihat Namu 21 King</a>
+</aside>
+</div>
+</section>
+</div>
+
+<div aria-label="Sekilas tentang Namu" style="overflow: hidden; background: #EE8A3C; color: #1E1B18; padding: 14px 0; font-weight: 700; font-size: 16px">
+<div style="display: flex; gap: 40px; width: max-content; white-space: nowrap; animation: nm-ticker 46s linear infinite">
+<sc-for list="{{ticker}}" as="t" hint-placeholder-count="10"><span style="display: inline-flex; align-items: center; gap: 40px">{{t.text}}<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: #1E1B18; stroke-width: 2.4; stroke-linecap: round"><path d="M12 20v-9M12 13c0-3.3 2.2-5.6 5.6-5.6 0 3.3-2.2 5.6-5.6 5.6z"></path></svg></span></sc-for>
+</div>
+</div>
+
+<main style="padding: 72px 24px 0">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 96px">
+
+<section aria-labelledby="kamar-title" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+<h2 id="kamar-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 54px; line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase">Tiga tipe kamar</h2>
+<p style="margin: 0; color: #6B625A">Lima kamar dalam satu gedung. Pilih tipenya, nomor kamar kami siapkan saat check-in.</p>
+</div>
+<a href="C-Search.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #1E1B18; color: #fff; text-decoration: none; font-weight: 700">Lihat semua kamar</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+<a href="C-Room.dc.html" style="position: relative; height: 460px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 30px; overflow: hidden; background: #1E1B18; color: #fff; text-decoration: none">
+<img src="/_blob/ac1f37c8d3c781cc28cf8003780c04e9" alt="Kamar dengan ranjang besi dan jendela" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: relative; display: flex; justify-content: space-between; gap: 8px"><span style="padding: 6px 12px; border-radius: 999px; background: #EE8A3C; color: #1E1B18; font-weight: 700; font-size: 14px">Mulai Rp 350rb/malam</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(30,27,24,0.55); font-size: 13px; font-weight: 600">Foto ilustrasi</span></span>
+<span style="position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 55%), rgba(30,27,24,0.42); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5)"><strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Namu 21 Twin</strong><span style="font-size: 15px; color: rgba(255,255,255,0.88)">2 single bed, 2 tamu, 21 m². 2 kamar</span></span>
+</a>
+<a href="C-Room.dc.html" style="position: relative; height: 460px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 30px; overflow: hidden; background: #1E1B18; color: #fff; text-decoration: none">
+<img src="/_blob/1398bdc727d98d97839e8a4cb2a18d6c" alt="Kamar dengan dinding bata ekspos dan kamar mandi kaca" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: relative; display: flex; justify-content: space-between; gap: 8px"><span style="padding: 6px 12px; border-radius: 999px; background: #EE8A3C; color: #1E1B18; font-weight: 700; font-size: 14px">Mulai Rp 395rb/malam</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(30,27,24,0.55); font-size: 13px; font-weight: 600">Foto ilustrasi</span></span>
+<span style="position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 55%), rgba(30,27,24,0.42); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5)"><strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Namu 21 King</strong><span style="font-size: 15px; color: rgba(255,255,255,0.88)">1 king bed, 2 tamu, 21 m². 2 kamar</span></span>
+</a>
+<a href="C-Room.dc.html" style="position: relative; height: 460px; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 30px; overflow: hidden; background: #1E1B18; color: #fff; text-decoration: none">
+<img src="/_blob/0e81a526533b5dd8df8344e31568ddbc" alt="Kamar terang dengan dinding bata putih" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<span style="position: relative; display: flex; justify-content: space-between; gap: 8px"><span style="padding: 6px 12px; border-radius: 999px; background: #EE8A3C; color: #1E1B18; font-weight: 700; font-size: 14px">Mulai Rp 595rb/malam</span><span style="padding: 6px 12px; border-radius: 999px; background: rgba(30,27,24,0.55); font-size: 13px; font-weight: 600">Foto ilustrasi</span></span>
+<span style="position: relative; display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 55%), rgba(30,27,24,0.42); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5)"><strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Namu 28</strong><span style="font-size: 15px; color: rgba(255,255,255,0.88)">2 queen bed, 4 tamu, 28 m². 1 kamar</span></span>
+</a>
+</div>
+<p style="margin: 0; font-size: 15px; color: #6B625A">Harga malam Jumat dan Sabtu lebih tinggi. Semua kamar sudah termasuk sarapan, AC, WiFi, dan shower air panas.</p>
+</section>
+
+<section id="fasilitas" aria-labelledby="fasilitas-title" style="display: flex; flex-direction: column; gap: 28px">
+<h2 id="fasilitas-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 54px; line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase">Yang kamu dapat</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<div style="position: relative; grid-column: span 2; min-height: 380px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 30px; overflow: hidden; background: #1E1B18; color: #fff">
+<img src="/_blob/b1f4de81fc50f2c848d266c65f9d3e06" alt="Roti, selai, dan secangkir kopi di meja sarapan" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: relative; max-width: 420px; padding: 20px 22px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 55%), rgba(30,27,24,0.5); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); display: flex; flex-direction: column; gap: 6px">
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 26px; text-transform: uppercase; line-height: 1">Sarapan termasuk</strong>
+<span style="color: rgba(255,255,255,0.88)">Kopi, teh, dan roti dengan selai setiap pagi. Microwave di dapur bersama boleh dipakai kapan saja.</span>
+</div>
+</div>
+<div style="position: relative; min-height: 380px; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 30px; overflow: hidden; background: #1E1B18; color: #fff">
+<img src="/_blob/4f8fc5846cc86ffd699b4c321aee3634" alt="Tanaman merambat di dinding beton" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: relative; padding: 18px 20px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 55%), rgba(30,27,24,0.5); backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); display: flex; flex-direction: column; gap: 6px">
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; line-height: 1">Vertical garden</strong>
+<span style="font-size: 15px; color: rgba(255,255,255,0.88)">Dinding hijau yang bikin adem, padahal di tengah kota.</span>
+</div>
+</div>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<li style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; border-radius: 18px; background: #fff; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: #B4531A; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M7 4v3M12 3v4M17 4v3M5 10h14v2a7 7 0 0 1-14 0z"></path><path d="M12 19v2"></path></svg>Shower air panas</li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; border-radius: 18px; background: #fff; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: #B4531A; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"></path></svg>AC di semua kamar</li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; border-radius: 18px; background: #fff; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: #B4531A; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"></path><circle cx="12" cy="19.2" r="1"></circle></svg>WiFi cepat</li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 18px; border-radius: 18px; background: #fff; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: #B4531A; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M5 17h14M6 17l1.5-6h9l1.5 6M8 11l1-3h6l1 3"></path><circle cx="8" cy="19" r="1.5"></circle><circle cx="16" cy="19" r="1.5"></circle></svg>Parkir 4–5 mobil</li>
+</ul>
+</section>
+
+<section id="lokasi" aria-labelledby="lokasi-title" style="position: relative; min-height: 520px; border-radius: 34px; overflow: hidden; background: #1E1B18; color: #fff; display: flex; align-items: flex-end; padding: 24px; box-sizing: border-box">
+<img src="/_blob/358c672b237f7d1dd923792d2059f6da" alt="Jalan Kayutangan di Malang dengan gunung di kejauhan" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(30,27,24,0.6) 0%, rgba(30,27,24,0) 60%)"></div>
+<div style="position: relative; width: 100%; display: flex; flex-wrap: wrap; gap: 18px; align-items: stretch">
+<div style="flex: 1 1 420px; box-sizing: border-box; padding: 28px; border-radius: 28px; background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.03) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,0.72); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 30px 80px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 16px">
+<h2 id="lokasi-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 44px; line-height: 0.9; text-transform: uppercase">Dekat ke mana-mana</h2>
+<address style="font-style: normal; color: rgba(255,255,255,0.9)">Jl. Lasem No. 03, Oro-oro Dowo, Klojen, Kota Malang 65141</address>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<li style="display: flex; flex-direction: column; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.1)"><strong style="font-size: 20px">1,5 km</strong><span style="font-size: 14px; color: rgba(255,255,255,0.78)">ke pusat kota</span></li>
+<li style="display: flex; flex-direction: column; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.1)"><strong style="font-size: 20px">Jalan kaki</strong><span style="font-size: 14px; color: rgba(255,255,255,0.78)">ke Pasar Oro-oro Dowo</span></li>
+<li style="display: flex; flex-direction: column; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.1)"><strong style="font-size: 20px">Dekat</strong><span style="font-size: 14px; color: rgba(255,255,255,0.78)">kawasan Ijen, kafe, dan mal</span></li>
+<li style="display: flex; flex-direction: column; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.1)"><strong style="font-size: 20px">10,3 km</strong><span style="font-size: 14px; color: rgba(255,255,255,0.78)">ke Bandara Abdul Rachman Saleh</span></li>
+</ul>
+<a href="https://maps.google.com/" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); color: #fff; text-decoration: none; font-weight: 700">Buka di Google Maps</a>
+</div>
+<div style="flex: 1 1 320px; min-height: 260px; border-radius: 28px; border: 1.5px dashed rgba(255,255,255,0.55); background: rgba(30,27,24,0.45); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font-weight: 600; color: rgba(255,255,255,0.85)">[PETA GOOGLE MAPS, PIN DI JL. LASEM 03]</div>
+</div>
+</section>
+
+<section aria-labelledby="ulasan-title" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="ulasan-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 54px; line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase">Kata tamu</h2>
+<p style="margin: 0; font-size: 14px; color: #6B625A">Data contoh. Di website asli, kartu ini diisi dari ulasan tamu setelah check-out.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-radius: 20px; background: #1E1B18; color: #fff">
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 34px; color: #EE8A3C">4,8</strong>
+<span style="display: flex; flex-direction: column; line-height: 1.3; font-size: 14px"><span style="font-weight: 700">Rating Google</span><span style="color: rgba(255,255,255,0.75)">dari 577 ulasan</span></span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="4">
+<figure style="margin: 0; border-radius: 26px; background: #fff; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex: 1; padding: 24px 24px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span aria-label="{{r.label}}" style="display: flex; align-items: center; gap: 4px">
+<sc-for list="{{r.stars}}" as="s" hint-placeholder-count="5"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: {{s.fill}}"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"></path></svg></sc-for>
+<strong style="margin-left: 6px; font-size: 15px; color: #1E1B18">{{r.score}}</strong>
+</span>
+<span aria-hidden="true" style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 44px; line-height: 0.6; height: 22px; color: #F6C9A3">“</span>
+</div>
+<blockquote style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A433D">{{r.text}}</blockquote>
+</div>
+<figcaption style="display: flex; align-items: center; gap: 12px; padding: 16px 24px; background: #FAF7F3; border-top: 1px solid #ECE6DE">
+<span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 50%; background: #1E1B18; color: #EE8A3C; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">{{r.initials}}</span>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 15px; color: #1E1B18">{{r.name}}</strong><span style="font-size: 13px; color: #8A8178">{{r.meta}}</span></span>
+</figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="info-title" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<h2 id="info-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 54px; line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase">Sebelum kamu datang</h2>
+<p style="margin: 0; color: #6B625A">Aturan singkat menginap di Namu.</p>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<li style="padding: 24px; border-radius: 26px; background: #fff; display: flex; flex-direction: column; gap: 12px">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 16px; background: #FBE7D6; color: #B4531A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+<span style="font-size: 14px; font-weight: 700; color: #6B625A">Check-in dan check-out</span>
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1">14.00 / 12.00</strong>
+<span style="font-size: 15px; color: #6B625A">Masuk mulai jam 2 siang, keluar paling lambat jam 12 siang.</span>
+</li>
+<li style="padding: 24px; border-radius: 26px; background: #fff; display: flex; flex-direction: column; gap: 12px">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 16px; background: #FBE7D6; color: #B4531A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h3"></path></svg></span>
+<span style="font-size: 14px; font-weight: 700; color: #6B625A">Deposit</span>
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1">Rp 50.000</strong>
+<span style="font-size: 15px; color: #6B625A">Tunai atau debit saat check-in, dikembalikan saat check-out.</span>
+</li>
+<li style="padding: 24px; border-radius: 26px; background: #fff; display: flex; flex-direction: column; gap: 12px">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 16px; background: #FBE7D6; color: #B4531A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"></path></svg></span>
+<span style="font-size: 14px; font-weight: 700; color: #6B625A">Pembayaran</span>
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1">QRIS / transfer</strong>
+<span style="font-size: 15px; color: #6B625A">Dibayar saat memesan. Kamar ditahan 2 jam sampai pembayaran masuk.</span>
+</li>
+<li style="padding: 24px; border-radius: 26px; background: #fff; display: flex; flex-direction: column; gap: 12px">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 16px; background: #FBE7D6; color: #B4531A; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span>
+<span style="font-size: 14px; font-weight: 700; color: #6B625A">Pembatalan</span>
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1">[BATAS WAKTU]</strong>
+<span style="font-size: 15px; color: #6B625A">[KEBIJAKAN PEMBATALAN DARI NAMU]</span>
+</li>
+</ul>
+</section>
+</div>
+</main>
+
+<footer style="margin-top: 96px; background: #1E1B18; color: #fff; padding: 64px 24px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 0.8; color: #EE8A3C; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif"><span style="font-weight: 700; font-size: 48px">namu</span><span style="font-weight: 600; font-size: 15px; font-style: italic; margin-top: 4px">guesthouse</span></span>
+<span style="font-size: 15px; color: rgba(255,255,255,0.75)">Penginapan bergaya industrial di tengah Kota Malang.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.55)">Alamat</span>
+<address style="font-style: normal; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.88)">Jl. Lasem No. 03<br>Oro-oro Dowo, Klojen<br>Kota Malang 65141</address>
+<a href="https://maps.google.com/" style="color: #EE8A3C; text-decoration: none; font-weight: 600; font-size: 15px; padding: 4px 0">Lihat di peta</a>
+</div>
+<nav aria-label="Menu bawah" style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.55)">Menu</span>
+<a href="C-Search.dc.html" style="color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; padding: 4px 0">Kamar</a>
+<a href="#fasilitas" style="color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; padding: 4px 0">Fasilitas</a>
+<a href="#lokasi" style="color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; padding: 4px 0">Lokasi</a>
+<a href="C-Booking.dc.html" style="color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; padding: 4px 0">Cek pesanan</a>
+</nav>
+<nav aria-label="Kontak" style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.55)">Kontak</span>
+<a href="https://wa.me/" style="color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; padding: 4px 0">WhatsApp [NOMOR NAMU]</a>
+<a href="https://www.instagram.com/namu.guesthouse/" style="color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; padding: 4px 0">Instagram @namu.guesthouse</a>
+<a href="https://www.traveloka.com/id-id/hotel/indonesia/namu-guesthouse-malang-9000000889801" target="_blank" rel="noopener" style="color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; padding: 4px 0">Namu di Traveloka<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(tab baru)</span></a>
+<a href="https://www.tiket.com/id-id/hotel/indonesia/namu-guesthouse-309001599928518385" target="_blank" rel="noopener" style="color: rgba(255,255,255,0.88); text-decoration: none; font-size: 15px; padding: 4px 0">Namu di tiket.com<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(tab baru)</span></a>
+<a href="C-Search.dc.html" style="align-self: flex-start; margin-top: 6px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px">Pesan kamar</a>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13px; color: rgba(255,255,255,0.55)">
+<span>© 2026 Namu Guesthouse</span>
+<span>Foto sementara dari Unsplash (Anton Borzenkov, Clay Banks, Albert Vincent Wu, Andrea Davis, Barbara Chowaniec, Alex Lvrs, Aldrin Rachman Pradana). Ganti dengan foto asli Namu.</span>
+</div>
+</div>
+</footer>
+
+<sc-if value="{{chatOpen}}" hint-placeholder-val="{{true}}">
+<section role="dialog" aria-label="Asisten Namu" style="position: fixed; right: 24px; bottom: 96px; z-index: 60; width: 400px; height: 620px; max-height: calc(100vh - 120px); display: flex; flex-direction: column; border-radius: 30px; overflow: hidden; color: #fff; background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.04) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,0.62); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(255,255,255,0.1), 0 30px 80px rgba(0,0,0,0.45); transform-origin: bottom right; animation: nm-pop .28s cubic-bezier(.2,.7,.2,1)">
+
+<header style="flex: none; display: flex; align-items: center; gap: 12px; padding: 16px 14px 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.14)">
+<span aria-hidden="true" style="position: relative; flex: 0 0 42px; height: 42px; border-radius: 50%; background: #EE8A3C; color: #1E1B18; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 21px; line-height: 1">n<span style="position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #2A2622; {{chatDot}}"></span></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3">
+<strong style="font-size: 16px">Asisten Namu</strong>
+<span style="font-size: 12px; color: rgba(255,255,255,0.72)">{{chatSub}}</span>
+</span>
+<button type="button" onClick="{{toggleChat}}" aria-label="Tutup chat" style="flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</header>
+
+<div role="log" aria-live="polite" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{isAi}}" hint-placeholder-val="{{true}}">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="6">
+<sc-if value="{{m.isUser}}" hint-placeholder-val="{{false}}"><div style="align-self: flex-end; max-width: 82%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: #EE8A3C; color: #1E1B18; font-size: 15px; font-weight: 500; animation: nm-in .25s ease-out">{{m.text}}</div></sc-if>
+<sc-if value="{{m.isTool}}" hint-placeholder-val="{{false}}"><span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: rgba(74,222,128,0.16); color: #A7F3C3; font-size: 12px; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>{{m.text}}</span></sc-if>
+<sc-if value="{{m.isBot}}" hint-placeholder-val="{{true}}">
+<div style="align-self: flex-start; max-width: 90%; display: flex; flex-direction: column; gap: 6px; animation: nm-in .25s ease-out">
+<div style="padding: 10px 14px; border-radius: 18px 18px 18px 4px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.16); font-size: 15px">{{m.text}}</div>
+<sc-for list="{{m.cards}}" as="c" hint-placeholder-count="0">
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 9px 9px 12px; border-radius: 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); {{c.dim}}">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 14px">{{c.name}}</strong><span style="font-size: 12px; font-weight: 700; {{c.noteStyle}}">{{c.note}}</span></span>
+<strong style="font-size: 14px; white-space: nowrap">{{c.price}}</strong>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{true}}"><a href="C-Checkout.dc.html" style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 10px; background: #fff; color: #1E1B18; text-decoration: none; font-weight: 800; font-size: 13px">Pesan</a></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{m.hasWa}}" hint-placeholder-val="{{false}}"><a href="https://wa.me/" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round"><path d="M20 11.6A8.4 8.4 0 0 1 7.6 19L3.5 20.5 5 16.6A8.4 8.4 0 1 1 20 11.6z"></path></svg>Chat resepsionis</a></sc-if>
+</div>
+</sc-if>
+</sc-for>
+<sc-if value="{{typing}}" hint-placeholder-val="{{false}}">
+<div aria-label="Asisten sedang mengetik" style="align-self: flex-start; display: flex; gap: 4px; padding: 12px 14px; border-radius: 18px 18px 18px 4px; background: rgba(255,255,255,0.14)">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: nm-dot 1.2s infinite"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: nm-dot 1.2s .2s infinite"></span><span style="width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: nm-dot 1.2s .4s infinite"></span>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isQuick}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(250,204,21,0.16); border: 1px solid rgba(250,204,21,0.35); color: #FDE68A; font-size: 13px">Asisten AI sedang tidak tersedia. Pilih pertanyaan, jawabannya langsung dari data Namu.</div>
+<div style="align-self: flex-end; max-width: 82%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: #EE8A3C; color: #1E1B18; font-size: 15px; font-weight: 500">{{quickQ}}</div>
+<div style="align-self: flex-start; max-width: 90%; padding: 10px 14px; border-radius: 18px 18px 18px 4px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.16); font-size: 15px; animation: nm-in .25s ease-out">{{quickA}}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 4px">
+<sc-for list="{{quickOptions}}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="min-height: 48px; padding: 6px 10px; border-radius: 14px; font: inherit; font-size: 13px; font-weight: 600; text-align: left; color: #fff; cursor: pointer; {{o.style}}">{{o.label}}</button></sc-for>
+</div>
+<a href="https://wa.me/" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 14px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); color: #fff; text-decoration: none; font-weight: 700; font-size: 13px">Pertanyaan lain? Chat resepsionis</a>
+</sc-if>
+</div>
+
+<div style="flex: none; padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,0.14)">
+<sc-if value="{{isAi}}" hint-placeholder-val="{{true}}">
+<div role="group" aria-label="Pertanyaan cepat" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px">
+<sc-for list="{{chips}}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{q.ask}}" style="flex: none; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap">{{q.label}}</button></sc-for>
+</div>
+<form style="display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 20px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.28)">
+<label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Tulis pertanyaan</span><textarea rows="1" value="{{draft}}" onInput="{{typeDraft}}" placeholder="Tanya soal kamar, harga, lokasi..." style="flex: 1; min-height: 40px; padding: 9px 0; border: 0; resize: none; font: inherit; font-size: 15px; color: #fff; background: transparent"></textarea></label>
+<button type="button" onClick="{{send}}" aria-label="Kirim" style="flex: 0 0 40px; height: 40px; border-radius: 50%; border: 0; background: #EE8A3C; color: #1E1B18; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+</sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: rgba(255,255,255,0.6)">
+<span>Jawaban AI bisa keliru.</span>
+<button type="button" onClick="{{toggleMode}}" style="min-height: 28px; padding: 0 4px; border: 0; background: transparent; color: rgba(255,255,255,0.75); font: inherit; font-size: 11px; font-weight: 700; text-decoration: underline; cursor: pointer">{{modeLabel}}</button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<button type="button" onClick="{{toggleChat}}" aria-expanded="{{chatExpanded}}" aria-label="{{launcherLabel}}" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 20px 6px 6px; border-radius: 999px; color: #fff; font: inherit; cursor: pointer; background: linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 60%), rgba(30,27,24,0.6); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 14px 36px rgba(0,0,0,0.35)">
+<span aria-hidden="true" style="position: relative; flex: 0 0 44px; height: 44px; border-radius: 50%; background: #EE8A3C; color: #1E1B18; display: flex; align-items: center; justify-content: center; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 22px; line-height: 1">n<span style="position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: #4ADE80; border: 2px solid #1E1B18"></span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25"><strong style="font-size: 15px">{{launcherTitle}}</strong><span style="font-size: 12px; color: rgba(255,255,255,0.75)">{{launcherSub}}</span></span>
+</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"chatOpen":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":3460}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: null, mode: 'ai', msgs: this.startChat(), typing: false, draft: '', pick: 0 };
+  }
+  startChat() {
+    return [
+      { role: 'bot', text: 'Halo! Aku asisten Namu. Mau cek kamar kosong, harga, atau info menginap? Tanya saja.' },
+      { role: 'user', text: 'Sabtu sampai Senin buat berdua masih ada kamar?' },
+      { role: 'tool', text: 'Cek ketersediaan 17–19 Okt, 2 tamu' },
+      { role: 'bot', text: 'Masih ada 2 pilihan, 2 malam, sarapan termasuk:', cards: [
+        { name: 'Namu 21 King', note: 'Sisa 1 kamar', price: 'Rp 840.000', open: true },
+        { name: 'Namu 21 Twin', note: 'Sisa 1 kamar', price: 'Rp 745.000', open: true },
+        { name: 'Namu 28', note: 'Penuh di tanggal ini', price: 'Rp 1.270.000', open: false }
+      ] },
+      { role: 'user', text: 'Kalau bawa mobil parkirnya gimana?' },
+      { role: 'bot', text: 'Ada parkir di gang depan untuk 4–5 mobil. Tulis "bawa mobil" di permintaan khusus waktu pesan, nanti resepsionis siapkan tempatnya.', wa: true }
+    ];
+  }
+  ask(q, a) {
+    this.setState({ msgs: this.state.msgs.concat([{ role: 'user', text: q }]), typing: true, draft: '' });
+    setTimeout(() => this.setState({ msgs: this.state.msgs.concat(a), typing: false }), 900);
+  }
+  chatVals() {
+    const s = this.state;
+    const open = s.open === null ? (this.props.chatOpen ?? true) : s.open;
+    const Q = [
+      ['Kamar kosong malam ini?', [
+        { role: 'tool', text: 'Cek ketersediaan 16–17 Okt' },
+        { role: 'bot', text: 'Malam ini (Jumat, 16 Okt) tinggal 1 kamar:', cards: [{ name: 'Namu 21 King', note: 'Sisa 1 kamar', price: 'Rp 445.000', open: true }] }
+      ]],
+      ['Jam check-in?', [{ role: 'bot', text: 'Check-in mulai 14.00, check-out paling lambat 12.00. Bawa KTP dan deposit Rp 50.000 (tunai atau debit), dikembalikan saat check-out.' }]],
+      ['Lokasi', [{ role: 'bot', text: 'Jl. Lasem No. 03, Oro-oro Dowo, Klojen. Sekitar 1,5 km dari pusat kota dan 10,3 km dari bandara.' }]],
+      ['Cek pesanan saya', [{ role: 'bot', text: 'Boleh. Kirim kode booking 6 huruf dan email yang dipakai saat memesan.' }]]
+    ];
+    const QO = [
+      ['Kamar kosong malam ini', 'Malam ini tinggal 1 kamar: Namu 21 King, Rp 445.000.'],
+      ['Harga per malam', 'Twin Rp 350.000, King Rp 395.000, Namu 28 Rp 595.000. Malam Jumat dan Sabtu: Rp 395.000, Rp 445.000, Rp 675.000.'],
+      ['Jam check-in', 'Check-in mulai 14.00, check-out paling lambat 12.00.'],
+      ['Lokasi dan parkir', 'Jl. Lasem No. 03, Oro-oro Dowo. Parkir di gang muat 4–5 mobil.']
+    ];
+    return {
+      chatOpen: open,
+      chatExpanded: open ? 'true' : 'false',
+      launcherLabel: open ? 'Tutup chat Asisten Namu' : 'Buka chat Asisten Namu',
+      launcherTitle: open ? 'Tutup chat' : 'Tanya Namu',
+      launcherSub: open ? 'Percakapan tetap tersimpan' : 'Cek kamar lewat chat',
+      toggleChat: () => this.setState({ open: !open }),
+      isAi: s.mode === 'ai', isQuick: s.mode === 'quick',
+      chatSub: s.mode === 'ai' ? 'Asisten AI dibantu Claude, bisa cek kamar langsung' : 'Mode cepat: jawaban langsung dari sistem',
+      chatDot: s.mode === 'ai' ? 'background: #4ADE80;' : 'background: #FACC15;',
+      modeLabel: s.mode === 'ai' ? 'Lihat mode cepat (demo)' : 'Kembali ke mode AI (demo)',
+      toggleMode: () => this.setState({ mode: s.mode === 'ai' ? 'quick' : 'ai' }),
+      typing: s.typing, draft: s.draft,
+      msgs: s.msgs.map((m) => ({
+        isUser: m.role === 'user', isBot: m.role === 'bot', isTool: m.role === 'tool', text: m.text, hasWa: !!m.wa,
+        cards: (m.cards || []).map((c) => ({ name: c.name, note: c.note, price: c.price, open: c.open,
+          dim: c.open ? '' : 'opacity: 0.6;', noteStyle: c.open ? 'color: #A7F3C3;' : 'color: rgba(255,255,255,0.6);' }))
+      })),
+      chips: Q.map((q) => ({ label: q[0], ask: () => this.ask(q[0], q[1]) })),
+      typeDraft: (e) => this.setState({ draft: e.target.value }),
+      send: () => {
+        const t = (this.state.draft || '').trim();
+        if (t) this.ask(t, [{ role: 'bot', text: 'Ini contoh di desain. Di web asli, pertanyaanmu dikirim ke Claude lewat server Namu dan dijawab dengan data kamar terbaru.' }]);
+      },
+      quickQ: QO[s.pick][0], quickA: QO[s.pick][1],
+      quickOptions: QO.map((o, i) => ({
+        label: o[0], pressed: s.pick === i ? 'true' : 'false',
+        style: s.pick === i ? 'border: 1.5px solid #EE8A3C; background: rgba(238,138,60,0.2);' : 'border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08);',
+        pick: () => this.setState({ pick: i })
+      }))
+    };
+  }
+  renderVals() {
+    const facts = [
+      'Sarapan kopi, teh, dan roti setiap pagi',
+      'Shower air panas di semua kamar',
+      'Check-in 14.00, check-out 12.00',
+      'Jalan kaki ke Pasar Oro-oro Dowo',
+      'Parkir 4–5 mobil di gang',
+      '10,3 km dari bandara'
+    ];
+    const R = [
+      { name: 'Rizky R.', meta: 'Surabaya, Namu 21 Twin, Sep 2026', rating: 5, text: 'Kamarnya bersih dan tenang padahal dekat pusat kota. Sarapan roti dan kopi cukup buat mulai hari.' },
+      { name: 'Ayu W.', meta: 'Jakarta, Namu 28, Sep 2026', rating: 5, text: 'Namu 28 pas buat kami berempat. Staf bantu atur parkir di gang, vertical garden-nya bikin adem.' },
+      { name: 'Fajar N.', meta: 'Bandung, Namu 21 King, Okt 2026', rating: 4, text: 'Kasur nyaman dan air panas lancar. Parkir mobil agak sempit, lebih enak datang naik motor atau taksi.' },
+      { name: 'Melati H.', meta: 'Yogyakarta, Namu 21 Twin, Okt 2026', rating: 5, text: 'Check-in cepat, kamar rapi, jalan kaki ke Pasar Oro-oro Dowo untuk cari sarapan tambahan.' }
+    ];
+    return {
+      ...this.chatVals(),
+      ticker: facts.concat(facts).map((t) => ({ text: t })),
+      reviews: R.map((r) => ({
+        name: r.name, meta: r.meta, text: r.text,
+        initials: r.name.split(' ').map((w) => w[0]).join('').toUpperCase(),
+        score: r.rating + ',0',
+        label: 'Rating ' + r.rating + ' dari 5',
+        stars: [1, 2, 3, 4, 5].map((i) => ({ fill: i <= r.rating ? '#EE8A3C' : '#E2DCD3' }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

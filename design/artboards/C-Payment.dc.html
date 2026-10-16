@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pembayaran QRIS dan konfirmasi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600..700&amp;family=JetBrains+Mono:wght@700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Unbounded:wght@500..900&amp;display=swap">
+<style>
+body{margin:0;background:#1E1B18}
+button,input,select,textarea{font-family:inherit}
+a{color:#EE8A3C}a:hover{color:#fff}
+nav a,a:has(> img),article,figure,ul[style*="grid"]>li,button,a[style*="min-height"],tbody tr{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .2s,color .2s}
+a:has(> img)>img,article img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){a:has(> img):hover,article:hover,figure:hover,ul[style*="grid"]>li:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,24,.16)}a:has(> img):hover>img,article:hover img{transform:scale(1.06)}button:not(:disabled):hover,a[style*="min-height"]:hover{transform:translateY(-2px)}:is(a,button)[style*="background: #EE8A3C"]:hover{box-shadow:0 12px 28px rgba(238,138,60,.4)}}
+button:not(:disabled):active,a[style*="min-height"]:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1080px; overflow: hidden; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #fff; background: #1E1B18; font-size: 17px; line-height: 1.5">
+<img src="/_blob/184b2a5b6acd4296109296b7bc893e8f" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(30,27,24,0.55)"></div>
+
+<header style="position: relative; padding: 18px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" aria-label="Namu Guesthouse, beranda" style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 0.8; color: #EE8A3C; text-decoration: none; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif"><span style="font-weight: 700; font-size: 36px">namu</span><span style="font-weight: 600; font-size: 12px; font-style: italic; margin-top: 3px">guesthouse</span></a>
+<span style="padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); font-size: 14px; font-weight: 600">Langkah 3 dari 3</span>
+</div>
+</header>
+
+<main style="position: relative; padding: 24px 24px 64px; display: flex; justify-content: center">
+<sc-if value="{{waiting}}" hint-placeholder-val="{{true}}">
+<section aria-labelledby="pay-title" style="width: 100%; max-width: 920px; display: flex; flex-wrap: wrap; gap: 18px; padding: 28px; box-sizing: border-box; border-radius: 36px; background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.03) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,0.72); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 30px 80px rgba(0,0,0,0.45)">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px; border-radius: 26px; background: #fff; color: #1E1B18">
+<span style="font-weight: 800; letter-spacing: 0.04em">QRIS</span>
+<div role="img" aria-label="Kode QR pembayaran" style="width: 250px; height: 250px; border-radius: 16px; border: 2px dashed #E2DCD3; display: flex; align-items: center; justify-content: center; text-align: center; padding: 18px; box-sizing: border-box; font-weight: 700; color: #6B625A">[QRIS DARI PAYMENT GATEWAY]</div>
+<span style="font-size: 14px; color: #6B625A">NMID [NOMOR MERCHANT NAMU]</span>
+</div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
+<h1 id="pay-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 40px; line-height: 0.92; text-transform: uppercase">Scan untuk bayar</h1>
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 14px; color: rgba(255,255,255,0.78)">Total</span>
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 38px; line-height: 1.1; color: #EE8A3C">Rp 840.000</strong>
+</div>
+<div role="timer" aria-live="off" style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.1)">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: #EE8A3C; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5M9 2h6"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.3"><strong style="font-family: 'JetBrains Mono', monospace; font-size: 20px">01:59:40</strong><span style="font-size: 14px; color: rgba(255,255,255,0.8)">Namu 21 King ditahan untukmu sampai 11.02</span></span>
+</div>
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: rgba(255,255,255,0.88); font-size: 15px">
+<li>Buka aplikasi e-wallet atau mobile banking.</li>
+<li>Pilih Scan QRIS, arahkan ke kode di samping.</li>
+<li>Halaman ini otomatis berubah setelah pembayaran masuk.</li>
+</ol>
+<button type="button" onClick="{{pay}}" style="min-height: 52px; border-radius: 16px; border: 1px dashed rgba(255,255,255,0.5); background: transparent; color: #fff; font: inherit; font-weight: 600; cursor: pointer">Simulasikan pembayaran berhasil (demo)</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{paid}}" hint-placeholder-val="{{false}}">
+<section aria-labelledby="ok-title" style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 22px; padding: 36px; box-sizing: border-box; border-radius: 36px; background: linear-gradient(155deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.03) 35%, rgba(255,255,255,0) 60%), rgba(30,27,24,0.72); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 30px 80px rgba(0,0,0,0.45)">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 50%; background: #EE8A3C; color: #1E1B18; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h1 id="ok-title" style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 50px; line-height: 0.9; text-transform: uppercase">Sampai jumpa Sabtu, Sari</h1>
+<p style="margin: 0; color: rgba(255,255,255,0.88)">Pembayaran Rp 840.000 diterima. Detail pesanan sudah dikirim ke sari.pratiwi@gmail.com dan WhatsApp 0812 3456 7890.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 22px; background: rgba(255,255,255,0.1)">
+<span style="display: flex; flex-direction: column"><span style="font-size: 14px; color: rgba(255,255,255,0.78)">Kode booking</span><strong style="font-family: 'JetBrains Mono', monospace; font-size: 36px; letter-spacing: 0.12em; color: #EE8A3C">R4KS2N</strong></span>
+<span style="flex: 1 1 260px; font-size: 15px; color: rgba(255,255,255,0.85)">Sebutkan kode ini saat check-in. Nomor kamar diberikan resepsionis saat kamu tiba.</span>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+<div style="padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.08)"><dt style="font-size: 13px; color: rgba(255,255,255,0.75)">Kamar</dt><dd style="margin: 0; font-weight: 700">Namu 21 King</dd></div>
+<div style="padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.08)"><dt style="font-size: 13px; color: rgba(255,255,255,0.75)">Check-in</dt><dd style="margin: 0; font-weight: 700">Sab, 17 Okt, 14.00</dd></div>
+<div style="padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.08)"><dt style="font-size: 13px; color: rgba(255,255,255,0.75)">Check-out</dt><dd style="margin: 0; font-weight: 700">Sen, 19 Okt, 12.00</dd></div>
+<div style="padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.08)"><dt style="font-size: 13px; color: rgba(255,255,255,0.75)">Bawa saat datang</dt><dd style="margin: 0; font-weight: 700">KTP dan Rp 50.000</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="C-Booking.dc.html" style="flex: 1 1 200px; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 18px; background: #EE8A3C; color: #1E1B18; text-decoration: none; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px; text-transform: uppercase">Lihat pesanan</a>
+<a href="https://maps.google.com/?q=Namu+Guesthouse+Jl.+Lasem+No.+03+Malang" target="_blank" rel="noopener" style="flex: 1 1 160px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.4); color: #fff; text-decoration: none; font-weight: 700"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Arah ke Namu</a>
+<a href="files/bukti-pemesanan-R4KS2N.pdf" download="Bukti-Namu-R4KS2N.pdf" style="flex: 1 1 160px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.4); color: #fff; text-decoration: none; font-weight: 700"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"></path></svg>Unduh bukti (PDF)</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.16)">
+<span style="flex: 1 1 220px; display: flex; flex-direction: column; line-height: 1.35"><strong style="font-size: 15px">Namu juga ada di aplikasi travel</strong><span style="font-size: 13px; color: rgba(255,255,255,0.72)">Cek ulasan tamu lain di sana. Pesananmu tetap lewat Namu.</span></span>
+<a href="https://www.traveloka.com/id-id/hotel/indonesia/namu-guesthouse-malang-9000000889801" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px">Traveloka<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M8 16L16 8M9 8h7v7"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(tab baru)</span></a>
+<a href="https://www.tiket.com/id-id/hotel/indonesia/namu-guesthouse-309001599928518385" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); border: 1px solid rgba(255,255,255,0.3); box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px">tiket.com<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round"><path d="M8 16L16 8M9 8h7v7"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">(tab baru)</span></a>
+</div>
+<button type="button" onClick="{{back}}" style="align-self: flex-start; min-height: 44px; border: 0; background: transparent; color: rgba(255,255,255,0.7); font: inherit; font-size: 14px; cursor: pointer; padding: 0">Kembali ke tampilan QRIS (demo)</button>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { paid: false };
+  }
+  renderVals() {
+    return {
+      waiting: !this.state.paid,
+      paid: this.state.paid,
+      pay: () => this.setState({ paid: true }),
+      back: () => this.setState({ paid: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

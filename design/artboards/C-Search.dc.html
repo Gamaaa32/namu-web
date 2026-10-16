@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cek ketersediaan kamar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600..700&amp;family=Plus+Jakarta+Sans:wght@400..800&amp;family=Unbounded:wght@500..900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F1EC}
+button,input,select,textarea{font-family:inherit}
+a{color:#B4531A}a:hover{color:#1E1B18}
+nav a,a:has(> img),article,figure,ul[style*="grid"]>li,button,a[style*="min-height"],tbody tr{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,background-color .2s,color .2s}
+a:has(> img)>img,article img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){nav[aria-label="Menu utama"] a:not([aria-current]):hover{background:rgba(255,255,255,.16);color:#fff}nav[aria-label="Menu admin"] a:not([aria-current]):hover{background:rgba(255,255,255,.08);color:#fff}a:has(> img):hover,article:hover,figure:hover,ul[style*="grid"]>li:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,24,.16)}a:has(> img):hover>img,article:hover img{transform:scale(1.06)}button:not(:disabled):hover,a[style*="min-height"]:hover{transform:translateY(-2px)}:is(a,button)[style*="background: #EE8A3C"]:hover{box-shadow:0 12px 28px rgba(238,138,60,.4)}tbody tr:hover{background:#FAF7F3}[aria-label="Sekilas tentang Namu"]:hover>div{animation-play-state:paused}}
+button:not(:disabled):active,a[style*="min-height"]:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; color: #1E1B18; background: #F4F1EC; font-size: 17px; line-height: 1.5">
+
+<div style="position: relative; overflow: hidden; background: #1E1B18; color: #fff">
+<img src="/_blob/0b274e3ce0c1a124f1caf085a6462d39" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30,27,24,0.94) 0%, rgba(30,27,24,0.7) 55%, rgba(30,27,24,0.3) 100%)"></div>
+<header style="position: relative; padding: 18px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div style="flex: 1 1 0; display: flex"><a href="Main.dc.html" aria-label="Namu Guesthouse, beranda" style="display: inline-flex; flex-direction: column; align-items: flex-end; line-height: 0.8; color: #EE8A3C; text-decoration: none; font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif"><span style="font-weight: 700; font-size: 36px">namu</span><span style="font-weight: 600; font-size: 12px; font-style: italic; margin-top: 3px">guesthouse</span></a></div>
+<nav aria-label="Menu utama" style="flex: 0 1 640px; display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 999px; background: linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 60%), rgba(255,255,255,0.08); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border: 1px solid rgba(255,255,255,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 10px 30px rgba(0,0,0,0.25)">
+<a href="C-Search.dc.html" aria-current="page" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; background: #fff; color: #1E1B18; text-decoration: none; font-weight: 700; font-size: 15px">Kamar</a>
+<a href="Main.dc.html#fasilitas" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Fasilitas</a>
+<a href="Main.dc.html#lokasi" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Lokasi</a>
+<a href="C-Booking.dc.html" style="flex: 1 1 auto; text-align: center; padding: 12px 24px; border-radius: 999px; color: rgba(255,255,255,0.88); text-decoration: none; font-weight: 500; font-size: 15px">Cek pesanan</a>
+</nav>
+<span aria-hidden="true" style="flex: 1 1 0"></span>
+</div>
+</header>
+<section style="position: relative; padding: 36px 24px 48px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<h1 style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 60px; line-height: 0.88; letter-spacing: -0.02em; text-transform: uppercase">2 tipe tersedia</h1>
+<form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; padding: 8px; border-radius: 24px; background: linear-gradient(160deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0) 70%), rgba(255,255,255,0.1); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.32); box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 24px 60px rgba(0,0,0,0.35); max-width: 860px">
+<label style="display: flex; flex-direction: column; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.75)">Check-in<input type="text" value="Sab, 17 Okt 2026" style="border: 0; padding: 4px 0 0; font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: transparent; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.75); border-left: 1px solid rgba(255,255,255,0.22)">Check-out<input type="text" value="Sen, 19 Okt 2026" style="border: 0; padding: 4px 0 0; font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: transparent; min-width: 0"></label>
+<label style="display: flex; flex-direction: column; padding: 8px 12px; font-size: 13px; color: rgba(255,255,255,0.75); border-left: 1px solid rgba(255,255,255,0.22)">Tamu<select style="border: 0; padding: 4px 0 0; font: inherit; font-size: 17px; font-weight: 600; color: #fff; background: transparent"><option style="color: #1E1B18">2 tamu</option><option style="color: #1E1B18">3 tamu</option></select></label>
+<button type="submit" style="min-height: 56px; border: 0; border-radius: 16px; background: #EE8A3C; color: #1E1B18; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px; text-transform: uppercase; cursor: pointer">Cek ulang</button>
+</form>
+<p style="margin: 0; color: rgba(255,255,255,0.85)">2 malam: Sabtu (tarif weekend) dan Minggu. Harga sudah termasuk sarapan.</p>
+</div>
+</section>
+</div>
+
+<main style="padding: 40px 24px 80px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px">
+<div role="group" aria-label="Filter tipe kamar" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #E2DCD3; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; {{f.style}}">{{f.label}}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 14px; color: #6B625A">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 5px; box-sizing: border-box; border: 2px solid #EE8A3C; background: #FDF3EA"></span>Malam pilihanmu</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #146C43"></span>1 titik = 1 kamar kosong</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 5px; background: #1E1B18"></span>Penuh</span>
+</div>
+</div>
+
+<sc-for list="{{types}}" as="r" hint-placeholder-count="3">
+<article style="display: flex; flex-wrap: wrap; border-radius: 28px; overflow: hidden; background: #fff">
+<div style="position: relative; flex: 1 1 280px; min-height: 240px; background: #1E1B18">
+<img src="{{r.photo}}" alt="{{r.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; {{r.photoStyle}}">
+<span style="position: absolute; left: 12px; top: 12px; padding: 5px 11px; border-radius: 999px; background: rgba(30,27,24,0.6); color: #fff; font-size: 12px; font-weight: 600">Foto ilustrasi</span>
+</div>
+<div style="flex: 999 1 420px; box-sizing: border-box; padding: 24px 26px; display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: stretch">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h2 style="margin: 0; font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase">{{r.name}}</h2>
+<span style="padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; {{r.chipStyle}}">{{r.chip}}</span>
+</div>
+<span style="color: #6B625A; font-size: 15px">{{r.meta}}</span>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 13px">
+<span style="font-weight: 700; color: #6B625A">16–29 Oktober</span>
+<span style="font-weight: 600; {{r.noteStyle}}">{{r.note}}</span>
+</div>
+<div role="list" style="display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 5px">
+<sc-for list="{{r.nights}}" as="n" hint-placeholder-count="14"><span role="listitem" aria-label="{{n.title}}" style="height: 60px; box-sizing: border-box; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; line-height: 1; {{n.style}}"><span style="font-size: 10px; font-weight: 600; opacity: 0.7">{{n.dow}}</span><strong style="font-size: 15px">{{n.day}}</strong><span aria-hidden="true" style="display: flex; gap: 3px; height: 6px">
+<sc-for list="{{n.dots}}" as="d" hint-placeholder-count="2"><span style="width: 6px; height: 6px; border-radius: 50%; {{d.style}}"></span></sc-for>
+</span></span></sc-for>
+</div>
+</div>
+</div>
+<div style="flex: 0 1 230px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px">
+<sc-if value="{{r.open}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; color: #6B625A">Total 2 malam</span>
+<strong style="font-family: 'Unbounded', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1">{{r.total}}</strong>
+<span style="font-size: 14px; color: #6B625A">{{r.breakdown}}</span>
+</div>
+<a href="C-Room.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; background: #1E1B18; color: #fff; text-decoration: none; font-weight: 700">Pilih tipe ini</a>
+</sc-if>
+<sc-if value="{{r.closed}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<strong style="font-size: 17px">Penuh di tanggal ini</strong>
+<span style="font-size: 14px; color: #6B625A">{{r.reason}}</span>
+</div>
+<button type="button" style="min-height: 48px; border-radius: 16px; border: 1.5px solid #E2DCD3; background: #fff; color: #1E1B18; font: inherit; font-weight: 600; cursor: pointer">Pakai Sen 19 sampai Rab 21 Okt</button>
+</sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1640}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { type: 'all' };
+  }
+  renderVals() {
+    const s = this.state;
+    const days = [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
+    const dow = ['Jum', 'Sab', 'Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min', 'Sen', 'Sel', 'Rab', 'Kam'];
+    const T = [
+      { key: 'King', name: 'Namu 21 King', meta: '1 king bed, 2 tamu, 21 m². Meja kerja dan jendela ke vertical garden.', photo: '/_blob/1398bdc727d98d97839e8a4cb2a18d6c', alt: 'Kamar dengan dinding bata dan kamar mandi kaca', total: 2, free: [1, 1, 1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2], open: true, sum: 'Rp 840.000', breakdown: 'Sab Rp 445.000, Min Rp 395.000', left: '1 dari 2 kamar tersedia', note: 'Sisa 1 kamar untuk 17–18 Okt' },
+      { key: 'Twin', name: 'Namu 21 Twin', meta: '2 single bed, 2 tamu, 21 m². Cocok untuk teman atau rekan kerja.', photo: '/_blob/ac1f37c8d3c781cc28cf8003780c04e9', alt: 'Kamar dengan ranjang besi dan jendela', total: 2, free: [0, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2], open: true, sum: 'Rp 745.000', breakdown: 'Sab Rp 395.000, Min Rp 350.000', left: '1 dari 2 kamar tersedia', note: 'Sisa 1 kamar untuk 17–18 Okt' },
+      { key: '28', name: 'Namu 28', meta: '2 queen bed, 4 tamu, 28 m². Ada sofa dan kamar mandi lebih luas.', photo: '/_blob/0e81a526533b5dd8df8344e31568ddbc', alt: 'Kamar luas dengan dinding bata putih', total: 1, free: [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], open: false, reason: 'Sudah dipesan sampai Minggu malam. Kosong lagi mulai Sen 19 Okt.', left: 'Penuh', note: 'Kosong lagi mulai Sen 19 Okt' }
+    ];
+    const pick = [17, 18];
+    const types = T.filter((t) => s.type === 'all' || t.key === s.type).map((t) => ({
+      name: t.name, meta: t.meta, photo: t.photo, alt: t.alt,
+      total: t.sum || '', breakdown: t.breakdown || '', reason: t.reason || '',
+      open: t.open, closed: !t.open, chip: t.left,
+      chipStyle: t.open ? 'background: #DDF5E8; color: #146C43;' : 'background: #EEEAE4; color: #6B625A;',
+      photoStyle: t.open ? '' : 'filter: grayscale(0.6);',
+      note: t.note,
+      noteStyle: t.open ? 'color: #146C43;' : 'color: #8A3E0F;',
+      nights: days.map((d, i) => {
+        const f = t.free[i];
+        const sel = pick.indexOf(d) >= 0;
+        let st = 'background: #F4F1EC; color: #1E1B18;';
+        if (f === 0) st = 'background: #1E1B18; color: #fff;';
+        if (sel && f > 0) st = 'background: #FDF3EA; color: #1E1B18; border: 2px solid #EE8A3C;';
+        if (sel && f === 0) st = 'background: #1E1B18; color: #fff; border: 2px solid #EE8A3C;';
+        const dots = [];
+        for (let k = 0; k < t.total; k++) {
+          dots.push({ style: k < f ? 'background: #146C43;' : (f === 0 ? 'background: rgba(255,255,255,0.25);' : 'background: #D5CDC2;') });
+        }
+        return {
+          dow: dow[i], day: d, dots: dots, style: st,
+          title: dow[i] + ' ' + d + ' Oktober: ' + (f === 0 ? 'penuh' : f + ' dari ' + t.total + ' kamar kosong') + (sel ? ', malam pilihanmu' : '')
+        };
+      })
+    }));
+    const F = [['all', 'Semua tipe'], ['King', 'Namu 21 King'], ['Twin', 'Namu 21 Twin'], ['28', 'Namu 28']];
+    return {
+      types: types,
+      filters: F.map((f) => ({
+        label: f[1],
+        pressed: s.type === f[0] ? 'true' : 'false',
+        style: s.type === f[0] ? 'background: #1E1B18; color: #fff; border-color: #1E1B18;' : 'background: #fff; color: #1E1B18;',
+        pick: () => this.setState({ type: f[0] })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
