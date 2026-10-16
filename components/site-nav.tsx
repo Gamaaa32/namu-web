@@ -15,9 +15,8 @@ const MENU = [
 const isCurrent = (pathname: string, href: string) =>
   !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
 
-/** Menu tengah navbar desktop. glass = di atas foto, selain itu bar gelap polos. */
-export function MainMenu({ glass }: { glass: boolean }) {
-  const pathname = usePathname();
+/** Menu tengah navbar desktop. glass = di atas foto, selain itu bar gelap polos. current = href menu aktif. */
+export function MainMenu({ glass, current }: { glass: boolean; current?: string }) {
   return (
     <nav
       aria-label="Menu utama"
@@ -26,14 +25,14 @@ export function MainMenu({ glass }: { glass: boolean }) {
       }`}
     >
       {MENU.map((m) => {
-        const current = isCurrent(pathname, m.href);
+        const active = m.href === current;
         return (
           <Link
             key={m.href}
             href={m.href}
-            aria-current={current ? 'page' : undefined}
+            aria-current={active ? 'page' : undefined}
             className={`flex-auto rounded-full px-6 py-3 text-center text-[15px] no-underline ${
-              current ? 'bg-white font-bold text-nm-ink' : 'font-medium text-white/[0.88]'
+              active ? 'bg-white font-bold text-nm-ink' : 'font-medium text-white/[0.88]'
             }`}
           >
             {m.label}
@@ -52,9 +51,13 @@ const TABS = [
 
 const tabClass = 'flex min-h-[54px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[20px] text-[11px] no-underline';
 
+// Halaman yang di HP punya bar bawah sendiri (ringkasan + tombol pesan), seperti M-Room.
+const OWN_BOTTOM_BAR = ['/kamar/'];
+
 /** Tab bar kaca di HP (di bawah 768 px). */
 export function TabBar() {
   const pathname = usePathname();
+  if (OWN_BOTTOM_BAR.some((p) => pathname.startsWith(p))) return null;
   return (
     <nav
       aria-label="Menu utama HP"

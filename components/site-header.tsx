@@ -9,14 +9,23 @@ const otaClass = 'inline-flex min-h-11 items-center rounded-full px-3 text-[14px
  * Navbar tamu. variant "glass" dipasang di dalam hero foto; "solid" = bar gelap
  * (Detail kamar, Checkout). Kapsul WhatsApp + OTA hanya di Beranda (withLinks).
  */
-export function SiteHeader({ variant = 'glass', withLinks = false }: { variant?: 'glass' | 'solid'; withLinks?: boolean }) {
+export function SiteHeader({
+  variant = 'glass',
+  withLinks = false,
+  current,
+}: {
+  variant?: 'glass' | 'solid';
+  withLinks?: boolean;
+  /** href menu yang aktif, misalnya "/kamar" */
+  current?: string;
+}) {
   return (
     <header className={`relative px-4 py-[18px] text-white md:px-6 ${variant === 'solid' ? 'bg-nm-ink' : ''}`}>
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-6 gap-y-3">
         <div className="flex flex-1 basis-0">
           <Logo />
         </div>
-        <MainMenu glass={variant === 'glass'} />
+        <MainMenu glass={variant === 'glass'} current={current} />
         <div className="flex flex-1 basis-0 justify-end">
           {withLinks && (
             <span className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-[7px] text-[13px] font-bold md:hidden">

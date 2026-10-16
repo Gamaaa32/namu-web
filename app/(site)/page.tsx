@@ -438,7 +438,7 @@ function HouseRules() {
               <Icon size={22} strokeWidth={2} />
             </span>
             <span className="text-[14px] font-bold text-nm-muted">{label}</span>
-            <strong className="text-[17px] leading-tight md:font-display md:text-[24px]">{big}</strong>
+            <strong className="text-[17px] leading-tight normal-case md:font-display md:text-[24px]">{big}</strong>
             <span className="text-[15px] text-nm-muted">{text}</span>
           </li>
         ))}
