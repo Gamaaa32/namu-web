@@ -34,3 +34,32 @@ export async function lookupBooking(code: string, email: string) {
   const [row] = await q<ReservationView>('SELECT * FROM nm_lookup_booking($1, $2)', [code, email]);
   return row ?? null;
 }
+
+/** JSON dari nm_receipt: dipakai halaman Cek pesanan dan PDF bukti. */
+export type Receipt = {
+  booking_code: string;
+  status: ReservationView['status'];
+  guest: { name: string; email: string; phone: string };
+  room: { type_name: string; bed_config: string; size_m2: number; room_name: string | null };
+  check_in: string;
+  check_out: string;
+  nights: number;
+  guests: number;
+  arrival_time: string | null;
+  night_rates: { night: string; rate: number; label: string }[];
+  room_total: number;
+  room_paid: number;
+  balance_due: number;
+  payments: { kind: 'Kamar' | 'Deposit' | 'Refund'; method: string; amount: number; paid_at: string; gateway_ref: string | null }[] | null;
+  created_at: string;
+};
+
+export async function getReceipt(code: string, email: string) {
+  const [row] = await q<{ r: Receipt | null }>('SELECT nm_receipt($1, $2) AS r', [code, email]);
+  return row?.r ?? null;
+}
+
+export async function getReview(reservationId: number) {
+  const [row] = await q<{ rating: number; comment: string }>('SELECT rating, comment FROM review WHERE reservation_id = $1', [reservationId]);
+  return row ?? null;
+}

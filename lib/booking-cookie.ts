@@ -19,6 +19,10 @@ export async function setBookingCookie(value: BookingCookie) {
   });
 }
 
+export async function clearBookingCookie() {
+  (await cookies()).delete(NAME);
+}
+
 export async function getBookingCookie(): Promise<BookingCookie | null> {
   const raw = (await cookies()).get(NAME)?.value;
   if (!raw) return null;

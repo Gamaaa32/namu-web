@@ -71,3 +71,11 @@ export function addDays(iso: string, n: number) {
 
 /** "Namu 21 King" → "namu-21-king" (slug di /kamar/[slug]). */
 export const slugOf = (typeName: string) => typeName.toLowerCase().trim().replace(/\s+/g, '-');
+
+const shortDateYear = fmt({ weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+/** "Sab, 17 Okt 2026" */
+export const dateShortYear = (v: string | Date) => shortDateYear.format(toDate(v));
+
+/** "081234567890" → "0812 3456 7890" */
+export const phone = (v: string) => v.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ');
