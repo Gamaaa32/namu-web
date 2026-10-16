@@ -1,0 +1,31 @@
+import 'server-only';
+import { cookies } from 'next/headers';
+
+// Cookie httpOnly nm_booking = {code, email, method}: akses /bayar dan /api/receipt tanpa
+// menaruh email di URL. Diset setelah checkout dan setelah Cek pesanan berhasil.
+const NAME = 'nm_booking';
+const MAX_AGE = 2 * 60 * 60; // 2 jam
+
+export type PayMethod = 'QRIS' | 'Transfer';
+export type BookingCookie = { code: string; email: string; method?: PayMethod };
+
+export async function setBookingCookie(value: BookingCookie) {
+  (await cookies()).set(NAME, JSON.stringify(value), {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    maxAge: MAX_AGE,
+  });
+}
+
+export async function getBookingCookie(): Promise<BookingCookie | null> {
+  const raw = (await cookies()).get(NAME)?.value;
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw);
+    return typeof v?.code === 'string' && typeof v?.email === 'string' ? v : null;
+  } catch {
+    return null;
+  }
+}

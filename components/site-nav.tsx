@@ -52,12 +52,12 @@ const TABS = [
 const tabClass = 'flex min-h-[54px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[20px] text-[11px] no-underline';
 
 // Halaman yang di HP punya bar bawah sendiri (ringkasan + tombol pesan), seperti M-Room.
-const OWN_BOTTOM_BAR = ['/kamar/'];
+const OWN_BOTTOM_BAR = /^\/(kamar\/.+|pesan|bayar\/.+)$/;
 
 /** Tab bar kaca di HP (di bawah 768 px). */
 export function TabBar() {
   const pathname = usePathname();
-  if (OWN_BOTTOM_BAR.some((p) => pathname.startsWith(p))) return null;
+  if (OWN_BOTTOM_BAR.test(pathname)) return null;
   return (
     <nav
       aria-label="Menu utama HP"

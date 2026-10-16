@@ -1,5 +1,8 @@
 import 'server-only';
 import { q } from './db';
+import { slugOf } from './format';
+
+export { slugOf };
 
 export type Availability = {
   type_id: number;
@@ -34,9 +37,6 @@ export type PublicReview = {
   type_name: string;
   stayed_on: string;
 };
-
-/** "Namu 21 King" → "namu-21-king" (slug di /kamar/[slug]). */
-export const slugOf = (typeName: string) => typeName.toLowerCase().trim().replace(/\s+/g, '-');
 
 /** Ketersediaan per tipe. Pesanan Pending yang lewat batas bayar dibatalkan dulu supaya tidak memblok kamar. */
 export async function getAvailability(now: Date, checkIn: string, checkOut: string, guests: number) {

@@ -68,3 +68,6 @@ export function addDays(iso: string, n: number) {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
+
+/** "Namu 21 King" → "namu-21-king" (slug di /kamar/[slug]). */
+export const slugOf = (typeName: string) => typeName.toLowerCase().trim().replace(/\s+/g, '-');

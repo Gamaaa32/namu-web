@@ -41,3 +41,11 @@ export function parseStay(params: Record<string, string | string[] | undefined>,
 /** Query string untuk link /kamar, /kamar/[slug], /pesan. */
 export const stayQuery = (s: Pick<Stay, 'checkIn' | 'checkOut' | 'guests'>, extra: Record<string, string> = {}) =>
   new URLSearchParams({ ...extra, in: s.checkIn, out: s.checkOut, tamu: String(s.guests) }).toString();
+
+/** Perkiraan jam tiba di form data tamu; value = jam awal untuk reservation.arrival_time. */
+export const ARRIVALS = [
+  { value: '14:00', label: '14.00 sampai 16.00' },
+  { value: '16:00', label: '16.00 sampai 18.00' },
+  { value: '18:00', label: '18.00 sampai 21.00' },
+  { value: '21:00', label: 'Setelah 21.00' },
+];
