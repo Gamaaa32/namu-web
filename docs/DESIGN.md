@@ -32,7 +32,7 @@ Chip status reservasi (latar / teks):
 
 | Peran | Font | Detail |
 |---|---|---|
-| Display (H1, judul seksi, harga besar) | Unbounded 800 | KAPITAL, `line-height: 0.9`, letter-spacing normal |
+| Display (H1, judul seksi, harga besar) | Unbounded 800 | Huruf biasa (kapital di awal kalimat, bukan kapital semua), `line-height: 0.9`, letter-spacing normal |
 | Teks | Plus Jakarta Sans 400–800 | Ukuran dasar 17 px desktop, 16 px HP |
 | Kode booking | JetBrains Mono 700 | `letter-spacing: 0.1em` |
 | Logo sementara | Fredoka 700 | "namu" + "guesthouse" Fredoka 600 italic, rata kanan di bawahnya |
