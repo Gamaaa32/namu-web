@@ -11,3 +11,6 @@ coverage/
 *.tsbuildinfo
 next-env.d.ts
 *.pem
+
+# Service account Firebase (rahasia), isinya disalin ke .env.local
+*firebase-adminsdk*.json
