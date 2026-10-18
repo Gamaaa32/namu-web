@@ -25,3 +25,20 @@ export async function q<T>(sql: string, params: unknown[] = []): Promise<T[]> {
   const { rows } = await pool.query(sql, params);
   return rows as T[];
 }
+
+/** Beberapa query dalam satu transaksi (BEGIN/COMMIT, ROLLBACK kalau ada error). */
+export async function tx<T>(fn: (query: <R>(sql: string, params?: unknown[]) => Promise<R[]>) => Promise<T>): Promise<T> {
+  await connection();
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await fn(async <R,>(sql: string, params: unknown[] = []) => (await client.query(sql, params)).rows as R[]);
+    await client.query('COMMIT');
+    return result;
+  } catch (e) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw e;
+  } finally {
+    client.release();
+  }
+}
