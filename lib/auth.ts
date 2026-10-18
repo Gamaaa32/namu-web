@@ -2,6 +2,7 @@ import 'server-only';
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { cookies } from 'next/headers';
+import { connection } from 'next/server';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { q } from './db';
@@ -105,6 +106,7 @@ export const currentStaff = cache(async (): Promise<Staff | null> => {
 
   const auth = adminAuth();
   if (!auth) return null;
+  await connection(); // verifikasi Firebase membaca jam (Date.now), jadi harus saat request
   try {
     const decoded = await auth.verifySessionCookie(value, true);
     const [s] = await q<Staff>('SELECT staff_id, full_name, email, role FROM staff WHERE firebase_uid = $1', [decoded.uid]);

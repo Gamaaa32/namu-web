@@ -60,8 +60,13 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-[13px] text-white/55">
-          <span>© 2026 Namu Guesthouse</span>
-          <span>
+          <span className="flex items-center gap-4">
+            © 2026 Namu Guesthouse
+            <Link href="/admin/login" className="flex min-h-11 items-center text-white/55 no-underline hover:text-white">
+              Masuk staf
+            </Link>
+          </span>
+          <span className="self-center">
             Proyek Database (COMP6852004): Efraim Marvel Oentoro, Christofer Djuhartono, Nyoman Duta Gama Trinugraha
             Giri, Muhammad Fariel Mugeni.
           </span>
