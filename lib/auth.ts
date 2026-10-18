@@ -21,7 +21,7 @@ function adminAuth() {
   if (!projectId || !clientEmail || !key || key.includes('...')) return null;
   const app =
     getApps()[0] ??
-    initializeApp({ credential: cert({ projectId, clientEmail, privateKey: key.replace(/\\n/g, '\n') }) });
+    initializeApp({ credential: cert({ projectId, clientEmail, privateKey: key.replace(/^"|"$/g, '').replace(/\\n/g, '\n') }) });
   return getAuth(app);
 }
 
@@ -47,7 +47,8 @@ export async function startSession(idToken: string): Promise<{ error?: string }>
   let decoded;
   try {
     decoded = await auth.verifyIdToken(idToken, true);
-  } catch {
+  } catch (e) {
+    console.error('Login staf: verifikasi ID token gagal', (e as { code?: string })?.code, (e as Error)?.message);
     return { error: 'Sesi login tidak valid. Coba masuk lagi.' };
   }
   if (!decoded.email) return { error: 'Akun ini tidak punya email.' };
