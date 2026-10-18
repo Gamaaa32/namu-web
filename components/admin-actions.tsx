@@ -8,7 +8,7 @@ type Action = (prev: AdminState, fd: FormData) => Promise<AdminState>;
 
 const feedback = (s: AdminState) =>
   s.error ? (
-    <span role="alert" className="w-full text-[14px] font-semibold text-nm-danger">
+    <span role="alert" className="w-full rounded-lg bg-white px-2.5 py-1.5 text-[14px] font-semibold text-nm-danger">
       {s.error}
     </span>
   ) : null;
@@ -17,6 +17,8 @@ const btn = {
   dark: 'bg-nm-ink text-white border-0',
   outline: 'bg-white text-nm-ink border-[1.5px] border-nm-ink',
   danger: 'bg-white text-nm-danger border-[1.5px] border-nm-line',
+  orange: 'bg-nm-orange text-nm-ink border-0 font-extrabold',
+  ghost: 'bg-transparent text-white border border-white/35',
 };
 
 /** Satu tombol = satu server action dengan input tersembunyi. Setelah berhasil, tampilkan teks selesai. */
@@ -59,7 +61,7 @@ export function ActButton({
 }
 
 /** Check-in: pilih metode deposit Rp 50.000 lalu nm_check_in. */
-export function CheckInButton({ action, id }: { action: Action; id: number }) {
+export function CheckInButton({ action, id, light }: { action: Action; id: number; light?: boolean }) {
   const [state, formAction, pending] = useActionState(action, {});
   if (state.ok) return <span className="rounded-xl bg-[#DDF5E8] px-3 py-2 text-[14px] font-bold text-nm-ok">Sudah check-in</span>;
   return (
@@ -72,9 +74,79 @@ export function CheckInButton({ action, id }: { action: Action; id: number }) {
         <option value="Tunai">Deposit tunai</option>
         <option value="Debit">Deposit debit</option>
       </select>
-      <button type="submit" disabled={pending} className={`btn min-h-11 cursor-pointer rounded-xl px-4 text-[14px] font-bold ${btn.dark}`}>
-        {pending ? 'Memproses…' : 'Check-in'}
+      <button type="submit" disabled={pending} className={`btn min-h-11 cursor-pointer rounded-xl px-4 text-[14px] font-bold ${light ? btn.orange : btn.dark}`}>
+        {pending ? 'Memproses…' : light ? 'Check-in + deposit' : 'Check-in'}
       </button>
+      {feedback(state)}
+    </form>
+  );
+}
+
+/** Konfirmasi bayar manual (nm_confirm_payment) dengan pilihan metode. */
+export function PayButton({ action, id }: { action: Action; id: number }) {
+  const [state, formAction, pending] = useActionState(action, {});
+  if (state.ok) return <span className="rounded-xl bg-[#DDF5E8] px-3 py-2 text-[14px] font-bold text-nm-ok">Pembayaran tercatat</span>;
+  return (
+    <form action={formAction} className="flex flex-wrap items-center gap-2">
+      <input type="hidden" name="id" value={id} />
+      <label className="sr-only" htmlFor={`pay-${id}`}>
+        Metode bayar
+      </label>
+      <select id={`pay-${id}`} name="method" className="min-h-11 rounded-xl border-[1.5px] border-nm-line bg-white px-2 text-[14px] text-nm-ink">
+        {['QRIS', 'Transfer', 'Tunai', 'Debit'].map((m) => (
+          <option key={m}>{m}</option>
+        ))}
+      </select>
+      <button type="submit" disabled={pending} className={`btn min-h-11 cursor-pointer rounded-xl px-4 text-[14px] ${btn.orange}`}>
+        {pending ? 'Memproses…' : 'Konfirmasi bayar'}
+      </button>
+      {feedback(state)}
+    </form>
+  );
+}
+
+/** Form bebas (isi dari children) yang menjalankan server action dan menampilkan hasilnya. */
+export function ActionForm({ action, children, className = '' }: { action: Action; children: React.ReactNode; className?: string }) {
+  const [state, formAction, pending] = useActionState(action, {});
+  return (
+    <form action={formAction} className={className}>
+      <fieldset disabled={pending} className="contents">
+        {children}
+      </fieldset>
+      {feedback(state)}
+      {state.ok && (
+        <span role="status" className="w-full text-[14px] font-semibold text-nm-ok">
+          {state.ok}
+        </span>
+      )}
+    </form>
+  );
+}
+
+/** Pilihan kebersihan kamar: tersimpan langsung saat diganti. */
+export function HousekeepingSelect({ action, roomId, value }: { action: Action; roomId: number; value: string }) {
+  const [state, formAction, pending] = useActionState(action, {});
+  const tone = value === 'Siap' ? 'border-nm-ok text-nm-ok' : value === 'Perbaikan' ? 'border-nm-danger text-nm-danger' : 'border-[#8A6A00] text-[#8A6A00]';
+  return (
+    <form action={formAction} className="flex flex-col gap-1">
+      <input type="hidden" name="room" value={roomId} />
+      <label className="flex flex-col gap-1 text-[13px] text-nm-muted">
+        Kebersihan
+        <select
+          name="value"
+          defaultValue={value}
+          disabled={pending}
+          onChange={(e) => e.currentTarget.form?.requestSubmit()}
+          className={`min-h-11 rounded-xl border-[1.5px] bg-white px-2.5 text-[15px] font-bold ${tone}`}
+        >
+          <option>Siap</option>
+          <option>Dibersihkan</option>
+          <option>Perbaikan</option>
+        </select>
+      </label>
+      <noscript>
+        <button type="submit">Simpan</button>
+      </noscript>
       {feedback(state)}
     </form>
   );

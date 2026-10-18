@@ -13,6 +13,12 @@ const BY_CONSTRAINT: Record<string, string> = {
   cancel_window: 'Pesanan ini tidak bisa dibatalkan online. Hubungi resepsionis lewat WhatsApp.',
   check_in_not_past: 'Tanggal check-in sudah lewat.',
   review_pkey: 'Kamu sudah menulis ulasan untuk pesanan ini.',
+  // CHECK tanpa nama di schema.sql (nama otomatis dari PostgreSQL)
+  room_type_check: 'Tarif akhir pekan tidak boleh lebih kecil dari tarif biasa.',
+  room_type_base_rate_check: 'Tarif harus lebih dari Rp 0.',
+  room_type_weekend_rate_check: 'Tarif harus lebih dari Rp 0.',
+  rate_override_check: 'Tanggal "sampai" tidak boleh sebelum tanggal "dari".',
+  rate_override_nightly_rate_check: 'Harga per malam harus lebih dari Rp 0.',
 };
 
 export const pgCode = (e: unknown) => (e as PgError)?.code;

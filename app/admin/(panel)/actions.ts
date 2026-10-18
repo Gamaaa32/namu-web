@@ -99,3 +99,35 @@ export async function walkIn(_prev: AdminState, fd: FormData) {
     return `Walk-in tersimpan, kode ${code}`;
   });
 }
+
+const rupiahInput = (fd: FormData, k: string) => Number(text(fd, k).replace(/[^\d]/g, ''));
+
+/** Owner: ubah tarif dasar. CHECK weekend >= base dijaga database. Pesanan lama tetap (reservation_night). */
+export async function updateRates(_prev: AdminState, fd: FormData) {
+  await requireStaff('Owner');
+  return run(async () => {
+    await q('UPDATE room_type SET base_rate = $2, weekend_rate = $3 WHERE type_id = $1', [
+      num(fd, 'type'),
+      rupiahInput(fd, 'base'),
+      rupiahInput(fd, 'weekend'),
+    ]);
+    return 'Tarif tersimpan';
+  });
+}
+
+/** Owner: tambah harga khusus. Tanggal bertumpuk untuk tipe yang sama ditolak no_override_overlap (23P01). */
+export async function addOverride(_prev: AdminState, fd: FormData) {
+  await requireStaff('Owner');
+  return run(async () => {
+    const label = text(fd, 'label');
+    if (label.length < 3) throw new Error('!Isi nama periode, misalnya "Wisuda kampus".');
+    await q('INSERT INTO rate_override (type_id, label, date_from, date_to, nightly_rate) VALUES ($1, $2, $3, $4, $5)', [
+      num(fd, 'type'),
+      label,
+      text(fd, 'from'),
+      text(fd, 'to'),
+      rupiahInput(fd, 'rate'),
+    ]);
+    return 'Harga khusus tersimpan';
+  });
+}
