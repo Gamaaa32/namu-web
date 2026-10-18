@@ -1,28 +1,9 @@
 'use client';
 
-import { getApps, initializeApp } from 'firebase/app';
-import { GoogleAuthProvider, getAuth, signInWithEmailAndPassword, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithEmailAndPassword, signInWithPopup, signOut, type User } from 'firebase/auth';
 import { useState } from 'react';
 import { signIn, signInDev } from '@/app/admin/login/actions';
-
-// Konfigurasi web Firebase memang publik (docs/SETUP.md). Rahasia ada di FIREBASE_ADMIN_* (server).
-const config = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
-const configured = Boolean(config.apiKey && config.authDomain && config.projectId);
-const auth = () => getAuth(getApps()[0] ?? initializeApp(config));
-
-const FIREBASE_ERRORS: Record<string, string> = {
-  'auth/invalid-credential': 'Email atau password salah.',
-  'auth/wrong-password': 'Email atau password salah.',
-  'auth/user-not-found': 'Email atau password salah.',
-  'auth/too-many-requests': 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.',
-  'auth/popup-closed-by-user': 'Jendela login Google ditutup sebelum selesai.',
-  'auth/network-request-failed': 'Koneksi internet bermasalah.',
-};
+import { FIREBASE_ERRORS, firebaseAuth as auth, firebaseConfigured as configured } from '@/lib/firebase-client';
 
 const input = 'min-h-[52px] rounded-[14px] border border-white/35 bg-white/10 px-3.5 text-[16px] text-white';
 

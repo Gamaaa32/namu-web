@@ -16,7 +16,8 @@ export type Staff = { staff_id: number; full_name: string; email: string; role: 
 const COOKIE = 'nm_staff';
 const SESSION_MS = 5 * 24 * 60 * 60 * 1000; // 5 hari
 
-function adminAuth() {
+/** Firebase Admin (dipakai juga untuk akun tamu di lib/guest-auth.ts). null = belum dikonfigurasi. */
+export function adminAuth() {
   // trim: nilai yang ditempel di dashboard hosting sering ikut spasi/baris baru.
   const [projectId, clientEmail, key] = ['FIREBASE_ADMIN_PROJECT_ID', 'FIREBASE_ADMIN_CLIENT_EMAIL', 'FIREBASE_ADMIN_PRIVATE_KEY'].map((k) => process.env[k]?.trim());
   if (!projectId || !clientEmail || !key || key.includes('...')) return null;

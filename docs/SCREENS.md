@@ -77,8 +77,9 @@ atas tab bar. Bukan halaman terpisah.
 
 ## 4. Data tamu `/pesan` — `C-Checkout.dc.html`, `M-Checkout.dc.html`
 
+- Wajib masuk akun tamu (lihat 6a). Belum masuk → `/masuk?next=/pesan?...`.
 - Stepper 1 Pilih kamar, 2 Data tamu, 3 Bayar.
-- Form: nama sesuai KTP, email, WhatsApp, kota (opsional), perkiraan jam tiba
+- Form: nama sesuai KTP (diisi awal dari akun), email (terkunci = email akun), WhatsApp, kota (opsional), perkiraan jam tiba
   (14.00–16.00, 16.00–18.00, 18.00–21.00, setelah 21.00 → simpan jam awal
   sebagai `arrival_time`), permintaan khusus (maks 300 karakter), metode bayar
   (QRIS / Transfer bank VA), centang aturan menginap.
@@ -110,7 +111,9 @@ tombol cari lagi.
 
 ## 6. Cek pesanan `/pesanan` — `C-Booking.dc.html`, `M-Booking.dc.html`
 
-- Form kode booking (6 huruf, otomatis kapital) + email → `nm_lookup_booking`.
+- Wajib masuk akun tamu. Email yang dipakai selalu email akun.
+- Daftar "Pesananmu": semua pesanan dengan email akun (`v_reservation`), klik untuk membuka.
+- Form kode booking (6 huruf, otomatis kapital) → `nm_lookup_booking(kode, email akun)`.
 - Tidak ditemukan: pesan + link WhatsApp.
 - Ditemukan: tiket tanggal, chip status, timeline (dipesan, lunas, check-in,
   check-out), rincian harga dari `nm_receipt(...).night_rates`, nomor kamar
@@ -123,6 +126,19 @@ tombol cari lagi.
 - Ulasan: terkunci sampai CheckedOut, lalu form bintang + komentar →
   `nm_submit_review`.
 - Contoh: JT8WE5 / hendra.gunawan@gmail.com → Namu 21 Twin, 16–18 Okt, Rp 790.000.
+
+## 6a. Masuk tamu `/masuk`
+
+- Melihat beranda, daftar kamar, dan detail kamar tidak perlu akun. Memesan
+  (`/pesan`) dan Cek pesanan (`/pesanan`) wajib masuk; `?next=` membawa
+  tamu kembali ke halaman tadi (hanya path di situs sendiri).
+- Firebase Auth: Google, atau email/password (Daftar → link verifikasi dikirim
+  ke email → baru bisa masuk; ada Kirim ulang dan Lupa password).
+- Akun dicocokkan ke `guest` lewat email yang **sudah terverifikasi**
+  (`guest.email` UNIQUE). Skema database tidak berubah.
+- Cookie sesi httpOnly `nm_guest` (14 hari), terpisah dari sesi staf.
+- Navbar kanan: "Masuk" atau tombol profil (inisial + nama) → menu nama/email,
+  Pesananku, Keluar.
 
 ## 7. Admin masuk `/admin/login` — `A-Login.dc.html`
 
@@ -172,4 +188,3 @@ sebagai pesan.
 ## Layar yang tidak perlu dibuat
 
 - Halaman chat terpisah (sudah diganti popup/sheet).
-- Pendaftaran akun tamu.

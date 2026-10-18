@@ -50,7 +50,7 @@ async function Payment({ params }: { params: Params }) {
       <section className={`${panel} flex max-w-[640px] flex-col gap-4 p-7`}>
         <h1 className="font-display text-[32px]">Buka lewat Cek pesanan</h1>
         <p className="text-white/85">
-          Halaman ini hanya bisa dibuka dari perangkat yang dipakai memesan. Masukkan kode booking dan email di Cek pesanan
+          Halaman ini hanya bisa dibuka dari perangkat yang dipakai memesan. Buka Cek pesanan, lalu pilih pesananmu
           untuk melihat status pembayaranmu.
         </p>
         <Link href="/pesanan" className="btn self-start rounded-2xl border border-white/40 px-5 py-3 font-bold text-white no-underline">

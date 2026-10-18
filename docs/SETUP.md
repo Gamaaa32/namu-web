@@ -41,7 +41,7 @@ bukan SQL Editor web.
 
 Saran: buat branch Neon `dev` untuk eksperimen, `main` untuk demo.
 
-## 3. Firebase (login staf)
+## 3. Firebase (login staf dan akun tamu)
 
 1. https://console.firebase.google.com → Add project → **namu-web** (Analytics tidak perlu).
 2. Authentication → Sign-in method → aktifkan **Google** dan **Email/Password**.
@@ -51,7 +51,9 @@ Saran: buat branch Neon `dev` untuk eksperimen, `main` untuk demo.
    `FIREBASE_ADMIN_*`. File JSON-nya jangan dimasukkan ke repo.
 5. Authentication → Settings → Authorized domains → tambahkan domain Vercel
    setelah deploy.
-6. Ganti email di tabel `staff` dengan email staf yang asli (atau email
+6. Authentication → Templates: ubah bahasa ke Indonesia (email verifikasi dan
+   reset password untuk akun tamu).
+7. Ganti email di tabel `staff` dengan email staf yang asli (atau email
    anggota kelompok untuk demo).
 
 ## 4. Claude API (Asisten Namu)

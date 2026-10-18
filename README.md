@@ -8,10 +8,12 @@ Proyek akhir mata kuliah Database (COMP6852004).
 
 - **Cek ketersediaan** per tipe kamar dengan harga per malam (weekday, weekend,
   harga khusus) dan strip 14 malam; detail kamar dengan kalender bulanan.
-- **Pemesanan tanpa akun**: data tamu, nomor kamar dipilih otomatis oleh
+- **Akun tamu** (Google atau email/password dengan verifikasi email): lihat
+  kamar bebas, masuk saat memesan. Tombol profil di navbar untuk keluar.
+- **Pemesanan**: data tamu, nomor kamar dipilih otomatis oleh
   database, kamar ditahan 2 jam sampai pembayaran QRIS/transfer masuk. Kalau
   kamar keburu habis, web menawarkan pilihan lain dari database.
-- **Cek pesanan** dengan kode booking + email: ubah catatan dan jam tiba,
+- **Cek pesanan** dari daftar pesanan akun atau kode booking: ubah catatan dan jam tiba,
   batalkan, unduh bukti PDF, tulis ulasan setelah check-out.
 - **Asisten Namu**: chatbot (Claude API) yang mengecek kamar, kalender, dan
   status pesanan langsung dari database. Tanpa API key atau saat kuota habis,
@@ -61,8 +63,8 @@ npm run lint && npm run build
 | `DEMO_NOW` | Tidak | Waktu "sekarang" untuk presentasi, misalnya `2026-10-16T09:00:00+07:00`. Kosongkan untuk jam asli. |
 | `DEMO_MODE` | Tidak | `true` = QR placeholder dan tombol simulasi bayar (belum ada payment gateway). |
 | `ANTHROPIC_API_KEY` | Tidak | Untuk Asisten Namu. Kosong = mode cepat. Rahasia. |
-| `NEXT_PUBLIC_FIREBASE_*` | Untuk admin | Konfigurasi web Firebase (publik). |
-| `FIREBASE_ADMIN_*` | Untuk admin | Service account Firebase. Rahasia. |
+| `NEXT_PUBLIC_FIREBASE_*` | Untuk login | Konfigurasi web Firebase (publik). |
+| `FIREBASE_ADMIN_*` | Untuk login | Service account Firebase. Rahasia. |
 | `CRON_SECRET` | Untuk deploy | Dipakai Vercel Cron untuk `/api/cron/expire`. Rahasia. |
 | `PAYMENT_*` | Nanti | Payment gateway (Midtrans/Xendit), belum dipilih. |
 | `NEXT_PUBLIC_NAMU_WA`, `NEXT_PUBLIC_*_URL` | Ya | Nomor WhatsApp dan link Maps, Traveloka, tiket.com, Instagram. |
@@ -76,6 +78,7 @@ Akun (Neon, Firebase, Claude API, Vercel) dan langkah deploy: `docs/SETUP.md`.
 ```
 app/
   (site)/              Halaman tamu: beranda, kamar, kamar/[slug], pesan, bayar/[code], pesanan
+  (site)/masuk         Masuk/daftar akun tamu (Firebase Auth)
   admin/login          Masuk staf (Firebase Auth)
   admin/(panel)/       Hari ini, kalender, reservasi, kamar dan tarif
   api/chat             Asisten Namu (tool ke database)

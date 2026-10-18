@@ -4,6 +4,7 @@ import { refresh } from 'next/cache';
 import { clearBookingCookie, getBookingCookie, setBookingCookie } from '@/lib/booking-cookie';
 import { q } from '@/lib/db';
 import { friendlyDbError } from '@/lib/db-errors';
+import { currentGuest } from '@/lib/guest-auth';
 import { now } from '@/lib/now';
 import { lookupBooking } from '@/lib/reservations';
 import { ARRIVALS } from '@/lib/stay';
@@ -12,14 +13,14 @@ export type ActionState = { ok?: string; error?: string; values?: Record<string,
 
 const text = (fd: FormData, key: string) => String(fd.get(key) ?? '').trim();
 
-/** Cari pesanan: kode 6 huruf + email → nm_lookup_booking, lalu simpan di cookie httpOnly. */
+/** Cari pesanan: kode 6 huruf + email akun → nm_lookup_booking, lalu simpan di cookie httpOnly. */
 export async function findBooking(_prev: ActionState, fd: FormData): Promise<ActionState> {
   const code = text(fd, 'code').toUpperCase();
-  const email = text(fd, 'email').toLowerCase();
-  const values = { code, email };
-  if (!/^[A-Z0-9]{6}$/.test(code) || !email.includes('@')) {
-    return { error: 'Isi 6 karakter kode booking dan email yang dipakai saat memesan.', values };
-  }
+  const values = { code };
+  const guest = await currentGuest();
+  if (!guest) return { error: 'Sesi masuk sudah habis. Muat ulang halaman lalu masuk lagi.', values };
+  if (!/^[A-Z0-9]{6}$/.test(code)) return { error: 'Isi 6 karakter kode booking.', values };
+  const email = guest.email;
   const booking = await lookupBooking(code, email);
   if (!booking) {
     await clearBookingCookie(); // jangan tampilkan pesanan lama di bawah pesan "tidak ditemukan"
@@ -30,14 +31,23 @@ export async function findBooking(_prev: ActionState, fd: FormData): Promise<Act
   return { values };
 }
 
+/** Pilih pesanan dari daftar "Pesananmu". */
+export async function openBooking(code: string) {
+  const guest = await currentGuest();
+  if (!guest || !(await lookupBooking(code, guest.email))) return;
+  const prev = await getBookingCookie();
+  await setBookingCookie({ code, email: guest.email, method: prev?.code === code ? prev.method : undefined });
+  refresh();
+}
+
 export async function forgetBooking() {
   await clearBookingCookie();
 }
 
-/** Kode + email selalu dari cookie, bukan dari form. */
+/** Kode + email selalu dari cookie, bukan dari form, dan harus milik akun yang login. */
 async function current() {
-  const c = await getBookingCookie();
-  if (!c) throw new Error('no-booking');
+  const [c, guest] = await Promise.all([getBookingCookie(), currentGuest()]);
+  if (!c || !guest || c.email !== guest.email) throw new Error('no-booking');
   return c;
 }
 

@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+import { AccountMenu } from './account-menu';
 import { StarIcon, WhatsAppIcon } from './icons';
 import { Logo } from './logo';
 import { MainMenu } from './site-nav';
@@ -7,7 +9,7 @@ const otaClass = 'inline-flex min-h-11 items-center rounded-full px-3 text-[14px
 
 /**
  * Navbar tamu. variant "glass" dipasang di dalam hero foto; "solid" = bar gelap
- * (Detail kamar, Checkout). Kapsul WhatsApp + OTA hanya di Beranda (withLinks).
+ * (Detail kamar, Checkout). Kapsul WhatsApp + OTA hanya di Beranda (withLinks). Paling kanan: Masuk / profil tamu.
  */
 export function SiteHeader({
   variant = 'glass',
@@ -26,7 +28,7 @@ export function SiteHeader({
           <Logo />
         </div>
         <MainMenu glass={variant === 'glass'} current={current} />
-        <div className="flex flex-1 basis-0 justify-end">
+        <div className="flex flex-1 basis-0 items-center justify-end gap-2">
           {withLinks && (
             <span className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-[7px] text-[13px] font-bold md:hidden">
               <StarIcon size={14} className="text-nm-orange" />
@@ -52,6 +54,9 @@ export function SiteHeader({
               </a>
             </div>
           )}
+          <Suspense fallback={<span aria-hidden="true" className="h-11 w-[84px]" />}>
+            <AccountMenu glass={variant === 'glass'} />
+          </Suspense>
         </div>
       </div>
     </header>

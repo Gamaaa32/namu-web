@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { setBookingCookie, type PayMethod } from '@/lib/booking-cookie';
 import { q } from '@/lib/db';
 import { friendlyDbError, pgCode } from '@/lib/db-errors';
+import { currentGuest } from '@/lib/guest-auth';
 import { isoDate } from '@/lib/format';
 import { now } from '@/lib/now';
 import { getAlternatives, getRoomTypeBySlug, type Alternative } from '@/lib/rooms';
@@ -25,11 +26,14 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const text = (fd: FormData, key: string) => String(fd.get(key) ?? '').trim();
 
-/** Validasi ulang di server (jangan percaya form), lalu nm_create_reservation. */
+/** Wajib login. Validasi ulang di server (jangan percaya form), lalu nm_create_reservation. */
 export async function createReservation(_prev: CheckoutState, fd: FormData): Promise<CheckoutState> {
+  // Email selalu dari akun yang login, bukan dari form.
+  const guest = await currentGuest();
+  if (!guest) return { error: 'Sesi masuk sudah habis. Muat ulang halaman lalu masuk lagi.' };
   const values = {
     name: text(fd, 'name'),
-    email: text(fd, 'email').toLowerCase(),
+    email: guest.email,
     phone: text(fd, 'phone'),
     city: text(fd, 'city'),
     arrival: text(fd, 'arrival'),

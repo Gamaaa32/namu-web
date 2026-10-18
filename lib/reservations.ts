@@ -63,3 +63,15 @@ export async function getReview(reservationId: number) {
   const [row] = await q<{ rating: number; comment: string }>('SELECT rating, comment FROM review WHERE reservation_id = $1', [reservationId]);
   return row ?? null;
 }
+
+export type GuestBooking = Pick<ReservationView, 'booking_code' | 'status' | 'type_name' | 'check_in' | 'check_out' | 'nights' | 'guests'>;
+
+/** Semua pesanan milik email akun tamu (terbaru dulu). Email sudah diverifikasi Firebase. */
+export async function getGuestBookings(email: string) {
+  return q<GuestBooking>(
+    `SELECT booking_code, status, type_name, check_in, check_out, nights, guests
+       FROM v_reservation WHERE lower(email) = lower($1)
+      ORDER BY check_in DESC, created_at DESC LIMIT 20`,
+    [email],
+  );
+}

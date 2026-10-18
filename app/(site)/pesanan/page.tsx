@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { openBooking } from './actions';
 import { CancelBooking, FindBookingForm, ForgetBookingButton, NoteEditor, ReviewForm } from '@/components/booking-forms';
 import { StarIcon, WhatsAppIcon } from '@/components/icons';
 import { PhotoFill } from '@/components/photo';
@@ -8,10 +9,11 @@ import { StatusChip } from '@/components/status-chip';
 import { getBookingCookie } from '@/lib/booking-cookie';
 import { q } from '@/lib/db';
 import { dateShort, isoDate, rupiah, stayRange, time, weekday } from '@/lib/format';
+import { currentGuest, requireGuest } from '@/lib/guest-auth';
 import { MAPS_URL, waLink } from '@/lib/links';
 import { now } from '@/lib/now';
 import { PHOTOS } from '@/lib/photos';
-import { getReceipt, getReview, lookupBooking, type Receipt, type ReservationView } from '@/lib/reservations';
+import { getGuestBookings, getReceipt, getReview, lookupBooking, type Receipt, type ReservationView } from '@/lib/reservations';
 
 export const metadata = { title: 'Cek pesanan · Namu Guesthouse' };
 
@@ -30,7 +32,7 @@ export default function BookingPage() {
             <div className="flex flex-[1_1_460px] flex-col gap-3.5">
               <h1 className="font-display text-[38px] tracking-[-0.02em] md:text-[64px] md:leading-[0.88]">Cek pesanan</h1>
               <p className="max-w-[460px] text-white/[0.88]">
-                Masukkan kode booking yang muncul setelah memesan, lalu email yang dipakai saat memesan.
+                Pilih dari daftar pesananmu, atau masukkan kode booking yang muncul setelah memesan.
               </p>
             </div>
             <Suspense fallback={<FindBookingForm />}>
@@ -42,6 +44,7 @@ export default function BookingPage() {
       <main className="px-4 pt-6 md:px-6 md:pt-9">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-[22px]">
           <Suspense fallback={null}>
+            <MyBookings />
             <Booking />
           </Suspense>
         </div>
@@ -51,13 +54,64 @@ export default function BookingPage() {
 }
 
 async function Finder() {
+  const guest = await requireGuest('/pesanan');
   const c = await getBookingCookie();
-  return <FindBookingForm code={c?.code} email={c?.email} />;
+  return <FindBookingForm code={c?.email === guest.email ? c.code : ''} email={guest.email} />;
+}
+
+/** Daftar pesanan akun ini; klik untuk membuka detailnya di bawah. */
+async function MyBookings() {
+  const guest = await currentGuest();
+  if (!guest) return null;
+  await q('SELECT nm_expire_pending($1)', [await now()]); // status Pending yang lewat batas bayar ikut diperbarui
+  const [bookings, cookie] = await Promise.all([getGuestBookings(guest.email), getBookingCookie()]);
+  return (
+    <section aria-labelledby="my-bookings" className="flex flex-col gap-3">
+      <h2 id="my-bookings" className="font-display text-[22px]">
+        Pesananmu
+      </h2>
+      {bookings.length === 0 ? (
+        <p className="rounded-2xl bg-white px-5 py-4 text-nm-muted">
+          Belum ada pesanan di akun ini.{' '}
+          <Link href="/kamar" className="font-semibold">
+            Cek kamar kosong
+          </Link>
+          .
+        </p>
+      ) : (
+        <ul className="flex flex-wrap gap-2.5">
+          {bookings.map((b) => {
+            const active = cookie?.code === b.booking_code && cookie.email === guest.email;
+            return (
+              <li key={b.booking_code} className="flex-[1_1_260px]">
+                <form action={openBooking.bind(null, b.booking_code)}>
+                  <button
+                    type="submit"
+                    aria-current={active ? 'true' : undefined}
+                    className={`flex min-h-11 w-full cursor-pointer flex-col gap-1 rounded-[20px] border-2 px-4 py-3 text-left ${active ? 'border-nm-ink bg-white' : 'border-transparent bg-white/70 hover:bg-white'}`}
+                  >
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="booking-code text-nm-muted">{b.booking_code}</span>
+                      <StatusChip status={b.status} />
+                    </span>
+                    <strong className="text-[17px] text-nm-ink">{b.type_name}</strong>
+                    <span className="text-[14px] text-nm-muted">
+                      {stayRange(b.check_in, b.check_out)}, {b.guests} tamu
+                    </span>
+                  </button>
+                </form>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
 }
 
 async function Booking() {
-  const cookie = await getBookingCookie();
-  if (!cookie) return null;
+  const [cookie, guest] = await Promise.all([getBookingCookie(), currentGuest()]);
+  if (!cookie || !guest || cookie.email !== guest.email) return null;
   const t = await now();
   await q('SELECT nm_expire_pending($1)', [t]);
   const [booking, receipt] = await Promise.all([lookupBooking(cookie.code, cookie.email), getReceipt(cookie.code, cookie.email)]);

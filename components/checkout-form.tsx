@@ -39,6 +39,7 @@ export function CheckoutForm({
   photo,
   beds,
   initial,
+  guest,
 }: {
   slug: string;
   typeName: string;
@@ -48,6 +49,8 @@ export function CheckoutForm({
   photo: string;
   beds: Record<string, string>;
   initial: CheckoutState;
+  /** Akun yang login: email dikunci ke akun, nama diisi awal. */
+  guest: { email: string; name: string };
 }) {
   const [state, action, pending] = useActionState(createReservation, initial);
   const v = state.values ?? {};
@@ -97,7 +100,7 @@ export function CheckoutForm({
               Kembali ke {typeName}
             </Link>
             <h1 className="font-display text-[34px] tracking-[-0.02em] md:text-[56px]">Data tamu</h1>
-            <p className="text-nm-muted">Tidak perlu bikin akun. Simpan kode booking yang muncul setelah ini untuk cek pesanan.</p>
+            <p className="text-nm-muted">Pesanan tersimpan di akunmu ({guest.email}). Kode booking juga muncul setelah ini.</p>
           </div>
 
           {state.error && (
@@ -110,13 +113,13 @@ export function CheckoutForm({
             <legend className={legendCls}>Pemesan</legend>
             <label className={`${labelCls} md:col-span-2`}>
               Nama lengkap sesuai KTP
-              <input name="name" autoComplete="name" required maxLength={100} defaultValue={v.name} className={input} {...err('name')} />
+              <input name="name" autoComplete="name" required maxLength={100} defaultValue={v.name ?? guest.name} className={input} {...err('name')} />
               <FieldError id="err-name" msg={fe.name} />
             </label>
             <label className={labelCls}>
               Email
-              <input name="email" type="email" autoComplete="email" required maxLength={100} defaultValue={v.email} className={input} {...err('email')} />
-              <FieldError id="err-email" msg={fe.email} />
+              <input name="email" type="email" readOnly value={guest.email} aria-describedby="email-note" className={input.replace("bg-white", "bg-nm-beton").replace("text-nm-ink", "text-nm-muted")} />
+              <span id="email-note" className="text-[13px] font-normal text-nm-muted">Email akunmu, dipakai untuk bukti pesanan.</span>
             </label>
             <label className={labelCls}>
               Nomor WhatsApp

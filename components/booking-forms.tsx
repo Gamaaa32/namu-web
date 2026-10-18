@@ -17,10 +17,10 @@ const msg = (s: ActionState) =>
     </p>
   ) : null;
 
-/** Form kode booking + email di hero (kaca). */
+/** Form kode booking di hero (kaca). Email = email akun yang login (dicek di server). */
 export function FindBookingForm({ code = '', email = '' }: { code?: string; email?: string }) {
   const [state, action, pending] = useActionState(findBooking, {});
-  const v = state.values ?? { code, email };
+  const v = state.values ?? { code };
   return (
     <div className="flex flex-[1_1_460px] flex-col gap-3">
       <form action={action} className="glass-bar grid grid-cols-2 gap-1 rounded-3xl p-1.5 text-white md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] md:gap-1.5 md:p-2">
@@ -38,25 +38,15 @@ export function FindBookingForm({ code = '', email = '' }: { code?: string; emai
             className="booking-code min-h-11 min-w-0 border-0 bg-transparent p-0 text-[19px] text-white uppercase"
           />
         </label>
-        <label className="flex flex-col border-l border-white/20 px-3 py-1.5 text-[13px] text-white/75">
-          Email
-          <input
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            defaultValue={v.email}
-            className="min-h-11 min-w-0 border-0 bg-transparent p-0 text-[16px] font-semibold text-white"
-          />
-        </label>
         <button
           type="submit"
           disabled={pending}
-          className="btn btn-primary col-span-2 min-h-14 cursor-pointer rounded-2xl border-0 bg-nm-orange font-display text-[14px] text-nm-ink md:col-span-1"
+          className="btn btn-primary min-h-14 cursor-pointer rounded-2xl border-0 bg-nm-orange font-display text-[14px] text-nm-ink"
         >
           {pending ? 'Mencari…' : 'Cari'}
         </button>
       </form>
+      {email && <span className="px-1 text-[14px] text-white/75">Dicari dengan email akunmu: {email}</span>}
       {state.error && state.error !== 'notfound' && (
         <p role="alert" className="glass-chip self-start rounded-2xl px-4 py-2 text-[15px] font-semibold text-white">
           {state.error}
@@ -66,7 +56,7 @@ export function FindBookingForm({ code = '', email = '' }: { code?: string; emai
         <div role="alert" className="flex flex-col gap-1 rounded-[22px] border-2 border-nm-danger bg-white px-6 py-5 text-nm-ink">
           <strong>Pesanan tidak ditemukan</strong>
           <span className="text-nm-muted">
-            Cek lagi 6 karakter kode booking dan email-nya. Masih bingung?{' '}
+            Kode ini tidak ada di akun {email || 'ini'}. Pesanan yang dibuat dengan email lain tidak bisa dibuka dari akun ini. Masih bingung?{' '}
             <a href={waLink('Halo Namu, saya tidak menemukan pesanan saya.')} className="font-semibold">
               Tanya kami lewat WhatsApp
             </a>

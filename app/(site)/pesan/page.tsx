@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 import { CheckoutForm } from '@/components/checkout-form';
 import { StepHeader } from '@/components/step-header';
 import { isoDate } from '@/lib/format';
+import { requireGuest } from '@/lib/guest-auth';
 import { now } from '@/lib/now';
 import { roomPhoto } from '@/lib/photos';
 import { getAlternatives, getAvailability, getNightBreakdown, getRoomTypeBySlug, getRoomTypes, slugOf } from '@/lib/rooms';
@@ -22,6 +23,8 @@ export default function CheckoutPage({ searchParams }: { searchParams: SearchPar
 
 async function Checkout({ searchParams }: { searchParams: SearchParams }) {
   const sp = await searchParams;
+  const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (typeof v === 'string' ? [[k, v]] : [])));
+  const guest = await requireGuest(`/pesan?${query}`);
   const slug = typeof sp.type === 'string' ? sp.type : '';
   const type = await getRoomTypeBySlug(slug);
   const t = await now();
@@ -82,6 +85,7 @@ async function Checkout({ searchParams }: { searchParams: SearchParams }) {
         photo={roomPhoto(slug).src}
         beds={beds}
         initial={initial}
+        guest={{ email: guest.email, name: guest.name ?? '' }}
       />
     </>
   );
