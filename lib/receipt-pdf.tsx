@@ -39,7 +39,7 @@ const s = StyleSheet.create({
   hint: { fontSize: 9.5, color: C.muted },
   qrBox: { backgroundColor: '#FFFFFF', borderRadius: 10, padding: 6 },
   section: { marginHorizontal: M, marginTop: 16 },
-  sectionTitle: { fontFamily: 'Display', fontSize: 11, paddingBottom: 7, borderBottomWidth: 1, borderBottomColor: C.line, marginBottom: 11, textTransform: 'uppercase' },
+  sectionTitle: { fontFamily: 'Display', fontSize: 11, paddingBottom: 7, borderBottomWidth: 1, borderBottomColor: C.line, marginBottom: 11 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 10 },
   field: { width: '33.33%', gap: 3 },
   fieldLabel: { fontWeight: 600, fontSize: 9, color: C.muted },
@@ -54,7 +54,7 @@ const s = StyleSheet.create({
   footText: { fontSize: 8.5, color: C.muted, lineHeight: 1.5 },
 });
 
-const STATUS_LABEL: Record<string, string> = { Confirmed: 'LUNAS', CheckedIn: 'MENGINAP', CheckedOut: 'SELESAI' };
+const STATUS_LABEL: Record<string, string> = { Confirmed: 'Lunas', CheckedIn: 'Menginap', CheckedOut: 'Selesai' };
 const NIGHT_LABEL: Record<string, string> = { Biasa: 'Malam biasa', 'Akhir pekan': 'Malam akhir pekan' };
 
 function Field({ label, value, sub, width }: { label: string; value: string; sub?: string; width?: string }) {
@@ -78,7 +78,7 @@ function ReceiptDoc({ r, qr, issuedAt }: { r: Receipt; qr: string; issuedAt: Dat
             <Text style={s.logoSub}>guesthouse</Text>
           </View>
           <View style={s.bandRight}>
-            <Text style={s.title}>BUKTI PEMESANAN</Text>
+            <Text style={s.title}>Bukti pemesanan</Text>
             <Text style={s.bandMeta}>
               Diterbitkan {dateShortYear(issuedAt)}, {time(issuedAt)} WIB
             </Text>
@@ -91,7 +91,7 @@ function ReceiptDoc({ r, qr, issuedAt }: { r: Receipt; qr: string; issuedAt: Dat
             <Text style={s.label}>Kode booking</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={s.code}>{r.booking_code}</Text>
-              <Text style={s.chip}>{STATUS_LABEL[r.status] ?? r.status.toUpperCase()}</Text>
+              <Text style={s.chip}>{STATUS_LABEL[r.status] ?? r.status}</Text>
             </View>
             <Text style={s.hint}>Tunjukkan kode atau QR ini saat check-in.</Text>
             <Text style={s.hint}>
@@ -146,7 +146,7 @@ function ReceiptDoc({ r, qr, issuedAt }: { r: Receipt; qr: string; issuedAt: Dat
         </View>
 
         <View style={s.arrive} wrap={false}>
-          <Text style={{ fontFamily: 'Display', fontSize: 10.5, marginBottom: 4 }}>SAAT TIBA</Text>
+          <Text style={{ fontFamily: 'Display', fontSize: 10.5, marginBottom: 4 }}>Saat tiba</Text>
           {[
             'Bawa KTP sesuai nama pemesan.',
             'Siapkan deposit Rp 50.000, tunai atau debit. Dikembalikan saat check-out.',

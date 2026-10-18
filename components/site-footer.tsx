@@ -3,7 +3,7 @@ import { Wordmark } from './logo';
 import { ILLUSTRATIVE } from '@/lib/photos';
 import { INSTAGRAM_URL, MAPS_URL, NAMU_WA, TIKET_URL, TRAVELOKA_URL, waLink } from '@/lib/links';
 
-const heading = 'text-[13px] font-bold tracking-[0.06em] uppercase text-white/55';
+const heading = 'text-[13px] font-bold tracking-[0.02em] text-white/55';
 const item = 'py-1 text-[15px] text-white/[0.88] no-underline hover:text-white';
 
 export function SiteFooter() {

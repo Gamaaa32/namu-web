@@ -8,7 +8,7 @@ import { now } from '@/lib/now';
 import { getRoomTypes } from '@/lib/rooms';
 
 const card = 'flex flex-col gap-1 rounded-[22px] px-6 py-[22px]';
-const big = 'font-display text-[30px] leading-[1.1] normal-case md:text-[34px]';
+const big = 'font-display text-[30px] leading-[1.1] md:text-[34px]';
 const h2 = 'font-display text-[20px] md:text-[22px]';
 
 export default function DashboardPage() {

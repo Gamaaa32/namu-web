@@ -263,7 +263,7 @@ function TypeCard({
             <>
               <div className="flex flex-col gap-0.5">
                 <span className="text-[14px] text-nm-muted">Total {stay.nights} malam</span>
-                <strong className="font-display text-[28px] leading-[1.1] normal-case">{rupiah(row.stay_total)}</strong>
+                <strong className="font-display text-[28px] leading-[1.1]">{rupiah(row.stay_total)}</strong>
                 <span className="text-[14px] text-nm-muted">
                   {breakdown.map((n) => `${dateShort(n.night).split(',')[0]} ${rupiah(n.rate)}`).join(', ')}
                 </span>

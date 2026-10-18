@@ -91,7 +91,7 @@ function Waiting({ booking, now, method }: { booking: ReservationView; now: Date
         </h1>
         <div className="flex flex-col">
           <span className="text-[14px] text-white/80">Total</span>
-          <strong className="font-display text-[38px] leading-[1.1] text-nm-orange normal-case">{rupiah(booking.room_total)}</strong>
+          <strong className="font-display text-[38px] leading-[1.1] text-nm-orange">{rupiah(booking.room_total)}</strong>
         </div>
         <div role="timer" aria-live="off" className="flex items-center gap-3 rounded-[18px] bg-white/10 px-4 py-3.5">
           <ClockIcon size={22} className="shrink-0 text-nm-orange" />

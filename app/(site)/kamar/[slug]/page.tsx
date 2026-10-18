@@ -206,14 +206,14 @@ async function Room({ params, searchParams }: { params: Params; searchParams: Se
             <span className="text-[13px] text-white/80">
               {stayRange(stay.checkIn, stay.checkOut)}, {stay.guests} tamu
             </span>
-            <strong className="font-display text-[22px] whitespace-nowrap text-nm-orange normal-case">
+            <strong className="font-display text-[22px] whitespace-nowrap text-nm-orange">
               {free > 0 ? rupiah(total) : 'Penuh'}
             </strong>
           </span>
           <span className="text-right text-[12px] text-white/80">
             {stay.nights} malam
             <br />
-            termasuk sarapan
+            Termasuk sarapan
           </span>
         </div>
         {free > 0 ? (
@@ -253,10 +253,10 @@ function Gallery({ type, photo }: { type: RoomType; photo: { src: string; alt: s
 
 function Intro({ type, free, stay }: { type: RoomType; free: number; stay: Stay }) {
   const facts = [
-    [type.bed_config, 'kasur'],
-    [`${type.max_guests} tamu`, 'maksimal'],
-    [`${type.size_m2} m²`, 'luas kamar'],
-    ['Sarapan', `untuk ${type.max_guests} orang`],
+    [type.bed_config, 'Kasur'],
+    [`${type.max_guests} tamu`, 'Maksimal'],
+    [`${type.size_m2} m²`, 'Luas kamar'],
+    ['Sarapan', `Untuk ${type.max_guests} orang`],
   ];
   return (
     <div className="flex flex-col gap-2 md:gap-3">
@@ -397,15 +397,15 @@ function DayCell({ n, stay, today }: { n: CalendarNight; stay: Stay; today: stri
     label = `${date}, malam pilihanmu, ${rupiah(n.nightly_rate)}`;
   } else if (n.night === stay.checkOut) {
     style = 'bg-nm-beton text-nm-ink shadow-[inset_0_0_0_2px_#1E1B18]';
-    sub = 'check-out';
+    sub = 'Check-out';
     label = `${date}, check-out`;
   } else if (n.rooms_free === 0) {
     style = 'bg-nm-ink text-white/70';
-    sub = 'penuh';
+    sub = 'Penuh';
     label = `${date}, penuh`;
   } else if (n.rooms_free === 1 && n.rooms_total > 1) {
     style = 'bg-[#FBE7D6] text-[#8A3E0F]';
-    sub = 'sisa 1';
+    sub = 'Sisa 1';
     label = `${date}, tinggal 1 kamar, ${rupiah(n.nightly_rate)}`;
   }
 
@@ -481,7 +481,7 @@ function Summary({
             </div>
             <div className="mt-1 flex flex-col gap-0.5 border-t border-white/20 pt-3.5">
               <dt className="text-[14px] text-white/75">Total {stay.nights} malam</dt>
-              <dd className="font-display text-[30px] leading-[1.15] whitespace-nowrap text-nm-orange normal-case">{rupiah(total)}</dd>
+              <dd className="font-display text-[30px] leading-[1.15] whitespace-nowrap text-nm-orange">{rupiah(total)}</dd>
             </div>
           </dl>
           <Link

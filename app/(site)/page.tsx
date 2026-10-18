@@ -302,10 +302,10 @@ function Facilities() {
 // ---------------------------------------------------------------- Lokasi
 
 const DISTANCES = [
-  ['1,5 km', 'ke pusat kota'],
-  ['Jalan kaki', 'ke Pasar Oro-oro Dowo'],
-  ['Dekat', 'kawasan Ijen, kafe, dan mal'],
-  ['10,3 km', 'ke Bandara Abdul Rachman Saleh'],
+  ['1,5 km', 'Ke pusat kota'],
+  ['Jalan kaki', 'Ke Pasar Oro-oro Dowo'],
+  ['Dekat', 'Kawasan Ijen, kafe, dan mal'],
+  ['10,3 km', 'Ke Bandara Abdul Rachman Saleh'],
 ];
 
 function Location() {
@@ -367,7 +367,7 @@ async function Reviews() {
           <strong className="font-display text-[34px] text-nm-orange">{GOOGLE_RATING.score}</strong>
           <span className="flex flex-col text-[14px] leading-[1.3]">
             <span className="font-bold">Rating Google</span>
-            <span className="text-white/75">dari {GOOGLE_RATING.count} ulasan</span>
+            <span className="text-white/75">Dari {GOOGLE_RATING.count} ulasan</span>
           </span>
         </div>
       </div>
@@ -438,7 +438,7 @@ function HouseRules() {
               <Icon size={22} strokeWidth={2} />
             </span>
             <span className="text-[14px] font-bold text-nm-muted">{label}</span>
-            <strong className="text-[17px] leading-tight normal-case md:font-display md:text-[24px]">{big}</strong>
+            <strong className="text-[17px] leading-tight md:font-display md:text-[24px]">{big}</strong>
             <span className="text-[15px] text-nm-muted">{text}</span>
           </li>
         ))}

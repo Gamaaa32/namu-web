@@ -61,7 +61,7 @@ export function SearchForm({
             </option>
           ))}
         </select>
-        {dark && <span className="text-[12px]">mulai 14.00</span>}
+        {dark && <span className="text-[12px]">Mulai 14.00</span>}
       </label>
       <label className={`${field} border-l border-white/20`}>
         Check-out
@@ -72,7 +72,7 @@ export function SearchForm({
             </option>
           ))}
         </select>
-        {dark && <span className="text-[12px]">paling lambat 12.00</span>}
+        {dark && <span className="text-[12px]">Paling lambat 12.00</span>}
       </label>
       <label className={`${field} col-span-2 border-t border-white/20 ${dark ? '' : 'md:col-span-1 md:border-t-0 md:border-l'}`}>
         Tamu

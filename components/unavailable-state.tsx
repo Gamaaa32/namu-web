@@ -72,7 +72,7 @@ export function UnavailableState({
         </div>
 
         <div className="flex flex-col gap-2.5">
-          <span className="text-[13px] font-bold tracking-[0.04em] text-white/65 uppercase">
+          <span className="text-[13px] font-bold text-white/65">
             {alternatives.length ? 'Masih kosong' : 'Belum ada pilihan di sekitar tanggal ini'}
           </span>
           {alternatives.map((a) => {

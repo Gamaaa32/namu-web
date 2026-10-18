@@ -121,7 +121,7 @@ function Ticket({ booking: b, receipt: r, today }: { booking: ReservationView; r
           </span>
           <strong className="font-display text-[48px] md:text-[64px]">{inRest.split(' ')[0]}</strong>
         </span>
-        <span className="text-[15px] font-bold">sampai {dateShort(b.check_out)}</span>
+        <span className="text-[15px] font-bold">Sampai {dateShort(b.check_out)}</span>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-4 px-4 py-5 md:px-[26px] md:py-6">

@@ -205,12 +205,12 @@ export function CheckoutForm({
               <span className="flex flex-col gap-0.5 px-3.5 py-3 leading-tight">
                 <span className="text-[12px] text-white/70">Check-in</span>
                 <strong className="text-[17px]">{dateShort(stay.checkIn)}</strong>
-                <span className="text-[13px] text-white/80">mulai 14.00</span>
+                <span className="text-[13px] text-white/80">Mulai 14.00</span>
               </span>
               <span className="flex flex-col gap-0.5 border-l border-white/20 px-3.5 py-3 leading-tight">
                 <span className="text-[12px] text-white/70">Check-out</span>
                 <strong className="text-[17px]">{dateShort(stay.checkOut)}</strong>
-                <span className="text-[13px] text-white/80">sebelum 12.00</span>
+                <span className="text-[13px] text-white/80">Sebelum 12.00</span>
               </span>
             </div>
             <dl className="flex flex-col gap-2.5 text-[15px]">
@@ -229,7 +229,7 @@ export function CheckoutForm({
               </div>
               <div className="mt-1 flex flex-col gap-0.5 border-t border-white/25 pt-3.5">
                 <dt className="text-[14px] text-white/80">Dibayar sekarang, {stay.nights} malam</dt>
-                <dd className="font-display text-[30px] leading-[1.15] whitespace-nowrap text-nm-orange normal-case">{rupiah(total)}</dd>
+                <dd className="font-display text-[30px] leading-[1.15] whitespace-nowrap text-nm-orange">{rupiah(total)}</dd>
               </div>
             </dl>
             <button
@@ -260,7 +260,7 @@ export function CheckoutForm({
           disabled={pending}
           className="btn btn-primary flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-[18px] border-0 bg-nm-orange font-display text-[14px] text-nm-ink"
         >
-          {pending ? 'Memproses…' : <span className="normal-case">BAYAR {rupiah(total)}</span>}
+          {pending ? 'Memproses…' : `Bayar ${rupiah(total)}`}
         </button>
       </div>
     </form>
