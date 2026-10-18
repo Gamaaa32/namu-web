@@ -17,7 +17,8 @@ const COOKIE = 'nm_staff';
 const SESSION_MS = 5 * 24 * 60 * 60 * 1000; // 5 hari
 
 function adminAuth() {
-  const { FIREBASE_ADMIN_PROJECT_ID: projectId, FIREBASE_ADMIN_CLIENT_EMAIL: clientEmail, FIREBASE_ADMIN_PRIVATE_KEY: key } = process.env;
+  // trim: nilai yang ditempel di dashboard hosting sering ikut spasi/baris baru.
+  const [projectId, clientEmail, key] = ['FIREBASE_ADMIN_PROJECT_ID', 'FIREBASE_ADMIN_CLIENT_EMAIL', 'FIREBASE_ADMIN_PRIVATE_KEY'].map((k) => process.env[k]?.trim());
   if (!projectId || !clientEmail || !key || key.includes('...')) return null;
   const app =
     getApps()[0] ??
