@@ -35,7 +35,7 @@ async function sessionFor(id: string | undefined, device: string, now: Date): Pr
 
 async function toQuickMode(session: string, reason: string): Promise<ChatResponse> {
   await q(`UPDATE chat_session SET mode = 'Cepat' WHERE session_id = $1`, [session]);
-  return { sessionId: session, mode: 'Cepat', steps: [{ type: 'text', text: reason }, { type: 'handoff' }] };
+  return { sessionId: session, mode: 'Cepat', steps: [{ type: 'notice', text: reason }] };
 }
 
 export async function POST(req: Request) {

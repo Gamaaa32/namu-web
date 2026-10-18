@@ -214,7 +214,7 @@ export function ChatWidget() {
                       }
                     }}
                     placeholder="Tanya soal kamar, harga, lokasi..."
-                    className="min-h-10 flex-1 resize-none border-0 bg-transparent py-[9px] text-[15px] text-white placeholder:text-white/55 focus:outline-none"
+                    className="min-h-10 flex-1 resize-none border-0 bg-transparent py-[9px] text-[15px] text-white placeholder:text-white/55"
                   />
                 </label>
                 <button
@@ -267,6 +267,13 @@ function BotSteps({ steps, onHandoff }: { steps: ChatStep[]; onHandoff: () => vo
         if (s.type === 'text') {
           return (
             <div key={i} className={`${bubbleBot} max-w-full whitespace-pre-line`}>
+              {s.text}
+            </div>
+          );
+        }
+        if (s.type === 'notice') {
+          return (
+            <div key={i} role="status" className="rounded-[14px] border border-yellow-400/35 bg-yellow-400/15 px-3 py-2.5 text-[13px] text-[#FDE68A]">
               {s.text}
             </div>
           );

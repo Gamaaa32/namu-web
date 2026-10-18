@@ -22,7 +22,6 @@ const BY_CONSTRAINT: Record<string, string> = {
 };
 
 export const pgCode = (e: unknown) => (e as PgError)?.code;
-export const pgConstraint = (e: unknown) => (e as PgError)?.constraint;
 
 /** Pesan untuk tamu/staf. Error tak dikenal dicatat di log server, tamu melihat pesan umum. */
 export function friendlyDbError(e: unknown): string {

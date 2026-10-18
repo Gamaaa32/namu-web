@@ -21,10 +21,6 @@ type Style = { variant?: keyof typeof variants; size?: keyof typeof sizes; class
 const classes = ({ variant = 'secondary', size = 'md', className = '' }: Style) =>
   `btn inline-flex items-center justify-center gap-2 no-underline cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${className}`;
 
-export function Button({ variant, size, className, type = 'button', ...rest }: Style & ComponentProps<'button'>) {
-  return <button type={type} className={classes({ variant, size, className })} {...rest} />;
-}
-
 // Link yang tampil sebagai tombol. Link eksternal otomatis buka tab baru.
 export function ButtonLink({ variant, size, className, href, children, ...rest }: Style & ComponentProps<'a'> & { href: string }) {
   const cls = classes({ variant, size, className });

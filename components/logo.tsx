@@ -19,7 +19,7 @@ export function Wordmark({ size = 'md' }: { size?: keyof typeof sizes }) {
 
 export function Logo({ size = 'md' }: { size?: keyof typeof sizes }) {
   return (
-    <Link href="/" aria-label="Namu Guesthouse, beranda" className="inline-flex no-underline">
+    <Link href="/" aria-label="Namu Guesthouse, beranda" className="inline-flex min-h-11 items-center no-underline">
       <Wordmark size={size} />
     </Link>
   );

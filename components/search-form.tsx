@@ -36,8 +36,8 @@ export function SearchForm({
 }) {
   const days = Array.from({ length: DAYS_AHEAD }, (_, i) => addDays(today, i));
   const dark = variant === 'dark';
-  const field = dark ? 'flex flex-col px-3.5 py-3 text-[13px] text-white/70' : 'flex flex-col px-3 py-2 text-[13px] text-white/75';
-  const select = `mt-1 cursor-pointer border-0 bg-transparent p-0 text-[17px] text-white ${dark ? 'font-bold' : 'font-semibold'}`;
+  const field = dark ? 'flex flex-col px-3.5 py-2 text-[13px] text-white/70' : 'flex flex-col px-3 py-1.5 text-[13px] text-white/75';
+  const select = `min-h-11 cursor-pointer border-0 bg-transparent p-0 text-[17px] text-white ${dark ? 'font-bold' : 'font-semibold'}`;
 
   return (
     <form

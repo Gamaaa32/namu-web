@@ -5,6 +5,7 @@ export type ChatRoom = { slug: string; name: string; roomsFree: number; total: n
 export type ChatStep =
   | { type: 'tool'; label: string }
   | { type: 'text'; text: string }
+  | { type: 'notice'; text: string } // banner kuning mode cepat
   | { type: 'rooms'; checkIn: string; checkOut: string; guests: number; rooms: ChatRoom[] }
   | { type: 'handoff' };
 

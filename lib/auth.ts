@@ -24,8 +24,6 @@ function adminAuth() {
   return getAuth(app);
 }
 
-export const firebaseConfigured = () => adminAuth() !== null;
-
 /**
  * Hanya untuk `npm run dev` tanpa Firebase: ADMIN_DEV_EMAIL = email di tabel staff.
  * Tidak pernah aktif di build production (Vercel), apa pun isi env-nya.

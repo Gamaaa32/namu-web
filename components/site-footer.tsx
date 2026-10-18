@@ -3,8 +3,8 @@ import { Wordmark } from './logo';
 import { ILLUSTRATIVE } from '@/lib/photos';
 import { INSTAGRAM_URL, MAPS_URL, NAMU_WA, TIKET_URL, TRAVELOKA_URL, waLink } from '@/lib/links';
 
-const heading = 'text-[13px] font-bold tracking-[0.02em] text-white/55';
-const item = 'py-1 text-[15px] text-white/[0.88] no-underline hover:text-white';
+const heading = 'mb-1 text-[13px] font-bold tracking-[0.02em] text-white/55';
+const item = 'flex min-h-11 items-center text-[15px] text-white/[0.88] no-underline hover:text-white';
 
 export function SiteFooter() {
   return (
@@ -27,12 +27,12 @@ export function SiteFooter() {
               <br />
               Kota Malang 65141
             </address>
-            <a href={MAPS_URL} className="py-1 text-[15px] font-semibold text-nm-orange no-underline">
+            <a href={MAPS_URL} className="flex min-h-11 items-center self-start text-[15px] font-semibold text-nm-orange no-underline">
               Lihat di peta
             </a>
           </div>
 
-          <nav aria-label="Menu bawah" className="flex flex-col gap-2.5">
+          <nav aria-label="Menu bawah" className="flex flex-col">
             <span className={heading}>Menu</span>
             <Link href="/kamar" className={item}>Kamar</Link>
             <Link href="/#fasilitas" className={item}>Fasilitas</Link>
@@ -40,7 +40,7 @@ export function SiteFooter() {
             <Link href="/pesanan" className={item}>Cek pesanan</Link>
           </nav>
 
-          <nav aria-label="Kontak" className="flex flex-col gap-2.5">
+          <nav aria-label="Kontak" className="flex flex-col">
             <span className={heading}>Kontak</span>
             <a href={waLink()} className={item}>WhatsApp {NAMU_WA}</a>
             <a href={INSTAGRAM_URL} className={item}>Instagram @namu.guesthouse</a>

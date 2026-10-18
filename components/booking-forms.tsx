@@ -24,7 +24,7 @@ export function FindBookingForm({ code = '', email = '' }: { code?: string; emai
   return (
     <div className="flex flex-[1_1_460px] flex-col gap-3">
       <form action={action} className="glass-bar grid grid-cols-2 gap-1 rounded-3xl p-1.5 text-white md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] md:gap-1.5 md:p-2">
-        <label className="flex flex-col px-3 py-2 text-[13px] text-white/75">
+        <label className="flex flex-col px-3 py-1.5 text-[13px] text-white/75">
           Kode booking
           <input
             name="code"
@@ -35,10 +35,10 @@ export function FindBookingForm({ code = '', email = '' }: { code?: string; emai
             spellCheck={false}
             defaultValue={v.code}
             onInput={(e) => (e.currentTarget.value = e.currentTarget.value.toUpperCase())}
-            className="booking-code mt-1 min-w-0 border-0 bg-transparent p-0 text-[19px] text-white uppercase"
+            className="booking-code min-h-11 min-w-0 border-0 bg-transparent p-0 text-[19px] text-white uppercase"
           />
         </label>
-        <label className="flex flex-col border-l border-white/20 px-3 py-2 text-[13px] text-white/75">
+        <label className="flex flex-col border-l border-white/20 px-3 py-1.5 text-[13px] text-white/75">
           Email
           <input
             name="email"
@@ -46,7 +46,7 @@ export function FindBookingForm({ code = '', email = '' }: { code?: string; emai
             required
             autoComplete="email"
             defaultValue={v.email}
-            className="mt-1 min-w-0 border-0 bg-transparent p-0 text-[16px] font-semibold text-white"
+            className="min-h-11 min-w-0 border-0 bg-transparent p-0 text-[16px] font-semibold text-white"
           />
         </label>
         <button
