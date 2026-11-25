@@ -31,12 +31,12 @@ export function AccountDropdown({ name, email, chip }: { name: string | null; em
         aria-controls={id}
         aria-label={`Akun ${name ?? email}`}
         onClick={() => setOpen((o) => !o)}
-        className={`${chip} inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-0 py-1 pr-3.5 pl-1 text-[14px] font-bold text-white`}
+        className={`${chip} inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-2 justify-center rounded-full border-0 p-1 text-[14px] font-bold text-white`}
       >
         <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-nm-orange font-display text-[15px] text-nm-ink">
           {label.charAt(0).toUpperCase()}
         </span>
-        <span className="max-w-[110px] truncate">{label}</span>
+        <span className="hidden max-w-[110px] truncate pr-2.5 md:inline">{label}</span>
       </button>
 
       {open && (

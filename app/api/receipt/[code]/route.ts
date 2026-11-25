@@ -1,17 +1,15 @@
-import { getBookingCookie } from '@/lib/booking-cookie';
+import { currentGuest } from '@/lib/guest-auth';
 import { now } from '@/lib/now';
 import { renderReceipt } from '@/lib/receipt-pdf';
 import { getReceipt } from '@/lib/reservations';
 
-// GET /api/receipt/[code] (docs/RECEIPT.md). Email dari cookie httpOnly, bukan dari URL.
+// GET /api/receipt/[code] (docs/RECEIPT.md). Wajib login; email dari akun, bukan dari URL.
 export async function GET(_req: Request, ctx: RouteContext<'/api/receipt/[code]'>) {
   const code = (await ctx.params).code.toUpperCase();
-  const cookie = await getBookingCookie();
-  if (!cookie || cookie.code.toUpperCase() !== code) {
-    return Response.json({ error: 'Buka lewat Cek pesanan dulu.' }, { status: 404 });
-  }
+  const guest = await currentGuest();
+  if (!guest) return Response.json({ error: 'Masuk dulu lewat Cek pesanan.' }, { status: 401 });
 
-  const receipt = await getReceipt(code, cookie.email);
+  const receipt = await getReceipt(code, guest.email);
   if (!receipt) return Response.json({ error: 'Pesanan tidak ditemukan.' }, { status: 404 });
   if (!['Confirmed', 'CheckedIn', 'CheckedOut'].includes(receipt.status) || Number(receipt.balance_due) > 0) {
     return Response.json({ error: 'Selesaikan pembayaran dulu.' }, { status: 409 });

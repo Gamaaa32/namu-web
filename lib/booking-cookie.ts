@@ -1,8 +1,8 @@
 import 'server-only';
 import { cookies } from 'next/headers';
 
-// Cookie httpOnly nm_booking = {code, email, method}: akses /bayar dan /api/receipt tanpa
-// menaruh email di URL. Diset setelah checkout dan setelah Cek pesanan berhasil.
+// Cookie httpOnly nm_booking = {code, email, method}: pesanan yang sedang dibuka dan cara bayarnya.
+// BUKAN izin akses: hak melihat pesanan selalu dicek dari akun yang login (lib/guest-auth.ts).
 const NAME = 'nm_booking';
 const MAX_AGE = 2 * 60 * 60; // 2 jam
 

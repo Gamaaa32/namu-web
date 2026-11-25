@@ -37,8 +37,8 @@ Semua panggilan fungsi DB yang punya `p_now` memakai ini.
 |---|---|---|
 | `searchRooms(in, out, guests)` | `nm_expire_pending($now)`; `nm_availability` | Juga dipakai Beranda |
 | `createReservation(form)` | `nm_create_reservation(...)` | 0 baris → state kamar habis + `nm_alternatives` |
-| `lookupBooking(code, email)` | `nm_lookup_booking` | Set cookie httpOnly `nm_booking` = {code, email}, 2 jam |
-| `updateNote(arrival, request)` | `nm_update_booking_note` | Kode/email dari cookie |
+| `findBooking(code)` | `nm_lookup_booking` | Email dari akun yang login; cookie httpOnly `nm_booking` = pesanan yang sedang dibuka, 2 jam |
+| `updateNote(arrival, request)` | `nm_update_booking_note` | Kode dari cookie, harus milik akun yang login |
 | `cancelBooking()` | `nm_cancel_booking($code, $email, $now)` | Tangani `cancel_window`, `cancel_status` |
 | `submitReview(rating, comment)` | `nm_submit_review` | |
 | Admin `confirmPayment(id, method)` | `nm_confirm_payment` | Staf saja |

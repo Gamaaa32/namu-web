@@ -30,7 +30,7 @@ export function SiteHeader({
         <MainMenu glass={variant === 'glass'} current={current} />
         <div className="flex flex-1 basis-0 items-center justify-end gap-2">
           {withLinks && (
-            <span className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-[7px] text-[13px] font-bold md:hidden">
+            <span className="glass-chip inline-flex items-center gap-1.5 rounded-full px-3 py-[7px] text-[13px] font-bold whitespace-nowrap md:hidden">
               <StarIcon size={14} className="text-nm-orange" />
               {GOOGLE_RATING.score} Google
             </span>

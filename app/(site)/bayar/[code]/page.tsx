@@ -7,6 +7,7 @@ import { SiteHeader } from '@/components/site-header';
 import { getBookingCookie } from '@/lib/booking-cookie';
 import { q } from '@/lib/db';
 import { dateShort, rupiah, stayRange, time, weekday } from '@/lib/format';
+import { requireGuest } from '@/lib/guest-auth';
 import { MAPS_URL, TIKET_URL, TRAVELOKA_URL } from '@/lib/links';
 import { now } from '@/lib/now';
 import { PHOTOS } from '@/lib/photos';
@@ -35,23 +36,19 @@ export default function PaymentPage({ params }: { params: Params }) {
 
 async function Payment({ params }: { params: Params }) {
   const code = (await params).code.toUpperCase();
+  // Pesanan hanya terbuka untuk akun yang emailnya dipakai memesan.
+  const guest = await requireGuest(`/bayar/${code}`);
   const cookie = await getBookingCookie();
   const t = await now();
-
-  // Akses butuh kode + email; email ada di cookie httpOnly setelah checkout.
-  let booking: ReservationView | null = null;
-  if (cookie && cookie.code.toUpperCase() === code) {
-    await q('SELECT nm_expire_pending($1)', [t]);
-    booking = await lookupBooking(code, cookie.email);
-  }
+  await q('SELECT nm_expire_pending($1)', [t]);
+  const booking = await lookupBooking(code, guest.email);
 
   if (!booking) {
     return (
       <section className={`${panel} flex max-w-[640px] flex-col gap-4 p-7`}>
-        <h1 className="font-display text-[32px]">Buka lewat Cek pesanan</h1>
+        <h1 className="font-display text-[32px]">Pesanan tidak ditemukan</h1>
         <p className="text-white/85">
-          Halaman ini hanya bisa dibuka dari perangkat yang dipakai memesan. Buka Cek pesanan, lalu pilih pesananmu
-          untuk melihat status pembayaranmu.
+          Pesanan ini tidak ada di akunmu. Buka Cek pesanan untuk melihat semua pesanan di akun ini.
         </p>
         <Link href="/pesanan" className="btn self-start rounded-2xl border border-white/40 px-5 py-3 font-bold text-white no-underline">
           Cek pesanan
@@ -60,7 +57,7 @@ async function Payment({ params }: { params: Params }) {
     );
   }
 
-  if (booking.status === 'Pending') return <Waiting booking={booking} now={t} method={cookie?.method ?? 'QRIS'} />;
+  if (booking.status === 'Pending') return <Waiting booking={booking} now={t} method={cookie?.code === code ? (cookie.method ?? 'QRIS') : 'QRIS'} />;
   if (booking.status === 'Cancelled') return <Cancelled booking={booking} />;
   return <Paid booking={booking} />;
 }

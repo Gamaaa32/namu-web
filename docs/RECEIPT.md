@@ -5,8 +5,8 @@ dan di Cek pesanan setelah lunas. Contoh hasil: `design/receipt-sample.pdf`.
 
 ## Route `GET /api/receipt/[code]`
 
-- Email diambil dari cookie httpOnly yang diset setelah checkout atau setelah
-  Cek pesanan berhasil (bukan dari query string, supaya link tidak bocor).
+- Wajib masuk akun tamu (tanpa sesi → 401). Email diambil dari akun, bukan dari
+  query string; pesanan akun lain → 404.
 - Data: `SELECT nm_receipt($1, $2)` → JSON. `NULL` → 404.
 - Hanya kalau `balance_due = 0` dan status `Confirmed`, `CheckedIn`, atau
   `CheckedOut`. Pending → 409 "Selesaikan pembayaran dulu".

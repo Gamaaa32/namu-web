@@ -93,7 +93,7 @@ atas tab bar. Bukan halaman terpisah.
 
 ## 5. QRIS dan konfirmasi `/bayar/[code]` — `C-Payment.dc.html`
 
-Akses butuh kode + email (simpan email di cookie httpOnly setelah checkout).
+Wajib masuk akun tamu; hanya pesanan dengan email akun itu yang terbuka.
 
 **Menunggu:** QR dari gateway (`[QRIS DARI PAYMENT GATEWAY]`), NMID, total,
 hitung mundur sampai `expires_at`, langkah bayar. Halaman polling
@@ -136,7 +136,8 @@ tombol cari lagi.
   ke email → baru bisa masuk; ada Kirim ulang dan Lupa password).
 - Akun dicocokkan ke `guest` lewat email yang **sudah terverifikasi**
   (`guest.email` UNIQUE). Skema database tidak berubah.
-- Cookie sesi httpOnly `nm_guest` (14 hari), terpisah dari sesi staf.
+- Cookie sesi httpOnly `nm_guest` (14 hari), terpisah dari sesi staf. Keluar
+  menghapus `nm_guest` dan `nm_booking`.
 - Navbar kanan: "Masuk" atau tombol profil (inisial + nama) → menu nama/email,
   Pesananku, Keluar.
 
