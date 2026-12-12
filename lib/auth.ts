@@ -54,6 +54,8 @@ export async function startSession(idToken: string): Promise<{ error?: string }>
     return { error: 'Sesi login tidak valid. Coba masuk lagi.' };
   }
   if (!decoded.email) return { error: 'Akun ini tidak punya email.' };
+  // Tanpa ini, siapa pun bisa daftar akun email/password memakai email staf yang belum pernah login.
+  if (!decoded.email_verified) return { error: 'Email akun ini belum terverifikasi. Masuk dengan Google, atau verifikasi email dulu.' };
   const [linked] = await q<Staff>(
     `UPDATE staff SET firebase_uid = COALESCE(firebase_uid, $2)
       WHERE lower(email) = lower($1) AND (firebase_uid IS NULL OR firebase_uid = $2)
@@ -112,6 +114,7 @@ export const currentStaff = cache(async (): Promise<Staff | null> => {
   await connection(); // verifikasi Firebase membaca jam (Date.now), jadi harus saat request
   try {
     const decoded = await auth.verifySessionCookie(value, true);
+    if (!decoded.email_verified) return null;
     const [s] = await q<Staff>('SELECT staff_id, full_name, email, role FROM staff WHERE firebase_uid = $1', [decoded.uid]);
     return s ?? null;
   } catch {

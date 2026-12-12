@@ -2,7 +2,6 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { ButtonLink } from '@/components/button';
 import {
-  CancelIcon,
   CardIcon,
   CarIcon,
   ClockIcon,
@@ -419,7 +418,6 @@ const RULES = [
   { Icon: ClockIcon, label: 'Check-in dan check-out', big: '14.00 / 12.00', text: 'Masuk mulai jam 2 siang, keluar paling lambat jam 12 siang.' },
   { Icon: CardIcon, label: 'Deposit', big: 'Rp 50.000', text: 'Tunai atau debit saat check-in, dikembalikan saat check-out.' },
   { Icon: QrIcon, label: 'Pembayaran', big: 'QRIS / transfer', text: 'Dibayar saat memesan. Kamar ditahan 2 jam sampai pembayaran masuk.' },
-  { Icon: CancelIcon, label: 'Pembatalan', big: '[BATAS WAKTU]', text: '[KEBIJAKAN PEMBATALAN DARI NAMU]' },
 ];
 
 function HouseRules() {

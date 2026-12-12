@@ -12,6 +12,9 @@ import { now as getNow } from '@/lib/now';
 const MODEL = 'claude-haiku-4-5-20251001';
 const MAX_TOOL_ROUNDS = 3;
 const HISTORY = 12;
+// Batas jawaban AI per jam untuk SELURUH situs. Batas per sesi saja bisa dilewati
+// dengan tidak mengirim sessionId (setiap request jadi sesi baru dengan kuota penuh).
+const AI_REPLIES_PER_HOUR = 120;
 
 const Body = z.object({
   sessionId: z.string().uuid().optional(),
@@ -63,9 +66,16 @@ export async function POST(req: Request) {
   if (!body.message) return Response.json({ error: 'Pesan kosong.' }, { status: 400 });
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
-  const [{ allowed }] = await q<{ allowed: boolean }>('SELECT nm_chat_allowed($1, $2) AS allowed', [session.id, now]);
+  // Jawaban AI = pesan assistant yang punya catatan token (lihat log di akhir handler).
+  const [{ allowed, busy }] = await q<{ allowed: boolean; busy: boolean }>(
+    `SELECT nm_chat_allowed($1, $2) AS allowed,
+            (SELECT COUNT(*) FROM chat_message
+              WHERE role = 'assistant' AND input_tokens IS NOT NULL
+                AND created_at > $2::timestamptz - INTERVAL '1 hour') >= $3 AS busy`,
+    [session.id, now, AI_REPLIES_PER_HOUR],
+  );
   await log(session.id, 'user', body.message, now);
-  if (!apiKey) return Response.json(await toQuickMode(session.id, 'Asisten AI sedang tidak tersedia. Pilih pertanyaan di bawah, jawabannya langsung dari data Namu.'));
+  if (!apiKey || busy) return Response.json(await toQuickMode(session.id, 'Asisten AI sedang tidak tersedia. Pilih pertanyaan di bawah, jawabannya langsung dari data Namu.'));
   if (!allowed) return Response.json(await toQuickMode(session.id, 'Batas chat dengan asisten AI sudah tercapai. Pilih pertanyaan di bawah atau chat resepsionis.'));
 
   // Riwayat 12 pesan terakhir (user/assistant), dimulai dari pesan user.

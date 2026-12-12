@@ -38,6 +38,5 @@ Info Namu:
 - Bayar saat memesan lewat QRIS atau transfer VA. Kamar ditahan 2 jam.
 - Parkir mobil di gang depan, muat 4–5 mobil. Minta tamu menulis "bawa mobil"
   di permintaan khusus.
-- Pembatalan: [KEBIJAKAN PEMBATALAN DARI NAMU]. Selama belum dikonfirmasi,
-  arahkan pertanyaan pembatalan ke resepsionis.`;
+- Pembatalan: arahkan pertanyaan soal kebijakan pembatalan ke resepsionis.`;
 }

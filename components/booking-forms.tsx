@@ -181,7 +181,7 @@ export function CancelBooking({ summary }: { summary: string }) {
             Batalkan pesanan?
           </h2>
           <p className="text-nm-muted">
-            {summary}. Kamar akan dilepas untuk tamu lain. [KEBIJAKAN PEMBATALAN DARI NAMU]
+            {summary}. Kamar akan dilepas untuk tamu lain.
           </p>
           <div className="flex flex-wrap justify-end gap-2.5">
             <button

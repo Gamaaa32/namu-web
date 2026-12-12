@@ -123,7 +123,7 @@ Tombol "Pertanyaan lain? Chat resepsionis" selalu ada.
 
 ## Biaya dan keamanan
 
-- Batas: 20 pesan tamu per jam per sesi, 60 per sesi (`nm_chat_allowed`).
+- Batas: 20 pesan tamu per jam per sesi, 60 per sesi (`nm_chat_allowed`), dan 120 jawaban AI per jam untuk seluruh situs (`AI_REPLIES_PER_HOUR` di `app/api/chat/route.ts`).
   Tambahkan juga batas sederhana per IP di middleware kalau perlu.
 - Pasang batas belanja bulanan di Claude Console.
 - `v_chat_daily` menunjukkan jumlah sesi, pesan, handoff, dan token per hari
