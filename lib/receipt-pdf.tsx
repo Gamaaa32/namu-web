@@ -4,6 +4,7 @@ import { Document, Font, Image as PdfImage, Page, StyleSheet, Text, View, render
 import QRCode from 'qrcode';
 import { dateShortYear, phone, rupiah, time } from './format';
 import type { Receipt } from './reservations';
+import { NAMU_WA } from '@/lib/links';
 
 // PDF bukti pemesanan (docs/RECEIPT.md, acuan design/receipt-sample.pdf). Font statis dari assets/fonts.
 const FONTS = join(process.cwd(), 'assets', 'fonts');
@@ -163,7 +164,7 @@ function ReceiptDoc({ r, qr, issuedAt }: { r: Receipt; qr: string; issuedAt: Dat
           <View>
             <Text style={s.footText}>Dokumen ini dibuat otomatis oleh sistem Namu Guesthouse dan sah tanpa tanda tangan.</Text>
             <Text style={s.footText}>
-              Pertanyaan atau perubahan pesanan: WhatsApp {process.env.NEXT_PUBLIC_NAMU_WA ?? '[NOMOR WA NAMU]'} · Instagram @namu.guesthouse
+              Pertanyaan atau perubahan pesanan: WhatsApp {NAMU_WA} · Instagram @namu.guesthouse
             </Text>
           </View>
           <Text style={{ fontFamily: 'Logo', fontSize: 14, color: C.orange }}>namu</Text>

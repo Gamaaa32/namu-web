@@ -1,9 +1,10 @@
-// Link publik dari .env (NEXT_PUBLIC_*). Nomor WA masih placeholder sampai Namu konfirmasi.
-export const NAMU_WA = process.env.NEXT_PUBLIC_NAMU_WA ?? '[NOMOR WA NAMU]';
+// Link publik dari .env (NEXT_PUBLIC_*). Nomor WA resepsionis sudah dikonfirmasi Namu (Desember 2026).
+const envWa = process.env.NEXT_PUBLIC_NAMU_WA?.trim();
+export const NAMU_WA = envWa && !envWa.startsWith('[') ? envWa : '0877-4546-7071';
 
-/** Link wa.me; kalau nomor belum diisi (masih [KURUNG SIKU]) tetap ke wa.me tanpa nomor. */
+/** Link wa.me memakai format internasional: 0877… menjadi 62877…. */
 export function waLink(text?: string) {
-  const digits = NAMU_WA.replace(/\D/g, '');
+  const digits = NAMU_WA.replace(/\D/g, '').replace(/^0/, '62');
   const q = text ? `?text=${encodeURIComponent(text)}` : '';
   return `https://wa.me/${digits}${q}`;
 }

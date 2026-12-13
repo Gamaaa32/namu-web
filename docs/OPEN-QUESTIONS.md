@@ -11,7 +11,7 @@ seed) dan coret dari daftar ini.
 | 3 | Konfigurasi kasur Namu 28 | `room_type.bed_config` | 2 queen bed, 4 tamu |
 | 4 | Kebijakan pembatalan dan batas waktunya | Beranda, Checkout, chatbot, `nm_cancel_booking(p_min_hours)` | `[KEBIJAKAN PEMBATALAN DARI NAMU]`, 24 jam |
 | 5 | Uang kamar dikembalikan saat batal? Berapa persen? | Admin, kebijakan | Diproses manual |
-| 6 | Nomor WhatsApp resepsionis | Navbar, footer, chatbot, PDF | `[NOMOR WA NAMU]` |
+| 6 | Nomor WhatsApp resepsionis | Navbar, footer, chatbot, PDF | Terjawab: 0877-4546-7071 (Desember 2026) |
 | 7 | Payment gateway (Midtrans / Xendit) dan NMID QRIS | `/bayar`, webhook | Mode demo |
 | 8 | Harga khusus (Natal, libur panjang, event kampus) | `rate_override` | Natal–Tahun Baru |
 | 9 | Foto asli tiap tipe kamar, fasilitas, gedung | `public/photos/` | Foto ilustrasi |

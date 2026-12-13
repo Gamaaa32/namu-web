@@ -33,7 +33,7 @@ dan di Cek pesanan setelah lunas. Contoh hasil: `design/receipt-sample.pdf`.
    `gateway_ref`.
 6. Kotak "SAAT TIBA": KTP, deposit Rp 50.000, parkir.
 7. Footer: "Dokumen ini dibuat otomatis oleh sistem Namu Guesthouse dan sah
-   tanpa tanda tangan.", WhatsApp `[NOMOR WA NAMU]`, Instagram, logo kecil.
+   tanpa tanda tangan.", WhatsApp 0877-4546-7071, Instagram, logo kecil.
 
 Label malam dari database: `Biasa` → "Malam biasa", `Akhir pekan` → "Malam
 akhir pekan", selain itu tampilkan apa adanya.
