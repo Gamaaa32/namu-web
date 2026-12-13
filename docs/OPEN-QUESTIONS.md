@@ -17,7 +17,7 @@ seed) dan coret dari daftar ini.
 | 9 | Foto asli tiap tipe kamar, fasilitas, gedung | `public/photos/` | Foto ilustrasi |
 | 10 | File logo asli (SVG/PNG) | Navbar, PDF | Wordmark Fredoka |
 | 11 | Isi sarapan dan jamnya | Beranda, chatbot | Kopi, teh, roti dan selai |
-| 12 | Email dan nama akun staf | `staff` | Email Google anggota kelompok untuk demo (nyomang32@ Owner, nyomangam32@ Resepsionis) |
+| 12 | Email dan nama akun staf | `staff` | Email Google anggota kelompok untuk demo (nyomang32@, djuhartonochristofer@, efraimmarvel184@, fareillll914@ Owner; nyomangam32@ Resepsionis) |
 | 13 | Deposit Rp 50.000 masih berlaku? | Semua halaman, `nm_check_in` | Rp 50.000 |
 | 14 | Rating dan jumlah ulasan Google terbaru | Beranda | 4,8 / 577 |
 | 15 | Domain web | Vercel | `*.vercel.app` |

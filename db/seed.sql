@@ -128,7 +128,10 @@ INSERT INTO chat_message (session_id, role, content, tool_name, input_tokens, ou
 
 INSERT INTO staff (staff_id, full_name, email, role) VALUES
 (1, 'Admin Namu',       'nyomang32@gmail.com',   'Owner'),
-(2, 'Resepsionis Namu', 'nyomangam32@gmail.com', 'Resepsionis');
+(2, 'Resepsionis Namu', 'nyomangam32@gmail.com', 'Resepsionis'),
+(3, 'Christofer Djuhartono',  'djuhartonochristofer@gmail.com', 'Owner'),
+(4, 'Efraim Marvel Oentoro',  'efraimmarvel184@gmail.com',      'Owner'),
+(5, 'Muhammad Fariel Mugeni', 'fareillll914@gmail.com',         'Owner');
 
 SELECT setval(pg_get_serial_sequence('room_type', 'type_id'),          (SELECT MAX(type_id) FROM room_type));
 SELECT setval(pg_get_serial_sequence('room', 'room_id'),               (SELECT MAX(room_id) FROM room));
