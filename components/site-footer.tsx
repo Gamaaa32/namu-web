@@ -4,7 +4,7 @@ import { ILLUSTRATIVE } from '@/lib/photos';
 import { INSTAGRAM_URL, MAPS_URL, NAMU_WA, TIKET_URL, TRAVELOKA_URL, waLink } from '@/lib/links';
 
 const heading = 'mb-1 text-[13px] font-bold tracking-[0.02em] text-white/55';
-const item = 'flex min-h-11 items-center text-[15px] text-white/[0.88] no-underline hover:text-white';
+const item = 'link-slide flex min-h-11 items-center self-start text-[15px] text-white/[0.88] no-underline hover:text-white';
 
 export function SiteFooter() {
   return (
@@ -27,7 +27,7 @@ export function SiteFooter() {
               <br />
               Kota Malang 65141
             </address>
-            <a href={MAPS_URL} className="flex min-h-11 items-center self-start text-[15px] font-semibold text-nm-orange no-underline">
+            <a href={MAPS_URL} className="link-slide flex min-h-11 items-center self-start text-[15px] font-semibold text-nm-orange no-underline">
               Lihat di peta
             </a>
           </div>
@@ -62,7 +62,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-[13px] text-white/55">
           <span className="flex items-center gap-4">
             © 2026 Namu Guesthouse
-            <Link href="/admin/login" className="flex min-h-11 items-center text-white/55 no-underline hover:text-white">
+            <Link href="/admin/login" className="link-slide flex min-h-11 items-center text-white/55 no-underline hover:text-white">
               Masuk staf
             </Link>
           </span>

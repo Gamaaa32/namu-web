@@ -120,6 +120,13 @@ a {
 a, button, article, figure {
   transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, background-color .2s, color .2s;
 }
+/* Link footer: garis bawah tumbuh dari kiri dan teks bergeser sedikit saat hover. */
+.link-slide { position: relative; }
+.link-slide::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 10px; height: 1.5px;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
 .card-photo img {
   transition: transform .6s cubic-bezier(.2,.7,.2,1);
 }
@@ -131,6 +138,8 @@ a, button, article, figure {
   .nav-glass a:not([aria-current]):hover { background: rgba(255,255,255,.16); color: #fff; }
   tbody tr:hover { background: #FAF7F3; }
   .ticker:hover > * { animation-play-state: paused; }
+  .link-slide:hover { transform: translateX(4px); }
+  .link-slide:hover::after, .link-slide:focus-visible::after { transform: scaleX(1); }
 }
 .btn:active { transform: scale(.97); }
 
