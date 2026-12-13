@@ -1,9 +1,10 @@
 // Foto di public/photos (peta lengkap: design/PHOTOS.md).
-// Masih foto ilustrasi: ganti file dengan foto asli Namu (nama sama), lalu set ILLUSTRATIVE = false.
-export const ILLUSTRATIVE = true;
+// Foto asli Namu (dari listing Traveloka, dipakai dengan izin pemilik), diperbesar untuk web.
+export const ILLUSTRATIVE = false;
 
 export const PHOTOS = {
   hero: '/photos/hero.jpg',
+  heroWide: '/photos/hero-wide.jpg',
   breakfast: '/photos/fasilitas-sarapan.jpg',
   garden: '/photos/fasilitas-vertical-garden.jpg',
   location: '/photos/lokasi-malang.jpg',
@@ -11,9 +12,9 @@ export const PHOTOS = {
 };
 
 const ROOM_ALT: Record<string, string> = {
-  'namu-21-twin': 'Kamar dengan ranjang besi dan jendela',
-  'namu-21-king': 'Kamar dengan dinding bata ekspos dan kamar mandi kaca',
-  'namu-28': 'Kamar terang dengan dinding bata putih',
+  'namu-21-twin': 'Kamar Namu dengan dua ranjang dan dinding semen ekspos',
+  'namu-21-king': 'Kamar Namu dengan ranjang besar, lampu gantung, dan meja kerja',
+  'namu-28': 'Pintu kamar Namu di teras dengan tanaman',
 };
 
 /** Foto utama tipe kamar. Galeri -2 … -6 menyusul bersama foto asli. */

@@ -242,10 +242,10 @@ function Gallery({ type, photo }: { type: RoomType; photo: { src: string; alt: s
         {ILLUSTRATIVE && <span className="glass-chip absolute bottom-4 left-4 rounded-full px-4 py-2.5 text-[14px] font-semibold text-white">Foto ilustrasi</span>}
       </div>
       <div className="relative overflow-hidden rounded-[26px] bg-nm-ink">
-        <PhotoFill src={PHOTOS.garden} alt="Vertical garden di depan jendela" sizes="33vw" />
+        <PhotoFill src={PHOTOS.garden} alt="Vertical garden dan tanaman menjuntai di lorong Namu" sizes="33vw" className="object-[78%_50%]" />
       </div>
       <div className="relative overflow-hidden rounded-[26px] bg-nm-ink">
-        <PhotoFill src={PHOTOS.breakfast} alt="Sarapan roti dan kopi" sizes="33vw" />
+        <PhotoFill src={PHOTOS.breakfast} alt="Ruang makan Namu dengan meja marmer" sizes="33vw" />
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { getImageProps } from 'next/image';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { ButtonLink } from '@/components/button';
@@ -23,11 +24,24 @@ import { getAvailability, getPublicReviews, getRoomTypes, slugOf } from '@/lib/r
 
 const h2 = 'font-display text-[26px] tracking-[-0.02em] md:text-[54px]';
 
+/** Foto hero: HP pakai foto potret, layar lebar pakai fasad landscape (art direction). */
+function HeroPhoto() {
+  const common = { alt: '', fill: true, priority: true, sizes: '100vw' } as const;
+  const wide = getImageProps({ ...common, src: PHOTOS.heroWide }).props;
+  const tall = getImageProps({ ...common, src: PHOTOS.hero }).props;
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={wide.srcSet} sizes={wide.sizes} />
+      <img {...tall} alt="" className="absolute inset-0 h-full w-full object-cover object-[55%_30%] md:object-[50%_100%]" />
+    </picture>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <div className="relative overflow-hidden rounded-b-[34px] bg-nm-ink text-white md:rounded-none">
-        <PhotoFill src={PHOTOS.hero} priority sizes="100vw" className="object-[55%_30%] md:object-[60%_35%]" />
+        <HeroPhoto />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(30,27,24,0.55)_0%,rgba(30,27,24,0.85)_100%)] md:bg-[linear-gradient(90deg,rgba(30,27,24,0.94)_0%,rgba(30,27,24,0.74)_46%,rgba(30,27,24,0.18)_100%)]"
@@ -270,7 +284,7 @@ function Facilities() {
       </h2>
       <div className="grid gap-[18px] md:grid-cols-3">
         <div className="relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-[26px] bg-nm-ink p-3 text-white md:col-span-2 md:min-h-[380px] md:rounded-[30px] md:p-4">
-          <PhotoFill src={PHOTOS.breakfast} alt="Roti, selai, dan secangkir kopi di meja sarapan" />
+          <PhotoFill src={PHOTOS.breakfast} alt="Ruang makan Namu dengan meja marmer dan kursi abu-abu" />
           <div className="glass-panel relative flex max-w-[420px] flex-col gap-1.5 rounded-[18px] px-4 py-3.5 md:rounded-[22px] md:px-[22px] md:py-5">
             <strong className="font-display text-[18px] leading-none md:text-[26px]">Sarapan termasuk</strong>
             <span className="text-[13px] text-white/[0.88] md:text-[17px]">
@@ -279,7 +293,7 @@ function Facilities() {
           </div>
         </div>
         <div className="relative hidden min-h-[380px] flex-col justify-end overflow-hidden rounded-[30px] bg-nm-ink p-4 text-white md:flex">
-          <PhotoFill src={PHOTOS.garden} sizes="33vw" alt="Tanaman merambat di dinding beton" />
+          <PhotoFill src={PHOTOS.garden} sizes="33vw" alt="Vertical garden dan tanaman menjuntai di lorong Namu" className="object-[78%_50%]" />
           <div className="glass-panel relative flex flex-col gap-1.5 rounded-[22px] px-5 py-[18px]">
             <strong className="font-display text-[22px] leading-none">Vertical garden</strong>
             <span className="text-[15px] text-white/[0.88]">Dinding hijau yang bikin adem, padahal di tengah kota.</span>
@@ -314,7 +328,7 @@ function Location() {
       aria-labelledby="lokasi-title"
       className="relative flex scroll-mt-6 items-end overflow-hidden rounded-[26px] bg-nm-ink text-white md:min-h-[520px] md:rounded-[34px] md:p-6"
     >
-      <PhotoFill src={PHOTOS.location} alt="Jalan di Malang dengan gunung di kejauhan" sizes="100vw" className="hidden md:block" />
+      <PhotoFill src={PHOTOS.location} alt="Masjid berornamen biru dan putih di Malang" sizes="100vw" className="hidden md:block" />
       <div className="relative flex w-full flex-wrap items-stretch gap-[18px]">
         <div className="flex flex-[1_1_420px] flex-col gap-2.5 p-5 md:glass-panel-dark md:gap-4 md:rounded-[28px] md:p-7">
           <h2 id="lokasi-title" className="font-display text-[22px] md:text-[44px]">
