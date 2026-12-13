@@ -66,10 +66,6 @@ export function SiteFooter() {
               Masuk staf
             </Link>
           </span>
-          <span className="self-center">
-            Proyek Database (COMP6852004): Efraim Marvel Oentoro, Christofer Djuhartono, Nyoman Duta Gama Trinugraha
-            Giri, Muhammad Fariel Mugeni.
-          </span>
           {ILLUSTRATIVE && (
             <span className="w-full">
               Foto sementara dari Unsplash (Anton Borzenkov, Clay Banks, Albert Vincent Wu, Andrea Davis, Barbara
