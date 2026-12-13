@@ -3,11 +3,8 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { ButtonLink } from '@/components/button';
 import {
-  CardIcon,
   CarIcon,
-  ClockIcon,
   LeafIcon,
-  QrIcon,
   ShowerIcon,
   SnowIcon,
   StarIcon,
@@ -429,11 +426,12 @@ async function Reviews() {
 // ---------------------------------------------------------------- Aturan menginap
 
 const RULES = [
-  { Icon: ClockIcon, label: 'Check-in dan check-out', big: '14.00 / 12.00', text: 'Masuk mulai jam 2 siang, keluar paling lambat jam 12 siang.' },
-  { Icon: CardIcon, label: 'Deposit', big: 'Rp 50.000', text: 'Tunai atau debit saat check-in, dikembalikan saat check-out.' },
-  { Icon: QrIcon, label: 'Pembayaran', big: 'QRIS / transfer', text: 'Dibayar saat memesan. Kamar ditahan 2 jam sampai pembayaran masuk.' },
+  { label: 'Check-in dan check-out', big: '14.00 / 12.00', text: 'Masuk mulai jam 2 siang, keluar paling lambat jam 12 siang.' },
+  { label: 'Deposit', big: 'Rp 50.000', text: 'Tunai atau debit saat check-in, dikembalikan saat check-out.' },
+  { label: 'Pembayaran', big: 'QRIS / transfer', text: 'Dibayar saat memesan. Kamar ditahan 2 jam sampai pembayaran masuk.' },
 ];
 
+/** Gaya papan informasi: bernomor, angka besar, dipisah garis tipis. */
 function HouseRules() {
   return (
     <section aria-labelledby="info-title" className="flex flex-col gap-2 md:gap-7">
@@ -443,18 +441,23 @@ function HouseRules() {
         </h2>
         <p className="hidden text-nm-muted md:block">Aturan singkat menginap di Namu.</p>
       </div>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-2 md:gap-4">
-        {RULES.map(({ Icon, label, big, text }) => (
-          <li key={label} className="flex flex-col gap-1 rounded-[20px] bg-white p-4 md:gap-3 md:rounded-[26px] md:p-6">
-            <span aria-hidden="true" className="hidden size-12 items-center justify-center rounded-2xl bg-[#FBE7D6] text-nm-bata md:flex">
-              <Icon size={22} strokeWidth={2} />
+      <ol className="grid border-y border-nm-ink/15 md:grid-cols-3">
+        {RULES.map(({ label, big, text }, i) => (
+          <li
+            key={label}
+            className="flex flex-col gap-2 border-b border-nm-ink/15 py-5 last:border-b-0 md:gap-3 md:border-b-0 md:border-l md:px-8 md:py-9 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+          >
+            <span className="flex items-baseline gap-3 text-[14px] font-bold text-nm-muted">
+              <span aria-hidden="true" className="tabular-nums text-nm-bata">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              {label}
             </span>
-            <span className="text-[14px] font-bold text-nm-muted">{label}</span>
-            <strong className="text-[17px] leading-tight md:font-display md:text-[24px]">{big}</strong>
-            <span className="text-[15px] text-nm-muted">{text}</span>
+            <strong className="font-display text-[26px] leading-none tracking-[-0.02em] md:text-[38px]">{big}</strong>
+            <span className="max-w-[34ch] text-[15px] text-nm-muted">{text}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   );
 }
