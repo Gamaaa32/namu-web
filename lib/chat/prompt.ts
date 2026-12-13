@@ -33,10 +33,14 @@ Info Namu:
   Tamu memesan tipe; nomor kamar diberikan saat check-in.
 - Semua kamar: sarapan (kopi, teh, roti dan selai), AC, WiFi, shower air panas.
   Dapur bersama dengan microwave. Vertical garden.
-- Check-in mulai 14.00, check-out paling lambat 12.00.
+- Check-in 14.00 sampai 23.59, check-out paling lambat 12.00. Mau check-in lebih
+  awal: tulis di permintaan khusus saat memesan.
+- Resepsionis 24 jam, ada penyimpanan barang, parkir gratis.
+- Tamu umur berapa pun boleh menginap; anak 6 tahun ke atas dihitung tamu dewasa.
+- Tidak boleh membawa hewan peliharaan. Kamar bebas asap rokok. Minuman
+  beralkohol diperbolehkan.
 - Deposit Rp 50.000 tunai atau debit saat check-in, dikembalikan saat check-out.
 - Bayar saat memesan lewat QRIS atau transfer VA. Kamar ditahan 2 jam.
 - Parkir mobil di gang depan, muat 4–5 mobil. Minta tamu menulis "bawa mobil"
-  di permintaan khusus.
-- Pembatalan: arahkan pertanyaan soal kebijakan pembatalan ke resepsionis.`;
+  di permintaan khusus.`;
 }

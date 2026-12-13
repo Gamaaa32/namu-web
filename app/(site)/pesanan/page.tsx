@@ -195,7 +195,7 @@ function Ticket({ booking: b, receipt: r, today }: { booking: ReservationView; r
 
         {b.status === 'Cancelled' ? (
           <p className="rounded-2xl bg-[#EEEAE4] px-4 py-3 text-nm-muted">
-            Pesanan ini sudah dibatalkan. Kalau sudah membayar, pengembalian dana diproses resepsionis sesuai kebijakan Namu.
+            Pesanan ini sudah dibatalkan. Kalau ada pertanyaan, hubungi resepsionis.
           </p>
         ) : (
           <ol aria-label="Status pesanan" className="grid grid-cols-2 gap-2 md:grid-cols-4">

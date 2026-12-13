@@ -39,7 +39,7 @@ export async function quickAnswer(id: QuickId, now: Date): Promise<ChatStep[]> {
     ];
   }
   if (id === 'checkin') {
-    return [{ type: 'text', text: 'Check-in mulai 14.00, check-out paling lambat 12.00. Bawa KTP dan deposit Rp 50.000 (tunai atau debit), dikembalikan saat check-out.' }];
+    return [{ type: 'text', text: 'Check-in 14.00 sampai 23.59, check-out paling lambat 12.00. Bawa KTP dan deposit Rp 50.000 (tunai atau debit), dikembalikan saat check-out.' }];
   }
   return [{ type: 'text', text: 'Jl. Lasem No. 03, Oro-oro Dowo, Klojen, Malang. Parkir mobil di gang depan, muat 4–5 mobil. Tulis "bawa mobil" di permintaan khusus saat memesan.' }];
 }

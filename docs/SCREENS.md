@@ -38,8 +38,8 @@ Jumat." Kalau penuh semua: "Malam ini penuh. Cek tanggal lain."
 dari `nm_public_reviews(4)` (bintang oranye, nama "Kevin H.", kota, tipe
 kamar, bulan menginap). Rating Google 4,8 / 577 ulasan statis di konfigurasi.
 
-**"Sebelum kamu datang":** 4 kartu (check-in/out, deposit, pembayaran,
-pembatalan `[KEBIJAKAN PEMBATALAN DARI NAMU]`).
+**"Sebelum kamu datang":** papan 3 kolom bernomor (check-in/out, deposit,
+pembayaran) dan satu baris aturan rumah. Kebijakan pembatalan tidak ditampilkan.
 
 **Footer:** 4 kolom (brand, alamat, menu, kontak termasuk Namu di Traveloka dan
 tiket.com) + baris © dan kredit kelompok.

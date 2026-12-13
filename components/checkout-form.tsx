@@ -186,8 +186,8 @@ export function CheckoutForm({
               className="mt-px size-[22px] shrink-0 accent-nm-bata"
               {...err('agree')}
             />
-            Saya setuju dengan aturan menginap: check-in 14.00, check-out 12.00, deposit Rp 50.000 di tempat, dan [KEBIJAKAN
-            PEMBATALAN DARI NAMU].
+            Saya setuju dengan aturan menginap: check-in 14.00 sampai 23.59, check-out 12.00, deposit Rp 50.000 di tempat,
+            tanpa hewan peliharaan, dan kamar bebas asap rokok.
           </label>
           <FieldError id="err-agree" msg={fe.agree} />
         </div>

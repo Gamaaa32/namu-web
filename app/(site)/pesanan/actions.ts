@@ -71,7 +71,6 @@ export async function updateNote(_prev: ActionState, fd: FormData): Promise<Acti
 export async function cancelBooking(): Promise<ActionState> {
   try {
     const { code, email } = await current();
-    // p_min_hours default 24 jam: SEMENTARA sampai kebijakan Namu dikonfirmasi (docs/OPEN-QUESTIONS.md #4).
     await q('SELECT * FROM nm_cancel_booking($1, $2, $3)', [code, email, await now()]);
   } catch (e) {
     return { error: e instanceof Error && e.message === 'no-booking' ? 'Cari pesananmu dulu.' : friendlyDbError(e) };

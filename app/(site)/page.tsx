@@ -426,7 +426,7 @@ async function Reviews() {
 // ---------------------------------------------------------------- Aturan menginap
 
 const RULES = [
-  { label: 'Check-in dan check-out', big: '14.00 / 12.00', text: 'Masuk mulai jam 2 siang, keluar paling lambat jam 12 siang.' },
+  { label: 'Check-in dan check-out', big: '14.00 / 12.00', text: 'Check-in 14.00 sampai 23.59, keluar paling lambat jam 12 siang.' },
   { label: 'Deposit', big: 'Rp 50.000', text: 'Tunai atau debit saat check-in, dikembalikan saat check-out.' },
   { label: 'Pembayaran', big: 'QRIS / transfer', text: 'Dibayar saat memesan. Kamar ditahan 2 jam sampai pembayaran masuk.' },
 ];
@@ -458,6 +458,9 @@ function HouseRules() {
           </li>
         ))}
       </ol>
+      <p className="text-[15px] text-nm-muted">
+        Resepsionis 24 jam · Penyimpanan barang · Parkir gratis · Tanpa hewan peliharaan · Kamar bebas asap rokok
+      </p>
     </section>
   );
 }
