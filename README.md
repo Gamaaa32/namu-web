@@ -96,5 +96,9 @@ public/photos/         Foto (sementara foto ilustrasi; ganti dengan foto asli Na
 
 ## Kelompok
 
-Efraim Marvel Oentoro, Christofer Djuhartono, Nyoman Duta Gama Trinugraha
-Giri, Muhammad Fariel Mugeni.
+| Anggota | Kontribusi |
+|---|---|
+| Nyoman Duta Gama Trinugraha Giri | Implementasi web dan database (Next.js, PostgreSQL, Firebase), deploy Vercel; integrasi LLM untuk Asisten Namu (chatbot Claude API yang mengecek kamar dan harga langsung dari database) |
+| Christofer Djuhartono | Masukan fitur dan desain; verifikasi data harga, kamar, dan foto dari Traveloka (`docs/OPEN-QUESTIONS.md`) |
+| Efraim Marvel Oentoro | Masukan fitur dan desain; penguji alur tamu (cari kamar, pesan, bayar, cek dan batalkan pesanan) dan Asisten Namu; dokumentasi pembagian kerja |
+| Muhammad Fariel Mugeni | Masukan fitur dan desain; penguji panel admin (login staf, kalender, reservasi, check-in/out); skenario uji database (`db/test.sql`) |
