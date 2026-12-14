@@ -266,6 +266,6 @@ BEGIN
   END;
   RAISE NOTICE 'OK chatbot';
 END $$;
-
+-- Tamu 4 orang: hanya Namu 28 yang muat, harga weekday dan weekend DO $$ BEGIN ASSERT (SELECT array_agg(type_name) FROM nm_availability('2026-10-20', '2026-10-21', 4)) = ARRAY['Namu 28']::varchar[], 'hanya Namu 28 untuk 4 tamu'; ASSERT nm_night_rate(3, '2026-10-20') = 595000, 'Namu 28 malam Selasa'; ASSERT nm_night_rate(3, '2026-10-24') = 675000, 'Namu 28 malam Sabtu'; RAISE NOTICE 'OK kapasitas 4 tamu'; END $$;
 ROLLBACK;
 \echo 'Semua tes lulus. Database tidak berubah (ROLLBACK).'
